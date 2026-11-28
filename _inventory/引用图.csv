@@ -180,6 +180,7 @@ Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
+Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.ResidualCapstone,Integration,3,0,0,孤立
@@ -414,7 +415,7 @@ Modeling.NaryConnect3,Modeling,2,3,1,真消费
 Modeling.NaryFiberDecomp,Modeling,1,4,2,真消费
 Modeling.NaryFin2,Modeling,2,1,0,假接线
 Modeling.NaryFinal,Modeling,3,2,1,真消费
-Modeling.NaryFinalBridge,Modeling,2,7,0,假接线
+Modeling.NaryFinalBridge,Modeling,2,8,1,真消费
 Modeling.NaryGeneric,Modeling,2,1,0,假接线
 Modeling.NaryIndex,Modeling,11,2,0,假接线
 Modeling.NaryIndexCheck,Modeling,0,0,0,孤立
@@ -646,7 +647,7 @@ Predict.MainTheoremC,Predict,4,1,0,假接线
 Predict.MainTheoremCFinal,Predict,6,2,1,真消费
 Predict.MarkovBridge,Predict,5,0,0,孤立
 Predict.MarkovBridgeAncestral,Predict,3,2,0,假接线
-Predict.MarkovBridgeReal,Predict,4,7,0,假接线
+Predict.MarkovBridgeReal,Predict,4,8,1,真消费
 Predict.MarkovBridgeTheorem,Predict,3,3,0,假接线
 Predict.MarkovBridgeTopo,Predict,7,1,0,假接线
 Predict.MarkovEquivalence,Predict,23,7,1,真消费
