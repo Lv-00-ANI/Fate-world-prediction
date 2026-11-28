@@ -178,6 +178,7 @@ Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
+Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
@@ -647,7 +648,7 @@ Predict.MarkovBridgeAncestral,Predict,3,2,0,假接线
 Predict.MarkovBridgeReal,Predict,4,7,0,假接线
 Predict.MarkovBridgeTheorem,Predict,3,3,0,假接线
 Predict.MarkovBridgeTopo,Predict,7,1,0,假接线
-Predict.MarkovEquivalence,Predict,23,6,0,假接线
+Predict.MarkovEquivalence,Predict,23,7,1,真消费
 Predict.MarkovFaithfulness,Predict,22,0,0,孤立
 Predict.MarkovGroupWiring,Predict,11,0,0,孤立
 Predict.MarkovToSeparable,Predict,1,1,0,假接线
