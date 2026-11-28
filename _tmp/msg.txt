@@ -1,43 +1,42 @@
-集成：PearlChain + FactorizesToHyper（第 12 个 capstone，2 个源模块）
+集成：ResidualLoop 进入证明链（第 13 个 capstone，一次通过）
+
+## 为什么选它
+
+Loop.ResidualLoop 被 **6 个模块 import**，却无任何名字被调用。
 
 ## 新增
 
-FateWorld/FateV2/Integration/PredictChainCapstone.lean
+FateWorld/FateV2/Integration/ResidualCapstone.lean
 
-消费两个被 import 7 次的模块：
+消费六条结果：
+    residual_def / _eq_zero_iff / _ne_zero_iff
+    writeBack_apply / _zero / _zero_eq_id
 
-  Predict.PearlChain          chainMarkov_condIndep / condIndep_iff_ratio
-  Predict.FactorizesToHyper   factorizes_to_hyper / _hyperFactorizes /
-                              condIndep_of_factorizes
+## 三条组合定理
 
-## 四条组合定理
+  residual_three_forms         定义方程 + 零判定 + 非零判定（三编码）
+  writeBack_fixed_point        作用方程 + 逐点不动 + 函数层恒等
+  writeBack_id_implies_stable  函数层恒等 ⟹ 逐点稳定（跨三条源定理）
 
-  chainMarkov_two_forms     乘积判据 + 比值判据（同一条件独立的两种编码）
-  chainMarkov_forms_equiv   两种判据在一点的等价性
-  factorizes_two_forms      完整版 + 弱版，且**同一个见证 f**
-  factorizes_gives_condIndep 跨模块的桥：因子化 ⟹ 条件独立
+第三条的组合最有实质：
+  writeBack_zero 是对「自残差 residual x x」成立，
+  writeBack_zero_eq_id 是对「零残差」成立并给函数等式。
+  两者**不是**彼此的推论方向 —— 要连起来必须先知道
+  residual x x = 0（用 residual_eq_zero_iff 的 mpr），
+  再用 congrFun 把函数等式落到点。用到三个源定理才成立。
 
-factorizes_two_forms 的组合有个细节值得记：
-  完整版与弱版若分开引用、各自 obtain，会得到**不同的见证 f**；
-  本定理保证两者来自同一个 f —— 这是分开引用时容易丢失的信息。
+## 一次通过
 
-## 过程中的五个失败（全部记入集成指南）
-
-1. pa/DAG 未入作用域（?m.1 / ?m.2）→ open 父层 FateV2.Predict
-2. α 变量未声明 → 照抄源文件 variable
-3. X ∪ Y = univ 与 Finset.univ 不符 → 显式写 Finset.univ
-4. 缺 [Nonempty α] 实例 → 逐项对照源文件
-5. 缺 open FateV2.Modeling.Graph → DAG 不可见
-
-前四条已在指南的失败模式清单里（第 2/6/10/11 条），
-说明清单确实覆盖了实际会遇到的情况。
+open 层次照抄源文件（Predict / Model / Modeling / ResidualLoop），
+变量与实例（[AddCommGroup X.Carrier]、[Ring Θ.Carrier]）全部显式。
+这是第 2 次完全无迭代。
 
 ## 引用图变化
 
-    真消费  331 -> 333
-    假接线  339 -> 337
-    模块数  986 -> 987
+    真消费  333 -> 334
+    假接线  337 -> 336
+    模块数  987 -> 988
 
 ## 累积
 
-集成模块 12 个，覆盖 21 个源模块。
+集成模块 13 个，覆盖 22 个源模块。

@@ -181,6 +181,7 @@ Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
+Integration.ResidualCapstone,Integration,3,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
@@ -264,7 +265,7 @@ Loop.PipelineTendstoSpecializes,Loop,2,1,0,假接线
 Loop.R44CutBridge,Loop,7,0,0,孤立
 Loop.R44SubstanceBridge,Loop,7,0,0,孤立
 Loop.Residual,Loop,4,2,1,真消费
-Loop.ResidualLoop,Loop,31,6,0,假接线
+Loop.ResidualLoop,Loop,31,7,1,真消费
 Loop.ResidualReduces,Loop,65,1,1,真消费
 Loop.ResidualReducesInj,Loop,21,0,0,孤立
 Loop.RuleEntersWorldModel,Loop,36,1,1,真消费
