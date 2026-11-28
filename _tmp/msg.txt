@@ -1,48 +1,41 @@
-集成：NaryFinalBridge + MarkovBridgeReal（第 16 个 capstone，2 个源模块）
+集成：SCMEndToEnd 进入证明链（第 17 个 capstone）
+
+## 本轮先做了两件事
+
+1. 把第 131 轮的教训补进集成指南（失败模式 12）：
+   测度论模块的 variable 块必须**整段复制**，不要逐个猜实例。
+2. 新增 _migration/_pick.py：按「被 import 次数 + 真实定理数」筛选候选。
+   **真实定理数**的统计排除了 /-! 注释里的 `lean 代码围栏
+   （第 129 轮的误判就是被围栏骗的）。
+
+筛选结果的前几名与预期不同 —— 之前按定义数排的头部很多只有 1-2 条真定理。
 
 ## 新增
 
-FateWorld/FateV2/Integration/NaryMarkovCapstone.lean
+FateWorld/FateV2/Integration/SCMEndToEndCapstone.lean
 
-消费：
-    Modeling.NaryFinalBridge   iInter_coordSet_measurable
-                               kernelValue_iInter_coordSet_mul
-    Predict.MarkovBridgeReal   chain_markov_relative_condmul
+消费 SCMEndToEnd（22 条真定理、被 import 5 次）的 5 条：
+    e2eResidual_scmWorldModel_eq_zero_iff / _ne_iff
+    endToEnd_scmWorldModel_fixed_iff
+    endToEndIter_scmWorldModel_zero
 
-## 两条组合定理
+## 三条组合定理
 
-  multiCoord_measurable_and_kernel_mul  可测性 + 核乘法公式
-  chainMarkovRelative_gives_condMul     链式 Markov ⟹ CondMul（显式重排形状）
+  scm_e2eResidual_zero_and_ne     残差零判定 + 非零判定
+  scm_e2e_fixed_iff_and_sufficient 不动点充要判据（一般形式）
+  scm_e2e_iter_zero_and_converges  迭代零步 = 初值
 
-第一条的组合有实质：
-  kernelValue_iInter_coordSet_mul 的证明**使用**了
-  iInter_coordSet_measurable 的结论作为可测性前提。
-  并置后下游能看清「可测性不是装饰，而是乘法公式的前置条件」——
-  分开引用时这个依赖是隐形的。
-
-## 过程中的六次迭代（全部是实例参数）
-
-  1. GenN.MultiCoordKernel 不是命名空间 → 只 open GenN
-  2-6. 逐个补齐实例：
-       [DecidableEq ι] [∀ i, Fintype (fam i)]
-       [Fintype γ] [MeasurableSpace γ] [MeasurableSingletonClass γ]
-       [MeasurableSpace ((∀ j, fam j) × γ)]
-       [MeasurableSingletonClass ((∀ j, fam j) × γ)]
-       [StandardBorelSpace ((∀ j, fam j) × γ)]
-
-**教训**：带测度论的模块，变量声明必须**整段照抄源文件**，
-而不是逐个猜。本轮前五次都在猜，第六次才想到直接复制源文件的
-variable 块 —— 一次成功。
-
-这是集成指南失败模式第 11 条的强化版：不是「补一个实例」，
-而是「整段复制 variable 声明」。已记入。
+第二条是本轮核心：
+  _fixed_iff 给一般判据「φ(obs - pred) = 0」，
+  而单射时的实用路径「预测正确 ⟹ 不动」是另一条定理。
+  分开引用会让人以为不动点只能靠 φ-零判据验证。
 
 ## 引用图变化
 
-    真消费  336 -> 338
-    假接线  334 -> 332
-    模块数  990 -> 991
+    真消费  338 -> 339
+    假接线  332 -> 331
+    模块数  991 -> 992
 
 ## 累积
 
-集成模块 16 个，覆盖 26 个源模块。
+集成模块 17 个，覆盖 27 个源模块。

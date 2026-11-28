@@ -1,0 +1,80 @@
+﻿⚠ [1726/1728] Replayed FateWorld.FateV2.Modeling.CausDAG
+warning: FateWorld/FateV2/Modeling/CausDAG.lean:239:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3500/3512] Replayed FateWorld.FateV2.Loop.ResidualLoop
+warning: FateWorld/FateV2/Loop/ResidualLoop.lean:603:7: Variable name `X` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _X
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8671/8678] Replayed FateWorld.FateV2.Predict.WorldScenario
+warning: FateWorld/FateV2/Predict/WorldScenario.lean:131:33: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8672/8678] Replayed FateWorld.FateV2.Error.ScoreK
+warning: FateWorld/FateV2/Error/ScoreK.lean:85:38: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Error/ScoreK.lean:111:57: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8675/8678] Replayed FateWorld.FateV2.Loop.EvalReal
+info: FateWorld/FateV2/Loop/EvalReal.lean:262:0: 9
+info: FateWorld/FateV2/Loop/EvalReal.lean:263:0: -1
+info: FateWorld/FateV2/Loop/EvalReal.lean:264:0: 100
+info: FateWorld/FateV2/Loop/EvalReal.lean:265:0: -18
+info: FateWorld/FateV2/Loop/EvalReal.lean:268:0: (1, 5, 8)
+info: FateWorld/FateV2/Loop/EvalReal.lean:269:0: (9, -1, 0, -11)
+info: FateWorld/FateV2/Loop/EvalReal.lean:270:0: (9, -1, 100, -18)
+info: FateWorld/FateV2/Loop/EvalReal.lean:273:0: [9, -1, 100, -18]
+info: FateWorld/FateV2/Loop/EvalReal.lean:277:0: (10, 0)
+⚠ [8676/8678] Replayed FateWorld.FateV2.Loop.FillGap
+warning: FateWorld/FateV2/Loop/FillGap.lean:81:50: Variable name `hφ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hφ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8678/8678] Building FateWorld.FateV2.Integration.SCMEndToEndCapstone (668s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\SCMEndToEndCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\SCMEndToEndCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\SCMEndToEndCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\SCMEndToEndCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\SCMEndToEndCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/SCMEndToEndCapstone.lean:102:79: Application type mismatch: The argument
+  θ
+has type
+  PUnit.{1}
+but is expected to have type
+  (SCMWorldModel.scmWorldModel M).frame.U.Carrier
+in the application
+  EndToEnd.endToEndIter (SCMWorldModel.scmWorldModel M) h η φ y θ
+error: FateWorld/FateV2/Integration/SCMEndToEndCapstone.lean:104:48: Application type mismatch: The argument
+  ε
+has type
+  PUnit.{u_2}
+of sort `Sort u_2` but is expected to have type
+  PUnit.{1}
+of sort `Type` in the application
+  endToEndIter_scmWorldModel_zero M h η φ y θ u ε
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.SCMEndToEndCapstone
+lake.exe : error: build failed
+所在位置 行:6 字符: 1
++ & lake build FateWorld.FateV2.Integration.SCMEndToEndCapstone 2>&1 |  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

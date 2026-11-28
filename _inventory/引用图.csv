@@ -185,6 +185,7 @@ Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.ResidualCapstone,Integration,3,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
+Integration.SCMEndToEndCapstone,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
@@ -276,7 +277,7 @@ Loop.RuleMainChainConsumer,Loop,6,2,0,假接线
 Loop.ScenarioBranchLimit,Loop,6,3,0,假接线
 Loop.ScenarioConvergence,Loop,18,4,3,真消费
 Loop.ScenarioSharp,Loop,7,3,1,真消费
-Loop.SCMEndToEnd,Loop,23,5,0,假接线
+Loop.SCMEndToEnd,Loop,23,6,1,真消费
 Loop.SCMEndToEndConsumer,Loop,10,0,0,孤立
 Loop.SCMEndToEndGeneral,Loop,6,2,0,假接线
 Loop.SCMEndToEndGeneralQ,Loop,8,0,0,孤立
