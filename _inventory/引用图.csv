@@ -186,6 +186,7 @@ Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.ResidualCapstone,Integration,3,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
 Integration.SCMEndToEndCapstone,Integration,3,0,0,孤立
+Integration.SCMResidualCapstone,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
@@ -282,7 +283,7 @@ Loop.SCMEndToEndConsumer,Loop,10,0,0,孤立
 Loop.SCMEndToEndGeneral,Loop,6,2,0,假接线
 Loop.SCMEndToEndGeneralQ,Loop,8,0,0,孤立
 Loop.SCMIdentifiability,Loop,29,2,0,假接线
-Loop.SCMResidual,Loop,50,3,0,假接线
+Loop.SCMResidual,Loop,50,4,1,真消费
 Loop.SCMWorldModel,Loop,29,4,1,真消费
 Loop.SCMWorldModelEval,Loop,31,1,0,假接线
 Loop.SCMWorldModelEvalNum,Loop,33,0,0,孤立

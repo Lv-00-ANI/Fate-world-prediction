@@ -1,41 +1,55 @@
-集成：SCMEndToEnd 进入证明链（第 17 个 capstone）
+集成：SCMResidual 进入证明链（第 18 个 capstone，一次通过）
 
-## 本轮先做了两件事
+## 选择
 
-1. 把第 131 轮的教训补进集成指南（失败模式 12）：
-   测度论模块的 variable 块必须**整段复制**，不要逐个猜实例。
-2. 新增 _migration/_pick.py：按「被 import 次数 + 真实定理数」筛选候选。
-   **真实定理数**的统计排除了 /-! 注释里的 `lean 代码围栏
-   （第 129 轮的误判就是被围栏骗的）。
-
-筛选结果的前几名与预期不同 —— 之前按定义数排的头部很多只有 1-2 条真定理。
+SCMResidual 有 **45 条真实定理**（全库单个模块之最），被 3 个模块 import
+却无任何名字被调用。
 
 ## 新增
 
-FateWorld/FateV2/Integration/SCMEndToEndCapstone.lean
+FateWorld/FateV2/Integration/SCMResidualCapstone.lean
 
-消费 SCMEndToEnd（22 条真定理、被 import 5 次）的 5 条：
-    e2eResidual_scmWorldModel_eq_zero_iff / _ne_iff
-    endToEnd_scmWorldModel_fixed_iff
-    endToEndIter_scmWorldModel_zero
+消费七条核心结果，分两个主题：
+
+主题 A（Corrects 代数）：
+    scmCorrects_iff              定义展开
+    scmCorrects_identity        恒等实例
+    scmCorrects_of_rightInverse  右逆 ⟹ Corrects
+    scm_zero_not_corrects        零映射不满足（反例）
+
+主题 B（迭代与收敛）：
+    scmIter_zero / scmIter_succ  递推定义（均 rfl）
+    scmIter_tendsto              收敛定理
 
 ## 三条组合定理
 
-  scm_e2eResidual_zero_and_ne     残差零判定 + 非零判定
-  scm_e2e_fixed_iff_and_sufficient 不动点充要判据（一般形式）
-  scm_e2e_iter_zero_and_converges  迭代零步 = 初值
+  scmCorrects_definition_and_instances  定义 + 恒等实例 + 构造方法
+  scmCorrects_positive_and_negative     正面实例 + 负面反例
+  scmIter_recurrence_and_convergence    递推 + 基例 + 极限
 
 第二条是本轮核心：
-  _fixed_iff 给一般判据「φ(obs - pred) = 0」，
-  而单射时的实用路径「预测正确 ⟹ 不动」是另一条定理。
-  分开引用会让人以为不动点只能靠 φ-零判据验证。
+  只给正面 ⟹ 以为 Corrects 太容易满足；
+  只给反例 ⟹ 不知道什么能满足。
+  合起来才是「Corrects 是有内容的约束」这一精确陈述。
+
+第三条的组合意义：
+  _zero 与 _succ 都是 rfl（只把定义写清），
+  _tendsto 才是内容 —— 且它的前提 h : Corrects A ψ 正是主题 A 刻画的对象。
+  并置后「写回正确 ⟹ 迭代收敛」这条蕴含链在库内显式可见。
+
+## 一次通过
+
+变量声明整段照抄源文件（[NormedAddCommGroup Y] [NormedSpace ℝ Y]），
+open 层次（Modeling / PearlHierarchy / Filter / Topology / SCMWorldModel /
+SCMResidual）全部照抄。这是第 4 次完全无迭代 —— 失败模式 12 的
+「整段复制」确实有效。
 
 ## 引用图变化
 
-    真消费  338 -> 339
-    假接线  332 -> 331
-    模块数  991 -> 992
+    真消费  339 -> 340
+    假接线  331 -> 330
+    模块数  992 -> 993
 
 ## 累积
 
-集成模块 17 个，覆盖 27 个源模块。
+集成模块 18 个，覆盖 28 个源模块。
