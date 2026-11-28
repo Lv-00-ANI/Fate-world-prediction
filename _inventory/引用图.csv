@@ -186,6 +186,7 @@ Integration.ResidualCapstone,Integration,3,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
+Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Loop.AdaptiveEtaConsumer,Loop,21,0,0,孤立
@@ -741,7 +742,7 @@ Predict.SinkPeelFinalVerdict,Predict,0,1,0,假接线
 Predict.SinkPeelGeneralRefutation,Predict,1,0,0,孤立
 Predict.SolutionCLMGcCounterexample,Predict,6,1,0,假接线
 Predict.SolutionCLMGcNote,Predict,0,0,0,孤立
-Predict.SplitFromDAG,Predict,17,6,0,假接线
+Predict.SplitFromDAG,Predict,17,7,1,真消费
 Predict.SplitFromDSepComplete,Predict,14,0,0,孤立
 Predict.StepExpressiveness,Predict,4,0,0,孤立
 Predict.Strategy11AncestralHull,Predict,32,7,6,真消费

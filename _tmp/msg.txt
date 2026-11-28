@@ -1,50 +1,42 @@
-集成：MarkovEquivalence 进入证明链（第 14 个 capstone，一次通过）
+集成：SplitFromDAG 进入证明链（第 15 个 capstone）
 
-## 选择依据
+## 选择
 
-MarkovEquivalence 有 21 条定理、被 6 个模块 import，却无任何名字被调用。
-
-## 本轮同时纠正了一个误判
-
-我原定的候选是 MarkovBridgeReal（被 import 7 次）。
-读文件后发现：标为「列 0 theorem」的两处（95、144 行）实际都在
-/-! 文档注释里的 `lean 代码围栏内，是**设计示意**不是真定理。
-该文件真实定理只有 1 条。
-
-⟹ 按「被 import 次数」排序时，必须核实定理是否真的存在。
-文件里的 `lean 块会伪造出「顶层定理」的假象。
-这是集成指南未覆盖的一条新失败模式（已补入指南）。
+Predict.SplitFromDAG：12 条真实定理，被 6 个模块 import 却无调用。
 
 ## 新增
 
-FateWorld/FateV2/Integration/MarkovEquivCapstone.lean
+FateWorld/FateV2/Integration/SplitFromDAGCapstone.lean
 
-消费三条核心结果：
-    localMarkov_iff_LM                          (rfl 等价)
-    globalMarkov_implies_condMulLike_at_parent  (单点形式)
-    globalMarkov_implies_localMarkov            (全称形式)
+消费四条核心结果：
+    split_of_dSep                dSep + 覆盖 ⟹ Split
+    split_of_dSep_emptyZ         Z = ∅ 的特化
+    dSep_not_implies_split_fin3  dSep ⟹ Split 的全称断言为假
+    colliderDAG_not_split        具体反例（对撞子图）
 
 ## 三条组合定理
 
-  localMarkov_two_names              两个名字指同一谓词（跨模块引用的前提）
-  globalMarkov_two_quantifications   单点形式 + 全称形式并置
-  globalMarkov_descent_chain         完整下降链 + 局部 Markov 的名字
+  dSep_split_conditional_and_cex  正向成立 + 无条件形式被反例推翻
+  emptyZ_split_and_collider_cex   Z=∅ 特化 + colliderDAG 上的失败
+  condIndep_of_dSep_and_factorizes  dSep + factorizes + cover ⟹ CondIndep
 
-第二条的组合有实质：单点形式只需单个 v 的分离前提，
-全称形式需要 ∀ v 的。**两者不是同一个命题**，
-下游做逐点推理时用前者即可，不必先证全称前提 —— 分开引用容易搞混。
+第一条的组合是本文件的核心价值：
+  只有正向定理 ⟹ 会以为覆盖条件可省；
+  只有反例     ⟹ 会以为该蕴含根本不成立。
+  合起来才是精确陈述：**在覆盖条件下成立，无条件形式被反例推翻**。
+这是「条件性定理」与「无条件反例」必须同时呈现的标准形态。
 
-## 一次通过
+## 过程中的失败
 
-open 层次照抄源文件（Modeling / Finset / Modeling.Graph），
-variable 与实例全部显式。第 3 次完全无迭代。
+X ∪ Y ∪ Z = univ 与期望的 Finset.univ 不符 —— 集成指南失败模式第 10 条。
+按指南直接改 Finset.univ 后通过，只花一次迭代。
 
 ## 引用图变化
 
-    真消费  334 -> 335
-    假接线  336 -> 335
-    模块数  988 -> 989
+    真消费  335 -> 336
+    假接线  335 -> 334
+    模块数  989 -> 990
 
 ## 累积
 
-集成模块 14 个，覆盖 23 个源模块。
+集成模块 15 个，覆盖 24 个源模块。
