@@ -180,6 +180,7 @@ Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
+Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
@@ -575,7 +576,7 @@ Predict.FactorizesCondMul,Predict,26,0,0,孤立
 Predict.FactorizesNotImpliesLMG,Predict,5,0,0,孤立
 Predict.FactorizesOnComponents,Predict,7,0,0,孤立
 Predict.FactorizesToCondMul,Predict,14,1,0,假接线
-Predict.FactorizesToHyper,Predict,9,7,0,假接线
+Predict.FactorizesToHyper,Predict,9,8,1,真消费
 Predict.FactorMarkov,Predict,17,36,12,真消费
 Predict.FactorRecursionRouteB,Predict,20,12,3,真消费
 Predict.FactorRecursionRouteB_Obligations,Predict,17,1,0,假接线
@@ -681,7 +682,7 @@ Predict.ParamSCM,Predict,32,12,6,真消费
 Predict.ParentMap,Predict,16,1,0,假接线
 Predict.PathDependence,Predict,31,1,1,真消费
 Predict.PathWitnessDep,Predict,16,0,0,孤立
-Predict.PearlChain,Predict,17,7,0,假接线
+Predict.PearlChain,Predict,17,8,1,真消费
 Predict.PearlCondIndepBridge,Predict,23,15,1,真消费
 Predict.PearlFork,Predict,20,4,1,真消费
 Predict.PearlGlobalMarkov,Predict,23,2,0,假接线

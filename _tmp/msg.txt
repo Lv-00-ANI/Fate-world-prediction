@@ -1,44 +1,43 @@
-文档：新增证明链集成指南 + BridgeA1 接入（第 11 个 capstone）
+集成：PearlChain + FactorizesToHyper（第 12 个 capstone，2 个源模块）
 
-## 1. 新增 _inventory/证明链集成指南.md
+## 新增
 
-把 125 轮里积累的方法与教训固化成可交接的文档：
-  - 三态判据（真消费 / 假接线 / 孤立）与测量方法
-  - 优先做哪些模块的三条判据（被 import 次数、签名清晰、组合有实质）
-  - 集成模块的结构模板
-  - **九条失败模式清单**（每条都实际踩过，含症状 → 根因 → 修法）
-  - 已完成清单（10 个 capstone / 18 个源模块）
-  - 未做清单（340 个假接线按优先级排序、315 个孤立的分类）
-  - **自动化尝试的否定结论**（第 121 轮，勿重复）
-  - 验证纪律（必须用 refgraph 确认状态真的变了）
+FateWorld/FateV2/Integration/PredictChainCapstone.lean
 
-这份文档的目的是让接续者不必重走 125 轮弯路。
+消费两个被 import 7 次的模块：
 
-## 2. BridgeA1Capstone
+  Predict.PearlChain          chainMarkov_condIndep / condIndep_iff_ratio
+  Predict.FactorizesToHyper   factorizes_to_hyper / _hyperFactorizes /
+                              condIndep_of_factorizes
 
-Predict.BridgeA1 被 **9 个模块 import 却无任何名字被调用**。
+## 四条组合定理
 
-消费四条关于 pa ∩ nd 的结果，组合成三种打包形式：
-  pa_nd_relationship        包含 / 交等式 / 空集判定（三合一）
-  pa_nd_nonempty_chain      包含 + 非空传递（推导链首尾并置）
-  arrowDAG_pa_nd_concrete   具体反例上的取值（pa = nd = {0}）
+  chainMarkov_two_forms     乘积判据 + 比值判据（同一条件独立的两种编码）
+  chainMarkov_forms_equiv   两种判据在一点的等价性
+  factorizes_two_forms      完整版 + 弱版，且**同一个见证 f**
+  factorizes_gives_condIndep 跨模块的桥：因子化 ⟹ 条件独立
 
-pa_nd_relationship 的组合有实质：四条源定理是**同一事实的四种表述**，
-下游在不同 tactic 语境需要不同形式（simp 要等式、by_cases 要空集判定），
-打包后不必回查源文件确认方向。
+factorizes_two_forms 的组合有个细节值得记：
+  完整版与弱版若分开引用、各自 obtain，会得到**不同的见证 f**；
+  本定理保证两者来自同一个 f —— 这是分开引用时容易丢失的信息。
 
-## 过程中的失败
+## 过程中的五个失败（全部记入集成指南）
 
-pa 未入作用域（?m.1）—— 它在 FateV2.Predict.DAGFactorization，
-需要 open 父层 FateV2.Predict 才能让 DAGFactorization 可见。
-按集成指南的失败模式 2 修正后通过。
+1. pa/DAG 未入作用域（?m.1 / ?m.2）→ open 父层 FateV2.Predict
+2. α 变量未声明 → 照抄源文件 variable
+3. X ∪ Y = univ 与 Finset.univ 不符 → 显式写 Finset.univ
+4. 缺 [Nonempty α] 实例 → 逐项对照源文件
+5. 缺 open FateV2.Modeling.Graph → DAG 不可见
+
+前四条已在指南的失败模式清单里（第 2/6/10/11 条），
+说明清单确实覆盖了实际会遇到的情况。
 
 ## 引用图变化
 
-    真消费  330 -> 331
-    假接线  340 -> 339
-    模块数  985 -> 986
+    真消费  331 -> 333
+    假接线  339 -> 337
+    模块数  986 -> 987
 
 ## 累积
 
-集成模块 11 个，覆盖 19 个源模块。
+集成模块 12 个，覆盖 21 个源模块。
