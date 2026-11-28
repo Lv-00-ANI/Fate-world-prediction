@@ -1,55 +1,41 @@
-集成：SCMResidual 进入证明链（第 18 个 capstone，一次通过）
-
-## 选择
-
-SCMResidual 有 **45 条真实定理**（全库单个模块之最），被 3 个模块 import
-却无任何名字被调用。
+集成：SigmaFromAIC 进入证明链（第 19 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SCMResidualCapstone.lean
+FateWorld/FateV2/Integration/SigmaFromAICCapstone.lean
 
-消费七条核心结果，分两个主题：
-
-主题 A（Corrects 代数）：
-    scmCorrects_iff              定义展开
-    scmCorrects_identity        恒等实例
-    scmCorrects_of_rightInverse  右逆 ⟹ Corrects
-    scm_zero_not_corrects        零映射不满足（反例）
-
-主题 B（迭代与收敛）：
-    scmIter_zero / scmIter_succ  递推定义（均 rfl）
-    scmIter_tendsto              收敛定理
+消费 SigmaFromAIC（26 条真定理、被 import 4 次）的六条：
+    aicOfErr_eq / aic_mono_err
+    sigmaAIC_eq_err / isFitBoundary_sigmaAIC
+    hasFitBoundary_le_sigmaAIC_and_half
 
 ## 三条组合定理
 
-  scmCorrects_definition_and_instances  定义 + 恒等实例 + 构造方法
-  scmCorrects_positive_and_negative     正面实例 + 负面反例
-  scmIter_recurrence_and_convergence    递推 + 基例 + 极限
+  aic_formula_and_mono              展开式 + 对 err 的单调性
+  sigmaAIC_alias_and_boundary       别名 + 边界性质
+  sigmaAIC_double_lower_bound       双重下界（σ 与 σ/2）
 
 第二条是本轮核心：
-  只给正面 ⟹ 以为 Corrects 太容易满足；
-  只给反例 ⟹ 不知道什么能满足。
-  合起来才是「Corrects 是有内容的约束」这一精确陈述。
+  sigmaAIC 定义为 err 的别名（同义），但源文件仍证出一条边界定理。
+  只引别名会以为它只是重命名、没有性质；
+  只引边界定理则不知它和 err 同源。
+  并置后「别名 + 内容」的完整结构才显现。
 
-第三条的组合意义：
-  _zero 与 _succ 都是 rfl（只把定义写清），
-  _tendsto 才是内容 —— 且它的前提 h : Corrects A ψ 正是主题 A 刻画的对象。
-  并置后「写回正确 ⟹ 迭代收敛」这条蕴含链在库内显式可见。
+第一条的组合也隐含一条依赖：
+  aic_mono_err 的证明使用 aicOfErr_eq 的展开式再转 log 单调性。
+  分开引用时这一步是隐藏的。
 
-## 一次通过
+## 一次通过（第 5 次）
 
-变量声明整段照抄源文件（[NormedAddCommGroup Y] [NormedSpace ℝ Y]），
-open 层次（Modeling / PearlHierarchy / Filter / Topology / SCMWorldModel /
-SCMResidual）全部照抄。这是第 4 次完全无迭代 —— 失败模式 12 的
-「整段复制」确实有效。
+变量与 open 照抄源文件（open FateV2.Error + SigmaFromAIC），
+无需任何实例补丁。失败模式 12 的「整段复制」已内化为习惯。
 
 ## 引用图变化
 
-    真消费  339 -> 340
-    假接线  331 -> 330
-    模块数  992 -> 993
+    真消费  340 -> 341
+    假接线  330 -> 329
+    模块数  993 -> 994
 
 ## 累积
 
-集成模块 18 个，覆盖 28 个源模块。
+集成模块 19 个，覆盖 29 个源模块。
