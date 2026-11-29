@@ -1,78 +1,78 @@
-集成：ErrProfileFromData + TightCells 进入证明链（第 66 个 capstone，覆盖 2 个源模块）
+集成：ErrBandLinkConsumer + PredictZero 进入证明链（第 67 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ErrProfileCellsCapstone.lean
+FateWorld/FateV2/Integration/BandLinkAxiomCapstone.lean
 
-一次覆盖两个 0-stub 的实质模块：
-    Error.ErrProfileFromData（14 条真定理）—— 从数据构造误差剖面
-    Error.TightCells（14 条真定理）—— 胞腔数的双界与紧性
+一次覆盖两个 0-stub 模块：
+    Error.ErrBandLinkConsumer（13 条真定理）—— 得分/损失/对数三重等价
+    Predict.PredictZero（14 条真定理）—— 公理审计层
 
-## 三条组合定理
+## 五条组合定理
 
-  two_limits_differ                方差趋零 vs 误差趋偏差
-  profile_controls_and_decides     方差剖面控制样本方差
-  two_bounds_and_combined          参数界 + 数据界 + 合并界
-  parametr_bound_is_tight          参数界可达（紧性）
+  score_zero_iff_canonical     得分零 ⟺ 判据合格（得分层 <-> 判据层）
+  bandloss_zero_iff_log        带损失零 ⟺ 对数判据（可微层 <-> 无量纲层）
+  center_is_valid              中心合格 + 损失零 + 几何中心（带非空的确认）
+  axiom_layers_audited         公理依赖的分层审计（R 层 / Fin 层）
+  intervention_prefix_irrelevant  干预在时间前缀上不影响结果
 
-## 核心一：两个极限不同 —— 样本再多也消除不了偏差
+## 核心一：判定的三种面孔
 
-varProfile_tendsto_zero：方差项 → 0（样本多了，估计更准）
-errProfile_tendsto_bias：误差 → b γ（**偏差不变**）
+得分（scoreOfTrack）：面向**选择**（比较哪个场景更好）
+带损失（bandLoss）：面向**优化**（可微、可 linarith）
+对数判据（|log(ε/σ)| ≤ log 2）：面向**无量纲比较**
 
-误差剖面是 err = bias + var。当 n → ∞：
-  方差项 → 0；偏差项 → b γ（模型复杂度的固有代价）
+score_zero_iff_canonical 把「选择」与「合格」接起来：
+**得分为零恰好等价于合格**，于是「选得分最低的」与「选合格的」
+是同一件事 —— 这是得分被设计成这样的理由。
 
-**所以误差剖面的极限是 b γ，不是 0。**
+center_is_valid 看似平凡但重要：**若中心不合格，带就是空的**，
+判定系统失效。它确认了判定系统非退化。
 
-只看到「方差趋零」⟹ 以为「多采样就能做对」；
-加上「误差趋 bias」⟹ 才知**存在不可消除的地板**。
+## 核心二：公理审计的价值在「测量方法」而非定理内容
 
-**这是第 178 轮 AICDataPath 的偏差-方差权衡在数据路径上的具体化**：
-那里是抽象的 biasN/varN，这里是**从数据算出来**的 varProfile 与 b。
+real_layer_mul_one / real_layer_zero_add / real_layer_half_add：
+c * 1 = c、0 + c = c、1/2 + 1/2 = 1 —— 看起来极其平凡。
 
-## 核心二：界的价值取决于它是否可达
+源文件注释：
+  > 1/2 + 1/2 = 1（只 norm_num，不碰任何 Finset）：实测**三公理**。
+  > ⟹ norm_num 不是可选的坑，**R 的数值运算本身就是根因**。
 
-num_cells_le_succ_pow：胞腔数 ≤ (n+1)^d（参数界）
-num_cells_le_card：胞腔数 ≤ |S|（数据界）
-num_cells_le_min：合并为 min —— 小样本时 |S| 可能远小于 (n+1)^d，
-单一参数界会严重高估。
+即：这些定理被用来**定位**经典公理依赖的来源。
+通过逐层审计（R 层、Finset 层、Fin 层），确定哪些层引入了三公理。
 
-num_cells_succ_pow_attained：存在具体 θ, S 使胞腔数**恰等于** (n+1)^d。
+**这不是笼统声称「我们不用经典公理」，而是逐层测量，
+找到确实需要的层 —— 是「最小化公理依赖」的实证方法。**
 
-**上界只说「不超过」——可能是松的。**
-**紧性证明告诉我们这个界可达，即它不能更小。**
-**只有「上界 + 可达」才说明这是一个好界。**
+这个对比在模块内部也成立：
+intervention_prefix_irrelevant（结构性定理）**只在一般类型上进行**，
+不需要 R 的运算 —— 与同一模块的数值验算对公理的依赖**完全不同**。
 
-与第 175 轮 OptimalStop（存在性 + 初始窗口）、
-第 165 轮 Sigma（下界 + 取等条件）是同一模式。
+只看到「整个模块用了三公理」会过度悲观；分层后才知道哪部分真的需要。
 
-## 两个模块的共同点：拒绝「看起来更好」的结论
+## 过程中的两次迭代
 
-    前者：不说「误差趋于零」（听起来更好但不成立）
-    后者：不满足于「上界存在」，还要证明可达
+ex_bandLoss_zero_iff_log_criterion / center_is_accepted_and_zero_loss
+在嵌套命名空间 FateV2.Error.ErrBandLinkConsumer.R49 内，
+需要单独 open。
 
-**宁可要弱的真结论，不要强的假结论。**
-
-## 一次通过
-
-读签名前置 + 照抄 open（MeasureTheory / Filter / SigmaEstimation / ErrorN /
-ErrProfileFromData / Finset / TightCells）。
+**另注**：一条 olean 检查出现假阴性（Test-Path 报 False 但文件存在且
+大小为 40568 字节）。复核后确认 Integration 目录 67 个 lean / 67 个 olean
+全部编译。**这说明验收脚本的 Test-Path 需要配合文件大小复核**。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    olean = True（Build completed successfully, 8698 jobs）
+    olean = True（复核：67/67；Build completed successfully, 8695 jobs）
 
 ## 引用图变化
 
-    真消费  564 -> 566  (+2)
-    假接线  106 -> 104  (-2)
-    孤立    370 -> 371
-    模块数  1040 -> 1041
-    假接线占比 10% -> 9%
+    真消费  566 -> 568  (+2)
+    假接线  104 -> 102  (-2)
+    孤立    371 -> 372
+    模块数  1041 -> 1042
 
 ## 累积
 
-集成模块 66 个，覆盖 98 个源模块。
+集成模块 67 个，覆盖 100 个源模块。

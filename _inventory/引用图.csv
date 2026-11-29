@@ -77,7 +77,7 @@ Error.Decomposition,Error,15,4,3,真消费
 Error.Dimensions,Error,18,1,0,假接线
 Error.EndToEndError,Error,24,5,1,真消费
 Error.ErrBandLink,Error,35,3,2,真消费
-Error.ErrBandLinkConsumer,Error,15,1,0,假接线
+Error.ErrBandLinkConsumer,Error,15,2,1,真消费
 Error.ErrDefinitions,Error,27,2,1,真消费
 Error.ErrorBand,Error,5,2,1,真消费
 Error.ErrorBound,Error,35,6,3,真消费
@@ -175,6 +175,7 @@ Export.Coupling,Export,41,2,1,真消费
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.AdjustmentUnifiedCapstone,Integration,3,0,0,孤立
+Integration.BandLinkAxiomCapstone,Integration,5,0,0,孤立
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.BridgeFinalCapstone,Integration,3,0,0,孤立
 Integration.BridgeZipACapstone,Integration,3,0,0,孤立
@@ -750,7 +751,7 @@ Predict.PearlPathCompose,Predict,8,0,0,孤立
 Predict.PearlPathDecomp,Predict,41,2,2,真消费
 Predict.PolicyAlgorithm,Predict,16,3,2,真消费
 Predict.Predict,Predict,19,5,2,真消费
-Predict.PredictZero,Predict,18,1,0,假接线
+Predict.PredictZero,Predict,18,2,1,真消费
 Predict.ProdSplitSides,Predict,4,2,1,真消费
 Predict.ProxyRefinement,Predict,10,0,0,孤立
 Predict.PushCorrectness,Predict,42,4,2,真消费
