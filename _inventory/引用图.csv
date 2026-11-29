@@ -193,6 +193,7 @@ Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
+Integration.OptimalityChainCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
@@ -273,7 +274,7 @@ Loop.MainChainConsumer,Loop,6,0,0,孤立
 Loop.MainLoop,Loop,32,6,2,真消费
 Loop.MarginSizeIrrelevant,Loop,7,0,0,孤立
 Loop.OptimalEta,Loop,25,15,8,真消费
-Loop.OptimalityChain,Loop,13,3,0,假接线
+Loop.OptimalityChain,Loop,13,4,1,真消费
 Loop.OptimalStop,Loop,28,1,0,假接线
 Loop.ParamSCMConsumer,Loop,12,2,0,假接线
 Loop.PipelineAdaptiveEta,Loop,10,1,0,假接线

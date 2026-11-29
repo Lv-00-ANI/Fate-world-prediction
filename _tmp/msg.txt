@@ -1,47 +1,48 @@
-集成：AdjustmentUnified 进入证明链（第 37 个 capstone，一次通过）
+集成：OptimalityChain 进入证明链（第 38 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/AdjustmentUnifiedCapstone.lean
+FateWorld/FateV2/Integration/OptimalityChainCapstone.lean
 
 消费四条（13 条真定理、被 import 3 次）：
-    frontdoor_works_without_separating_set   前门免分离集
-    backdoor_rejects_empty_adjustment        后门拒绝空调整集
-    zb_frontdoor_fails_backdoor_works        互补性
-    frontdoor_and_backdoor_both_correct_but_distinct  都正确但不同
+    chain_rate_exact          单步等式 + 不等式
+    optimality_chain          主定理（四项，非严格）
+    optimality_chain_full     强化版（存在归零充要 + 严格递减）
+    concrete_half_not_optimal 具体反例
 
-## 三条组合定理
+## 四条组合定理
 
-  strategies_prerequisites   前门免前提 / 后门需构造（正反面对比）
-  zb_complementarity         前门失效恰是后门有效的原因
-  both_correct_but_distinct  「正确」不等于「唯一」
+  rate_exact_and_le        等式与不等式（等式蕴含不等式，反向不成立）
+  optimality_two_strengths 非严格版（四项）
+  optimality_full_collapse 强化版（存在归零 ⟺ eta=1，严格递减）
+  half_is_never_zero       可执行的否定见证
 
-## 三条的实质
+## 两种强度的强化关系（本轮核心）
 
-第一条：前门只需正性（不需分离集），后门必须提供非空调整集。
-两条合起来才是「前门更免前提、后门更需构造」这个对比 ——
-单看任一条都得不出。
+非严格版：前提 c eta <= 1，单调性 <=，逐点零/非零表述
+强化版：  前提 0 < c eta < 1，单调性 <，存在归零 ⟺ eta=1
 
-第二条（互补）：
-  只引「前门不可能」⟹ 以为两种方法都失效；
-  只引「后门可用」  ⟹ 以为后门总是可行（其实它有分离集义务）。
-  合起来才是：前门失效与后门有效是**同一结构事实的两面** ——
-  fZ 依赖 ux 使前门分解不可能，而 zb 上存在可用分离集。
-  这是「工具选择判据」的核心：不是哪个方法更好，
-  而是**这个模型的结构支持哪个方法**。
+强化版的第 2 项比非严格版更强：它断言**可达性**（存在某个 n 归零），
+而不只是逐点性质。同时非严格单调被强化为严格。
 
-第三条（最微妙）：
-  两个公式各自在自己的模型上正确（第 1、2 项），
-  但算出的干预律**不相等**（第 3 项）。
-  只看到「都正确」⟹ 会以为两条公式等价、可以互换；
-  加上「结论不同」⟹ 才知道它们是**针对不同模型的合法工具**，
-  不是同一个量的两种算法。
-  即：**「识别公式正确」不等于「识别公式唯一」**。
+但强化版前提更苛刻：c eta < 1 排除了 eta = 2（此时 c 2 = 1）。
+而 eta = 2 在非严格版里是允许的，只是误差不衰减（恒为 ‖theta‖）。
+
+**所以两个版本各有独立价值，不能互相替代**：
+  只引强化版会丢失 c eta = 1 这一边界（eta = 2）；
+  只引非严格版则得不到「存在归零」这一更强的可达性结论。
+
+## 具体反例的价值
+
+前两条都是**一般性**陈述，读者可能怀疑「是否空洞地成立」。
+half_is_never_zero 给出具体数值：eta = 1/2 时误差是 (1/2)^n · 2，
+永远为正（n → ∞ 也不取到 0，只是趋于 0）。
+这从数值上验证「只有 eta=1 能归零」不是空洞的 ——
+**「趋于零」与「等于零」在这里是真不同的两件事**。
 
 ## 一次通过
 
-读签名前置 + 照抄 open，结论全部一次写对（含第三条那个 3 项合取，
-我提前读了 373-384 行确认）。
+读签名前置 + 照抄 open（BoundWriteBack / OptimalEta）+ universe u。
 
 ## 验收
 
@@ -50,10 +51,10 @@ FateWorld/FateV2/Integration/AdjustmentUnifiedCapstone.lean
 
 ## 引用图变化
 
-    真消费  358 -> 359
-    假接线  312 -> 311
-    模块数 1011 -> 1012
+    真消费  359 -> 360
+    假接线  311 -> 310
+    模块数 1012 -> 1013
 
 ## 累积
 
-集成模块 37 个，覆盖 47 个源模块。
+集成模块 38 个，覆盖 48 个源模块。
