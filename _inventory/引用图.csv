@@ -177,6 +177,7 @@ Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
+Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
@@ -547,7 +548,7 @@ Predict.ChainMarkovInductive,Predict,2,0,0,孤立
 Predict.CliqueChain,Predict,17,1,0,假接线
 Predict.CliqueDecompositionGenuine,Predict,2,1,0,假接线
 Predict.CliqueGrouping,Predict,5,4,1,真消费
-Predict.CliqueSideSeparable,Predict,16,5,0,假接线
+Predict.CliqueSideSeparable,Predict,16,6,1,真消费
 Predict.ColliderDAGValues,Predict,1,1,0,假接线
 Predict.ColliderPValues,Predict,3,1,0,假接线
 Predict.ConcreteBridge,Predict,14,1,0,假接线
