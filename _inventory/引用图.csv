@@ -27,7 +27,7 @@ Core.InvalidateDirectionCounterexample,Core,9,1,0,假接线
 Core.InvalidateMixed,Core,55,2,1,真消费
 Core.Judgment,Core,25,11,9,真消费
 Core.LawRuleIR,Core,66,2,1,真消费
-Core.MonoConv,Core,32,1,0,假接线
+Core.MonoConv,Core,32,2,1,真消费
 Core.NodupLemmas,Core,6,1,0,假接线
 Core.Ops,Core,22,6,3,真消费
 Core.OpsAlgebra,Core,26,1,0,假接线
@@ -171,7 +171,7 @@ Error.VerdictTheory,Error,34,3,1,真消费
 Error.VerdictUniversal,Error,83,1,0,假接线
 Export.Carrier,Export,51,4,2,真消费
 Export.Completeness,Export,31,1,0,假接线
-Export.Coupling,Export,41,1,0,假接线
+Export.Coupling,Export,41,2,1,真消费
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.AdjustmentUnifiedCapstone,Integration,3,0,0,孤立
@@ -185,6 +185,7 @@ Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.ConstructionCapstone,Integration,3,0,0,孤立
 Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
+Integration.CouplingMonoConvCapstone,Integration,4,0,0,孤立
 Integration.DataIngestCapstone,Integration,5,0,0,孤立
 Integration.DecompositionCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立

@@ -1,70 +1,56 @@
-集成：Core.LawRuleIR 进入证明链（第 56 个 capstone）
+集成：Export.Coupling + Core.MonoConv 进入证明链（第 57 个 capstone，覆盖 2 个源模块）
+
+## 本轮先做了一次筛选器升级
+
+新增 _migration/_pick2.py：在原有筛选基础上加 **stub 检测**。
+发现 Error.VerdictUniversal 虽有 69 条定理，但有 **198 处 Stub** —— 应予排除。
+按「stub=0 且定理数最多」排序，新的头部是：
+    Export.Coupling       33 条  0 stub
+    Core.MonoConv         27 条  0 stub
+
+**这纠正了此前的排序逻辑**：定理数多是必要条件，但不能有 stub。
 
 ## 新增
 
-FateWorld/FateV2/Integration/LawRuleIRCapstone.lean
+FateWorld/FateV2/Integration/CouplingMonoConvCapstone.lean
 
-消费六条（33 条真定理、被 import 1 次）：
-    univEqTheorem              判等完全保真
-    decl_forgets_pred          声明编码丢弃 PredId
-    decode_encode              真往返
-    decl_roundtrip             投影后往返
-    fam_roundtrip              族层往返只保三字段
-    lawJudgment_compose_support  复合支撑恒空
+消费六条：
+    Export.Coupling:  comp_id_left / coupling_comp_triangle
+                      derivation_collapses / joint_sigma_tight
+    Core.MonoConv:    approach / const_fails_reach / no_bot_impossible
 
 ## 四条组合定理
 
-  equality_exact_but_decl_lossy   完全判等 vs 有损声明（核心对照）
-  roundtrip_two_strengths         真往返 vs 投影后往返
-  family_roundtrip_partial        结论形式即保真度证据
-  lawjudgment_support_stays_empty 特例退化（与第 169 轮不矛盾）
+  unit_law_is_definitional        单位律是 rfl 级 + 复合保中间环节
+  collapse_and_tightness          推导塌缩 + 联合 sigma 取等
+  approach_with_constant_refutation  主定理 + 常数不可达反例
+  bot_approach_impossible         无下界时结构不可实例化
 
-## 核心：IR 不是无损表示
+## 核心对比：结构可以很薄，也可以很有约束
 
-univEqTheorem 是**完全**判等（iff，逐构造子验证，跨构造子用 Bool.noConfusion）。
-看起来像「IR 层一切精确」。
+Coupling 的 comp_id_left 是 **rfl 级** ——
+单位律按定义成立，不需要任何额外假设。这是范畴结构最强形式。
 
-但 decl_forgets_pred 立刻打破这个印象：
-  不同的 p1 p2 给出**同一个** decl（rfl）。
-**所以 IR 在判等上精确，在字段内容上主动丢弃。**
-且丢弃是 rfl 级的 —— 是**设计选择**，不是实现疏忽。
+而 MonoConv 的 BotApproach 存在性**有条件**：
+若预序没有下界（∀ bot, ∃ x, ¬ bot ≤ x），则 BotApproach β 不可能（False）。
+**即：类型的可实现性本身是一个定理，而非隐含假设。**
 
-下游若只看到前者，会以为「IR 能完全代表原对象」，
-从而可能在需要谓词信息时**静默出错**。
+**同为「结构」概念，其刚性可以相差极大** —— 这个对比是本文件的核心。
 
-## 「roundtrip」不等于「lossless」
+## 反例比正定理更有价值
 
-decode_encode 是**真**往返：起点是完整 LawRef（含谓词），编码再解码能回到它。
+approach 只说「有 antitone + reach 就够了」。
+const_fails_reach 说明去掉 reach 不行（常数序列）。
+源文件还有反例 2：去掉 antitone 后 approach 的**结论本身为假**。
 
-decl_roundtrip 的起点形态 <key, .defn, .body, deps, v> **已经**不含 PredId
-（那两位被 .defn/.body 占着）。所以它证明的是
-「**在丢失之后**，往返是恒等」——**不**证明「往返不丢失任何东西」。
-
-混为一谈会得出「IR 往返无损」这一错误结论。
-
-## 「结论的弱化程度反推丢失的内容」
-
-fam_roundtrip 的结论**没有**说 r' = r，只说三个字段相等。
-这正是因为 PredId 无法恢复。
-若作者能说 r' = r，他一定会那么写；结论弱化成三字段，
-就说明第四个字段确实丢了。
-
-**这是可复用的读法**：不必看实现，只看往返定理的结论形式，
-就能判断哪些字段可恢复。
-
-## 特例退化不是矛盾
-
-lawJudgment_compose_support：复合后支撑恒为空（rfl）。
-与第 169 轮「compose 扩大支撑」不矛盾：
-  一般性质说的是 j₁.support ⊆ (j₁.compose j₂).support；
-  LawJudgment 的 support **恒为 empty**，对空支撑「扩大」退化为保持。
-这与第 165 轮「sigma 唯一性不需凸性」（一般定理在特例上不需额外假设）
-是同一类现象。
+合起来才是完整的适用性刻画：**两个假设都是必要的**。
+这是本项目反复出现的「假设必要性」论证
+（第 170 轮 _hε 不可省、第 35 轮 Decomposition 的凸性分界）。
 
 ## 过程中的一次失败
 
-LawRef / AllowedWitness / LawCtx 三个命名空间未 open。
-失败模式 1 的重演。
+MonoConv 是嵌套命名空间（FateV2.Core.MonoConv.MonoConv），
+需要同时 open 两层。
 
 ## 验收
 
@@ -74,11 +60,12 @@ LawRef / AllowedWitness / LawCtx 三个命名空间未 open。
 
 ## 引用图变化
 
-    真消费  545 -> 546  (+1)
-    假接线  125 -> 124  (-1)
-    孤立    360 -> 361
-    模块数  1030 -> 1031
+    真消费  546 -> 548  (+2)
+    假接线  124 -> 122  (-2)
+    孤立    361 -> 362
+    模块数  1031 -> 1032
+    真消费占比 52% -> 53%
 
 ## 累积
 
-集成模块 56 个，覆盖 78 个源模块。
+集成模块 57 个，覆盖 80 个源模块。

@@ -1,0 +1,215 @@
+﻿⚠ [4/5] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3033/3051] Replayed FateWorld.FateV2.Export.Carrier
+warning: FateWorld/FateV2/Export/Carrier.lean:347:0: Definition `someIdxEq_witness` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: FateWorld/FateV2/Export/Carrier.lean:680:60: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3034/3051] Replayed FateWorld.FateV2.Export.Coupling
+warning: FateWorld/FateV2/Export/Coupling.lean:177:10: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3040/3051] Replayed FateWorld.FateV2.Core.Closure
+warning: FateWorld/FateV2/Core/Closure.lean:227:6: Variable name `roots` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _roots
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/Closure.lean:227:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/Closure.lean:232:6: Variable name `roots` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _roots
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/Closure.lean:232:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3041/3051] Replayed FateWorld.FateV2.Core.ClosureMono
+warning: FateWorld/FateV2/Core/ClosureMono.lean:72:9: Variable name `as` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _as
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/ClosureMono.lean:72:13: Variable name `ys` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ys
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/ClosureMono.lean:173:23: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3043/3051] Replayed FateWorld.FateV2.Core.ClosureFix
+warning: FateWorld/FateV2/Core/ClosureFix.lean:158:6: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3045/3051] Replayed FateWorld.FateV2.Model.OrderSource
+warning: FateWorld/FateV2/Model/OrderSource.lean:587:46: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3047/3051] Replayed FateWorld.FateV2.Model.TopoGeneral
+warning: FateWorld/FateV2/Model/TopoGeneral.lean:466:6: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Model/TopoGeneral.lean:489:5: Variable name `heq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _heq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [3048/3051] Replayed FateWorld.FateV2.Core.Unified
+info: FateWorld/FateV2/Core/Unified.lean:494:0: 'FateV2.Core.Unified.add_one_add' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:495:0: 'FateV2.Core.Unified.exists_eq_add_succ_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:496:0: 'FateV2.Core.Unified.length_take_le' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:497:0: 'FateV2.Core.Unified.mem_of_mem_take' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:498:0: 'FateV2.Core.Unified.mem_take_mono' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:499:0: 'FateV2.Core.Unified.mem_append_l' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:500:0: 'FateV2.Core.Unified.mem_append_r' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:501:0: 'FateV2.Core.Unified.not_mem_append_of' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:502:0: 'FateV2.Core.Unified.nd_head' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:503:0: 'FateV2.Core.Unified.nd_tail' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:504:0: 'FateV2.Core.Unified.mem_append_single' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:505:0: 'FateV2.Core.Unified.nodup_append_single' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:506:0: 'FateV2.Core.Unified.mapFin' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:507:0: 'FateV2.Core.Unified.mem_mapFin' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:508:0: 'FateV2.Core.Unified.mem_mapFin_of_mem' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:509:0: 'FateV2.Core.Unified.nodup_mapFin' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:510:0: 'FateV2.Core.Unified.mem_enumFin' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:511:0: 'FateV2.Core.Unified.mem_tail_of_ne' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:512:0: 'FateV2.Core.Unified.eq_false_of_eq' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:513:0: 'FateV2.Core.Unified.idxOf' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:514:0: 'FateV2.Core.Unified.toFin' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:515:0: 'FateV2.Core.Unified.idxOf_cons' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:516:0: 'FateV2.Core.Unified.idxOf_head' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:517:0: 'FateV2.Core.Unified.idxOf_tail' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:518:0: 'FateV2.Core.Unified.idxOf_ne_none' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:519:0: 'FateV2.Core.Unified.carrier_pos_of_inhabited' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:520:0: 'FateV2.Core.Unified.FinitelyCarried' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:521:0: 'FateV2.Core.Unified.carriedOfCover' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:522:0: 'FateV2.Core.Unified.cover_mapFin_self' does not depend on any axioms
+info: FateWorld/FateV2/Core/Unified.lean:523:0: 'FateV2.Core.Unified.carriedOfNameTable' does not depend on any axioms
+⚠ [3049/3051] Replayed FateWorld.FateV2.Core.SampleBounds
+warning: FateWorld/FateV2/Core/SampleBounds.lean:171:5: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: FateWorld/FateV2/Core/SampleBounds.lean:258:0: 'reduceSelf_test' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:259:0: 'FateV2.Core.SampleBounds.ediv_step' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:260:0: 'FateV2.Core.SampleBounds.ediv_zero_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:261:0: 'FateV2.Core.SampleBounds.ediv_le_self' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:262:0: 'FateV2.Core.SampleBounds.lt_succ_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:263:0: 'FateV2.Core.SampleBounds.lt_of_succ_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:264:0: 'FateV2.Core.SampleBounds.succ_le_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:265:0: 'FateV2.Core.SampleBounds.lt_of_one_le' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:266:0: 'FateV2.Core.SampleBounds.ediv_le_ediv' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:267:0: 'FateV2.Core.SampleBounds.ediv_zero_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:268:0: 'FateV2.Core.SampleBounds.exists_ediv_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/SampleBounds.lean:269:0: 'FateV2.Core.SampleBounds.ediv_le_ediv_succ' does not depend on any axioms
+⚠ [3050/3051] Replayed FateWorld.FateV2.Core.MonoConv
+warning: FateWorld/FateV2/Core/MonoConv.lean:1:0: Use the following replacements:
+- `BddAbove` for `Set.Bounded (· ≤ ·)`
+- `BddBelow` for `Set.Bounded (· ≥ ·)`
+- `IsCofinal` for `Set.Unbounded (· < ·)` in a linear order
+- `IsCoinitial` for `Set.Unbounded (· > ·)` in a linear order
+'Mathlib.Order.Bounded' has been deprecated: please replace this import by
+
+import Mathlib.Order.RelClasses
+import Mathlib.Order.Interval.Set.Basic
+import Mathlib.Order.Bounds.Defs
+warning: FateWorld/FateV2/Core/MonoConv.lean:239:10: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:243:2: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.antitone`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:239:10: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:245:2: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.reach`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:241:2: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.f`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:264:8: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.approach`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:279:4: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.shift`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:292:8: The namespace `MonoConv` is duplicated in the declaration `FateV2.Core.MonoConv.MonoConv.bot_le_apply`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Core/MonoConv.lean:409:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: FateWorld/FateV2/Core/MonoConv.lean:574:0: 'FateV2.Core.MonoConv.nat_zero_le' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:575:0: 'FateV2.Core.MonoConv.nat_le_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:576:0: 'FateV2.Core.MonoConv.nat_le_of_not_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:577:0: 'FateV2.Core.MonoConv.nat_witness_point' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:578:0: 'FateV2.Core.MonoConv.nat_witness_ne_zero' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:579:0: 'FateV2.Core.MonoConv.ldiv_step' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:580:0: 'FateV2.Core.MonoConv.ldiv_zero_of_lt' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:581:0: 'FateV2.Core.MonoConv.ldiv_le_self' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:582:0: 'FateV2.Core.MonoConv.le_add_mul' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:583:0: 'FateV2.Core.MonoConv.le_mul_succ' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:584:0: 'FateV2.Core.MonoConv.lt_add_two' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:585:0: 'FateV2.Core.MonoConv.witness_bound' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:586:0: 'FateV2.Core.MonoConv.scaled_approach' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:587:0: 'FateV2.Core.MonoConv.natZero_zero' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:588:0: 'FateV2.Core.MonoConv.natZero_antitone' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:589:0: 'FateV2.Core.MonoConv.zero_add_one' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:590:0: 'FateV2.Core.MonoConv.mf_zero' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:591:0: 'FateV2.Core.MonoConv.mf_succ' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:592:0: 'FateV2.Core.MonoConv.const_fails_reach' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:593:0: 'FateV2.Core.MonoConv.bounded_fails_antitone' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:594:0: 'FateV2.Core.MonoConv.core_bound' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:595:0: 'FateV2.Core.MonoConv.ldiv_zero_at' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:596:0: 'FateV2.Core.MonoConv.natScaled_reach' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:597:0: 'FateV2.Core.MonoConv.no_bot_impossible' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:598:0: 'FateV2.Core.MonoConv.MonoConv.approach' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:599:0: 'FateV2.Core.MonoConv.MonoConv.bot_le_apply' does not depend on any axioms
+info: FateWorld/FateV2/Core/MonoConv.lean:600:0: 'FateV2.Core.MonoConv.BotApproach.approach' does not depend on any axioms
+✔ [3051/3051] Built FateWorld.FateV2.Integration.CouplingMonoConvCapstone (26s)
+Build completed successfully (3051 jobs).
