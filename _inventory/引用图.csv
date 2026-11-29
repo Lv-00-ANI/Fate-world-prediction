@@ -109,7 +109,7 @@ Error.ErrProfileN,Error,6,3,2,真消费
 Error.EstimateErrorBound,Error,10,3,0,假接线
 Error.EtaMaxFromData,Error,4,2,0,假接线
 Error.FinCondIndepSymm,Error,12,0,0,孤立
-Error.FirstLayerBound,Error,24,3,0,假接线
+Error.FirstLayerBound,Error,24,4,1,真消费
 Error.FirstLayerCapstone,Error,27,2,0,假接线
 Error.FirstLayerExpectation,Error,9,2,0,假接线
 Error.FirstLayerExpected,Error,14,0,0,孤立
@@ -184,6 +184,7 @@ Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
+Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立

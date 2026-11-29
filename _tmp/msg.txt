@@ -1,60 +1,50 @@
-集成：SigmaLandscape 进入证明链（第 31 个 capstone）+ 一次严重的自查
+﻿集成：FirstLayerBound 进入证明链（第 32 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SigmaLandscapeCapstone.lean
+FateWorld/FateV2/Integration/FirstLayerBoundCapstone.lean
 
-消费四条（27 条真定理、被 import 3 次）：
-    variance_meanOf_two_roads     两条独立推导同一个方差
-    sigma_three_faces             方差的三条面孔
-    gauss_markov_iff_one          n=1 的 GM 取等判据
-    fastest_step_is_gauss_markov_equality  最快步即 GM 取等
+消费五条（20 条真定理、被 import 3 次）：
+    first_layer_bound_real       一般形式
+    first_layer_bound_clean      零噪声形式（假设更少）
+    first_layer_optimum          eta=1 时学习项为零
+    first_layer_bound_eta_one    eta=1 坍缩形式
+    concrete_bound               具体数值形式
 
 ## 三条组合定理
 
-  two_roads_same_variance         两套形式化描述同一对象（翻译许可证）
-  variance_three_faces            值 / 最小性 / 取等条件
-  gauss_markov_meets_fastest_step 统计最优 ⟷ 控制最优的接通
+  first_layer_real_and_clean       一般 + 零噪声（特化链第一级）
+  first_layer_eta_one_collapse     eta=1 坍缩 + 其技术前提
+  first_layer_concrete_witness     具体数值见证
 
-第三条是本轮最有价值的：
-  第 1 条是纯统计的（Gauss-Markov 取等判据）；
-  第 2 条是控制论的（最快学习率 η=1）。
-  它说明这两件事**是同一件事** —— 在最优学习率下，
-  稳态误差估计的方差恰好达到统计下界。
-  这不是「两个领域各证一条相似定理」，而是**它们在这一点上重合**。
+四种形式构成一条特化链：
+    real --[d=0]--> clean --[eta=1]--> eta_one --[具体数]--> concrete
+每一步丢掉一个假设、得到更强的结论。四层并置后下游可按需取用。
 
-## ⚠ 本轮的一次严重错误（已修正）
+第二条的要点：
+  eta_one 形式里那个 0 不是装饰 —— 它正是 first_layer_optimum 给出的等式。
+  只引坍缩形式会以为 sigmaLearn 1 … 只是碰巧为零；
+  加上前提定理才知道「eta=1 一步到位」在限界层的对应。
+  且 first_layer_optimum 需要 hn : 0 < n（n=0 时不为零），易漏。
 
-我在第一版里写了 sorry 来占位一个无法立即完成的分支。
-这**绝对不能接受** —— 目标要求的是真实可用的证明链。
+第三条的深层意义（回应源文件记录的审计 R249）：
+  旧版 first_layer_capstone 的 Omega 是自由变量，审计用任意
+  NormedAddCommGroup 复现了它（只需三角不等式）。
+  本定理左端是真实的端到端残差（含具体模型与具体参数），
+  因此不可能在任意群上成立 —— 这是「Omega 不再自由」的实证。
 
-修正方式：把缺失的前提 hv : 0 < GaussMarkovScalar.varOf P
-显式加入定理的假设列表（这正是源定理 gauss_markov_iff_one 的要求），
-于是不需要 sorry 就能完成证明。
+## 验收纪律已加强
 
-## 由此触发的全库自查
-
-见到 sorry 后我没有停留在「修这一处」，而是查了全库：
-
-    python _migration/check_sorry.py
-
-结果：
-    - 全库 'sorry' 字样全部出现在文档注释中（如「零 sorry 编译通过」这类说明）
-    - Meta/Domain.lean 的 'admit' 是**用户自定义的构造子与函数名**
-      （inductive AdmitResult 的 | admit，以及 def admit），
-      不是证明里的 admit tactic
-    - **因而全库真实 sorry / admit tactic 数量 = 0**
-    - 我的 31 个集成模块：零 sorry、零 admit
-
-新增工具 _migration/check_sorry.py：剥离注释后精确统计，
-避免被文档里的字样误导。
+每轮构建后附加 check_sorry.py：
+    Integration 目录中的 sorry/admit: 0
+指南中也补入了这条（含 Domain.lean 的 admit 是标识符非 tactic 的说明）。
 
 ## 引用图变化
 
-    真消费  352 -> 353
-    假接线  318 -> 317
-    模块数 1005 -> 1006
+    真消费  353 -> 354
+    假接线  317 -> 316
+    模块数 1006 -> 1007
 
 ## 累积
 
-集成模块 31 个，覆盖 41 个源模块。
+集成模块 32 个，覆盖 42 个源模块。
