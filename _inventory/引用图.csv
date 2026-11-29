@@ -26,7 +26,7 @@ Core.InvalidateClosureAll,Core,8,1,0,假接线
 Core.InvalidateDirectionCounterexample,Core,9,1,0,假接线
 Core.InvalidateMixed,Core,55,2,1,真消费
 Core.Judgment,Core,25,11,9,真消费
-Core.LawRuleIR,Core,66,1,0,假接线
+Core.LawRuleIR,Core,66,2,1,真消费
 Core.MonoConv,Core,32,1,0,假接线
 Core.NodupLemmas,Core,6,1,0,假接线
 Core.Ops,Core,22,6,3,真消费
@@ -197,6 +197,7 @@ Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
+Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立

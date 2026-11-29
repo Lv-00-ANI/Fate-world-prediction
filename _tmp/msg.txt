@@ -1,85 +1,84 @@
-集成：Demo.EdgeCases 进入证明链（第 55 个 capstone）
-      —— 边界用例库：主链前提的否证性证据
-
-## 选择理由
-
-Demo.EdgeCases 有 **75 条真实定理**（全库最多），被 1 个模块 import 却无调用。
-它不是「演示代码」而是「反例库」：
-集中记录退化情形下违反直觉的现象，作用是**给主链算法划定适用边界**。
+集成：Core.LawRuleIR 进入证明链（第 56 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/EdgeCasesCapstone.lean
+FateWorld/FateV2/Integration/LawRuleIRCapstone.lean
 
-消费五条，围绕四个反直觉现象：
-    zeroAllLaw_support_contains / zeroAllLaw_noSupport   口径陷阱
-    zeroResidual_not_accepts                              未使用但必要的前提
-    invalidate_self_loop / invalidate_cycle               环上失效传播
-    depsOfRoots_single                                    近名不同义
+消费六条（33 条真定理、被 import 1 次）：
+    univEqTheorem              判等完全保真
+    decl_forgets_pred          声明编码丢弃 PredId
+    decode_encode              真往返
+    decl_roundtrip             投影后往返
+    fam_roundtrip              族层往返只保三字段
+    lawJudgment_compose_support  复合支撑恒空
 
 ## 四条组合定理
 
-  zero_weight_two_measures       同一对象、相反结论（口径陷阱）
-  unused_but_necessary_premise   假设在证明里用不到，但不可省
-  cycles_break_dag_algorithms    环上失效传播不是偏序
-  near_names_differ              singleGraph ≠ selfGraph
+  equality_exact_but_decl_lossy   完全判等 vs 有损声明（核心对照）
+  roundtrip_two_strengths         真往返 vs 投影后往返
+  family_roundtrip_partial        结论形式即保真度证据
+  lawjudgment_support_stays_empty 特例退化（与第 169 轮不矛盾）
 
-## 四个现象的实质
+## 核心：IR 不是无损表示
 
-1. 口径陷阱（本轮最重要）：
-   1 在表里（vals 口径），但正权重支撑为空（noSupport 口径）。
-   **两条都真，因为数的不是同一样子**：
-     vals：表里有哪些键（含零权重）
-     noSupport：正权重的键（零权重不计）
-   若不显式区分口径，同一事实会被报告成矛盾。
-   下游任何在 vals 与 inSupp 之间搬运结论的代码，
-   都必须先确认权重非零 —— 否则会静默出错。
+univEqTheorem 是**完全**判等（iff，逐构造子验证，跨构造子用 Bool.noConfusion）。
+看起来像「IR 层一切精确」。
 
-2. 未使用的假设仍是必要假设：
-   源文件明确说「_hε 在本证明里用不到，但它是必须保留的前件：
-   没有它，ε < σ ≤ 0 时 0 仍可能落进 [σ-ε, σ+ε]，命题为假。」
-   这给出一条判定原则：**「假设是否必要」不能看证明是否用到它，
-   而要看去掉后命题是否仍真。**
+但 decl_forgets_pred 立刻打破这个印象：
+  不同的 p1 p2 给出**同一个** decl（rfl）。
+**所以 IR 在判等上精确，在字段内容上主动丢弃。**
+且丢弃是 rfl 级的 —— 是**设计选择**，不是实现疏忽。
 
-3. 环使最小不动点算法失效：
-   invalidate 的方向是「谁依赖我」；有环时成对出现。
-   于是「失效传播」在环上不是偏序 ——
-   任何依赖「失效集是最小不动点」的下游算法都必须先排除环。
-   **这类定理界定「什么图结构允许某类算法」**，而非给出某次结果。
+下游若只看到前者，会以为「IR 能完全代表原对象」，
+从而可能在需要谓词信息时**静默出错**。
 
-4. 近名不同义：
-   singleGraph（0 无依赖）上 depsOfRoots [0] = [0]（一次）；
-   selfGraph（0 自环）上按源文件对照会把 0 带两次。
-   名称相似但结构不同 —— 边界用例库专门记录的一类陷阱。
+## 「roundtrip」不等于「lossless」
 
-## 为什么这个模块值得接入
+decode_encode 是**真**往返：起点是完整 LawRef（含谓词），编码再解码能回到它。
 
-主链（Error / Loop / Predict）的算法都在「无环、正权重、ε ≥ 0」等前提下工作，
-而这个模块正是那些前提的**否证性证据**。
-把它接入证明链，等于把「主链为何需要这些前提」形式化。
+decl_roundtrip 的起点形态 <key, .defn, .body, deps, v> **已经**不含 PredId
+（那两位被 .defn/.body 占着）。所以它证明的是
+「**在丢失之后**，往返是恒等」——**不**证明「往返不丢失任何东西」。
 
-## 两次自我修正
+混为一谈会得出「IR 往返无损」这一错误结论。
 
-1. 第一版给「口径陷阱」写了 `→ True` 的空洞形式 ——
-   这正是第 149 轮识别的「语义空洞」。改为用真实定理
-   zeroAllLaw_noSupport（¬ ∃ w, w ∈ wt ∧ 0 < w）。
-   并在验收流程中加入了 `→ True` 的模式检查（现无命中）。
+## 「结论的弱化程度反推丢失的内容」
 
-2. 图的名称我猜成 cycleGraph，真实是 cycGraph。查源文件后修正。
+fam_roundtrip 的结论**没有**说 r' = r，只说三个字段相等。
+这正是因为 PredId 无法恢复。
+若作者能说 r' = r，他一定会那么写；结论弱化成三字段，
+就说明第四个字段确实丢了。
+
+**这是可复用的读法**：不必看实现，只看往返定理的结论形式，
+就能判断哪些字段可恢复。
+
+## 特例退化不是矛盾
+
+lawJudgment_compose_support：复合后支撑恒为空（rfl）。
+与第 169 轮「compose 扩大支撑」不矛盾：
+  一般性质说的是 j₁.support ⊆ (j₁.compose j₂).support；
+  LawJudgment 的 support **恒为 empty**，对空支撑「扩大」退化为保持。
+这与第 165 轮「sigma 唯一性不需凸性」（一般定理在特例上不需额外假设）
+是同一类现象。
+
+## 过程中的一次失败
+
+LawRef / AllowedWitness / LawCtx 三个命名空间未 open。
+失败模式 1 的重演。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无 True/trivial 空洞
+    无语义空洞
     olean = True
 
 ## 引用图变化
 
-    真消费  544 -> 545  (+1，本次覆盖 1 个模块)
-    假接线  126 -> 125  (-1)
-    孤立    359 -> 360
-    模块数  1029 -> 1030
+    真消费  545 -> 546  (+1)
+    假接线  125 -> 124  (-1)
+    孤立    360 -> 361
+    模块数  1030 -> 1031
 
 ## 累积
 
-集成模块 55 个，覆盖 77 个源模块。
+集成模块 56 个，覆盖 78 个源模块。
