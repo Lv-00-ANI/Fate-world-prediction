@@ -1,59 +1,53 @@
-集成：T1A2CI3 + RetreatPlan 进入证明链（第 47 个 capstone，覆盖 2 个源模块）
+集成：DSepMarkov + Core.Quote 进入证明链（第 48 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ForkRetreatCapstone.lean
+FateWorld/FateV2/Integration/DSepQuoteCapstone.lean
 
 一次覆盖两个假接线模块：
-    Predict.T1A2CI3（10 条真定理）
-        fork_full_package / fork_product_and_readsets
-    Predict.RetreatPlan（8 条真定理）
-        middleZone_empty_iff_injective / lost_coordinate_breaks_retreat
-        q33_retreat_plan / q33_retreat_iff_empty
+    Predict.DSepMarkov（7 条真定理）
+        dSep_of_isolated / head_adj_of_reachable
+    Core.Quote（5 条真定理）
+        decode_encode_core / encode_core_iff / encode_eq_imp_core
 
-## 五条组合定理
+## 四条组合定理
 
-  fork_package                   因子分解完整包（四项）
-  fork_readsets_concrete         读集具体化（{0,1} / {1,2} / {2}）
-  middle_zone_is_injectivity     中间地带为空 = 单射
-  lost_coordinate_kills_plan     坐标丢失破坏方案（具体机制）
-  retreat_plan_is_restated_premise  退守方案 = 前件的重述
+  isolated_gives_dsep        隔离顶点 ⟹ d-分离（结构性简化）
+  reachable_implies_edge     可达 ⟹ 必有出边（存在性保真）
+  quote_roundtrip_partial    往返保真 hyp/concl，但重置 Support/Status
+  quote_injective_on_core    编码在核心字段上单射（等价 + 单向）
 
-## 要点
+## 两条对比主线：部分保真的两种形态
 
-1. fork_package 的打包理由：
-   下游用因子分解时通常**同时**需要因子存在、正性（除法/对数）、
-   乘积式。若分四次引用，每处都要重新 obtain 并处理局部性。
-   注意第 4 项（0 < p x）是第 2+3 项的推论，但形式更直接可用。
+A. 图模块：保留**存在性**，丢弃**见证**
+   head_adj_of_reachable 只断言"X 中某顶点有出边"，
+   不给具体路径。这不是缺陷 —— 若只需「可达蕴含非平凡结构」，
+   存在性就够了。是有意的抽象层次选择。
 
-2. fork_readsets_concrete 的实用化：
-   上一条的读集形式是 insert v (forkDAG.parents v) —— 需展开才知道具体坐标。
-   本条给出字面集合 {0,1} / {1,2} / {2}，可直接用于
-   「某因子不依赖某坐标」的推理 —— 这是**结构证据**：
-   pi 0 不读 2、pi 2 不读 0,1。
-   与第 42 轮 sigma_of_split、第 160 轮 dsep_reduced_to_walks 同类型。
+B. 编码模块：保留**字段**，丢弃**其余字段**
+   decode_encode_core 表面上「可解码」听起来像完全往返，
+   但实际构造是 <j.hyp, j.concl, Support.empty, Status.proven> ——
+   Support 变空、Status 变 proven。
+   若不加说明，下游会以为 k = j，误用「解码后 Support 相同」这类假结论。
+   源文件在「尾项」里明确登记了这个丢失。
 
-3. 本轮最重要的诚实披露（源文件原文）：
-   > 「退守方案的有效性**精确等价于**前件，
-   >   故它**不是额外假设，是前件的重述**。」
-   这意味着：引入「退守方案」**不增加任何新承诺**。
-   若不加这条声明，读者会以为它是独立假设、需要额外论证；
-   而实际它与前件完全等价，没有增加任何内容。
-   这是「诚实登记」的第三例（前两例：Construction 的 combine_no_faith、
-   PearlGlobalMarkov 的 Iff.rfl 层）。
+**两者都诚实地界定了保真的范围，而不是声称完全保真。**
 
-4. lost_coordinate_kills_plan 把等价具体化：
-   等价（第 3 条）说明两个概念相同；破坏机制说明它在实践中如何被违反。
-   「等价 + 破坏机制」才是完整的 —— 找一对折叠即可验证方案失效。
+## 其余要点
 
-## 方法论：减少下游负担的两种做法
+1. isolated_gives_dsep 是「结构性简化」的典型：
+   一般 d-分离判定要检查所有 walk（见第 160 轮 dsep_reduced_to_walks）；
+   但顶点若隔离，就没有任何 walk 能离开它 ——
+   判定退化为只检查集合关系。三个前提（x ∉ Y, x ∉ Z, Y ⊥ Z）都不可省。
 
-A. 把常一起用的结论打成包（fork_package）
-B. 明确声明某结论等价于已有前提，不必当成新假设（retreat_plan_is_restated_premise）
+2. quote_injective_on_core 是「部分保真」的对偶：
+   保真的部分（hyp/concl）上编码单射；
+   丢弃的部分（Support/Status）上编码不区分。
+   它**不**声称整体单射 —— 这正是精确性所在。
 
 ## 一次通过
 
-读签名前置 + 照抄 open（T1A2 / T1A2CI / T1A2Substance / Modeling / Finset）。
+读签名前置 + 照抄 open，四条结论一次写对。
 
 ## 验收
 
@@ -62,11 +56,11 @@ B. 明确声明某结论等价于已有前提，不必当成新假设（retreat_
 
 ## 引用图变化
 
-    真消费  528 -> 530  (+2)
-    假接线  142 -> 140  (-2)
-    孤立    351 -> 352
-    模块数  1021 -> 1022
+    真消费  530 -> 532  (+2)
+    假接线  140 -> 138  (-2)
+    孤立    352 -> 353
+    模块数  1022 -> 1023
 
 ## 累积
 
-集成模块 47 个，覆盖 62 个源模块。
+集成模块 48 个，覆盖 64 个源模块。

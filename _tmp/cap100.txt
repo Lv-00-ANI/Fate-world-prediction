@@ -1,0 +1,53 @@
+﻿⚠ [723/730] Replayed FateWorld.FateV2.Modeling.CausDAG
+warning: FateWorld/FateV2/Modeling/CausDAG.lean:239:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [730/734] Replayed FateWorld.FateV2.Modeling.CausSeparation
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:205:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:486:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:558:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:684:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+ℹ [3001/3005] Replayed FateWorld.FateV2.Predict.DSepMarkov
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:194:0: 'FateV2.Predict.Stage2.DSepMarkov.bbInit_singleton_of_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:197:0: 'FateV2.Predict.Stage2.DSepMarkov.bbReachAux_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:200:0: 'FateV2.Predict.Stage2.DSepMarkov.bbReachable_singleton_of_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:203:0: 'FateV2.Predict.Stage2.DSepMarkov.bbReachableVertices_singleton_of_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:206:0: 'FateV2.Predict.Stage2.DSepMarkov.dSep_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:209:0: 'FateV2.Predict.Stage2.DSepMarkov.isActiveWalk_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FateWorld/FateV2/Predict/DSepMarkov.lean:212:0: 'FateV2.Predict.Stage2.DSepMarkov.head_adj_of_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3005/3005] Built FateWorld.FateV2.Integration.DSepQuoteCapstone (205s)
+Build completed successfully (3005 jobs).
