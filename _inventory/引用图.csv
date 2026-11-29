@@ -158,7 +158,7 @@ Error.SigmaFromAIC,Error,32,5,1,真消费
 Error.SigmaFromDomain,Error,16,7,1,真消费
 Error.SigmaFromInfoGain,Error,19,2,0,假接线
 Error.SigmaGammaFromData,Error,13,2,0,假接线
-Error.SigmaLandscape,Error,27,3,0,假接线
+Error.SigmaLandscape,Error,27,4,1,真消费
 Error.SigmaProvider,Error,1,2,0,假接线
 Error.SigmaToVerdict,Error,19,3,0,假接线
 Error.SigmaUnified,Error,17,1,0,假接线
@@ -199,6 +199,7 @@ Integration.SCMResidualCapstone,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
+Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
