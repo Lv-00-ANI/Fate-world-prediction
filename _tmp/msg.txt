@@ -1,45 +1,46 @@
-集成：WiringFrontdoor 进入证明链（第 21 个 capstone）
+集成：PearlLawRuleBridge 进入证明链（第 22 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/WiringFrontdoorCapstone.lean
+FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean
 
-消费四条（20 条真定理中被 import 5 次的模块）：
-    worldModel_frontdoor_identification             逐点形式
-    worldModel_frontdoor_identification_pointwise   全称形式
-    demoWorldModel_do_identifiable                  Bool demo 上的识别
-    demoWorldModel_do_ne_obs                        干预律 ≠ 观察律
+消费五条（19 条真定理、被 import 4 次）：
+    toLawRule_state_indep            构造对 c 无感
+    toLawRule_diag_eq                对角处与无上下文版本一致
+    toLawRule_eq_iff_L2_family_eq    忠实性（双向）
+    isPoint_toLawRule / deterministic_toLawRule
+    toLawRule_not_constraining       永不携带约束
 
-## 两条组合定理
+## 三条组合定理
 
-  frontdoor_identification_pointwise_and_universal  逐点 + 全称（两种形态）
-  frontdoor_identified_and_nontrivial               识别成立 + 非平凡见证
+  toLawRule_indep_but_diag_matches       丢上下文 + 对角仍一致
+  toLawRule_faithful_but_not_constraining 忠实 vs 不携带约束（核心）
+  toLawRule_isPoint_and_deterministic    点质量 ⟹ 确定性
 
 第二条是本轮核心价值：
-  只引「识别成立」⟹ 会以为干预律本来就是观察律的函数，
-                    识别是同义反复；
-  加上「干预律 ≠ 观察律」⟹ 才知道识别确实给出新信息。
+  忠实性说明构造在 L2_family 维上不丢信息（可区分性保持）；
+  not_constraining 说明构造在 (c,x) 维上丢掉全部约束信息。
+  只看到前者 ⟹ 以为 toLawRule 保留了 SCM 的全部内容；
+  只看到后者 ⟹ 以为构造毫无用处。
+  合起来才是精确陈述：它在分布族上忠实，但在「同一输入多可能输出」
+  这一结构上完全无能 —— 这正是「SCM → LawRule 方向有损」的定量刻画。
 
-这正是「前门准则不可省」的核心论证 ——
-一个可运行的 Bool 反例 + 一个可运行的 Bool 识别，
-共同确立「准则有内容」。
+## 本轮发现两条新失败模式（已补入指南）
 
-## 过程中的失败
+13. **local instance 不导出到下游模块**
+    源文件用 local instance 声明 MeasurableSpace Y / MeasurableSingletonClass Y，
+    下游集成模块拿不到，报 failed to synthesize instance 且看不出原因。
+    修法：在集成模块里重新声明同样的 local instance。
 
-R 未在作用域（?m.1）—— 在 FateV2.Predict.R242。
-源文件的 open 是带选择器的：
-    open FateV2.Predict.R242 (MargX Q MargXZ R Joint DoLaw ind)
-我只写了 open FateV2.Predict，没照抄这行。
-
-**教训**：open 行的**选择器**也是作用域的一部分，
-必须整段照抄（与失败模式 12 同理）。已补入指南。
+14. **variable (M : SCM X Y) 的圆括号使参数变为显式**
+    调用源定理必须写 toLawRule_not_constraining M，而非裸名。
 
 ## 引用图变化
 
-    真消费  342 -> 343
-    假接线  328 -> 327
-    模块数  995 -> 996
+    真消费  343 -> 344
+    假接线  327 -> 326
+    模块数  996 -> 997
 
 ## 累积
 
-集成模块 21 个，覆盖 31 个源模块。
+集成模块 22 个，覆盖 32 个源模块。

@@ -1,0 +1,62 @@
+﻿⚠ [1726/1728] Replayed FateWorld.FateV2.Rules.LawRule
+warning: FateWorld/FateV2/Rules/LawRule.lean:82:4: The namespace `LawRule` is duplicated in the declaration `FateV2.Rules.LawRule.LawRule`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: FateWorld/FateV2/Rules/LawRule.lean:87:4: Overlapping instance parameters in `Rule.toLaw`:
+
+⚠️ There are 2 `[MeasurableSpace Y.Carrier]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: FateWorld/FateV2/Rules/LawRule.lean:92:4: Overlapping instance parameters in `DetFun.toLaw`:
+
+⚠️ There are 2 `[MeasurableSpace Y.Carrier]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+✖ [1728/1728] Building FateWorld.FateV2.Integration.PearlLawRuleCapstone (16s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\PearlLawRuleCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\PearlLawRuleCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\PearlLawRuleCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\PearlLawRuleCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\PearlLawRuleCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:75:9: failed to synthesize instance of type class
+  Nonempty X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:76:59: failed to synthesize instance of type class
+  Nonempty X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:78:53: failed to synthesize instance of type class
+  Nonempty X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:79:30: Application type mismatch: The argument
+  x
+has type
+  X
+but is expected to have type
+  SCM ?m.35 ?m.36
+in the application
+  toLawRule_diag_eq x
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:102:40: Application type mismatch: The argument
+  toLawRule_not_constraining
+has type
+  ∀ (M : SCM ?m.66 ?m.67), ¬∃ c x, ∃ μ₁ ∈ M.toLawRule c x, ∃ μ₂ ∈ M.toLawRule c x, μ₁ ≠ μ₂
+but is expected to have type
+  ¬∃ c x, ∃ μ₁ ∈ M.toLawRule c x, ∃ μ₂ ∈ M.toLawRule c x, μ₁ ≠ μ₂
+in the application
+  ⟨toLawRule_eq_iff_L2_family_eq hp hq, toLawRule_not_constraining⟩
+error: FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean:115:3: Application type mismatch: The argument
+  isPoint_toLawRule
+has type
+  ∀ (M : SCM ?m.19 ?m.20), LawRule.IsPoint M.toLawRule
+but is expected to have type
+  LawRule.IsPoint M.toLawRule
+in the application
+  And.intro isPoint_toLawRule
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.PearlLawRuleCapstone
+lake.exe : error: build failed
+所在位置 行:22 字符: 1
++ & lake build FateWorld.FateV2.Integration.PearlLawRuleCapstone 2>&1 | ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

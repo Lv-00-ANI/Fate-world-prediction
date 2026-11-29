@@ -182,6 +182,7 @@ Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
+Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.ResidualCapstone,Integration,3,0,0,孤立
@@ -696,7 +697,7 @@ Predict.PearlCondIndepBridge,Predict,23,15,1,真消费
 Predict.PearlFork,Predict,20,4,1,真消费
 Predict.PearlGlobalMarkov,Predict,23,2,0,假接线
 Predict.PearlJointLaw,Predict,17,0,0,孤立
-Predict.PearlLawRuleBridge,Predict,28,4,0,假接线
+Predict.PearlLawRuleBridge,Predict,28,5,1,真消费
 Predict.PearlLawRuleBridgeConsumer,Predict,6,0,0,孤立
 Predict.PearlMarkov,Predict,9,3,0,假接线
 Predict.PearlMarkovBridgeG1,Predict,34,2,0,假接线
