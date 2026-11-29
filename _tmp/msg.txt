@@ -1,48 +1,50 @@
-集成：CausalRouteDo 进入证明链（第 27 个 capstone，一次通过）
+集成：BridgeZipA 进入证明链（第 28 个 capstone，一次通过）
+
+## 选择
+
+BridgeZipA 有 **36 条真实定理**、被 **6 个模块 import**，
+是本轮拦截到的最高价值候选（真定理数仅次于 SCMResidual 的 45）。
 
 ## 新增
 
-FateWorld/FateV2/Integration/CausalRouteDoCapstone.lean
+FateWorld/FateV2/Integration/BridgeZipACapstone.lean
 
-消费六条（10 条真定理、被 import 5 次）：
-    doLaw_eq_push / doLaw_eq_L2_do / doLaw_pU_preserved
-    doLaw_stable_under_do / doLaw_comp
-    L3_determines_doLaw
+消费五条：
+    subset_zStar                         下界
+    zStar_minimal                        上界性质（极小性）
+    zStar_eq_iff_readClosed              不溢出判据
+    zStar_exceeds_domain                 溢出反例（gch）
+    hole_iff                             洞判据
 
 ## 三条组合定理
 
-  doLaw_two_forms_and_pU_preserved   推前形式 + L2_do 形式 + 噪声保持
-  doLaw_stable_single_and_composite  单步稳定 + 复合稳定
-  L3_determines_interventional_law   L3_cf 决定干预律
+  zStar_lower_and_minimal        下界 + 上界（极小性是「两条一起」才有）
+  zStar_criterion_and_overflow   正向判据 + 否定反例
+  hole_criterion                 增量空 ⟺ 集合相等
 
-第一条的组合有实质：
-  推前形式供测度论、L2_do 形式供语义层，二者都是 rfl；
-  而 doLaw_pU_preserved 是推前公式的**技术前提** ——
-  之所以可以直接沿用 M.pU，正因为干预不动它。
+第一条的要点：
+  第 1 条说 zStar 够大（含住 Z），第 2 条说它够小（被任何合法 Z' 包住）。
+  **只有两条一起才是「极小」** —— 只引一知会以为它是上集或可能太小。
 
-第二条的组合有实质：
-  doLaw_comp 是 doLaw_stable_under_do 的**迭代形式**。
-  只引复合 ⟹ 不知为何成立；只引单步 ⟹ 不知能迭代。
-  并置后「干预是幂等半群作用」在 doLaw 层显式成立 ——
-  这正是 DoCalculus 的 do_idempotent/do_comp 在**分布层**的对应
-  （后者已在第 124 轮的 PredictBatch1 接入，是**结构层**陈述）。
+第二条与 SplitFromDAGCapstone（第 130 轮）同构：
+  只看到判据 ⟹ 会以为「检查语法条件就够，溢出不可能」；
+  zStar_exceeds_domain 恰恰表明溢出会发生（在 Fin 3 反例 gch 上）。
+  这是「条件性定理 + 无条件反例」的标准模式，已在库内出现两次。
 
-第三条与前面几条**类型不同**：
-  前面说「doLaw 由 pU 与 sg 决定」（构造性来源）；
-  本定理说「doLaw 由 L3_cf 决定」（信息论来源）。
-  后者更强：干预律不超出反事实分布的信息量 →
-  L2 层被 L3 层完全覆盖。这是 Pearl 层级结构的具体落点。
+第三条的要点：
+  ∀ v ∈ Z'∖Z, v ∉ Z' 看起来像**弱**陈述，实际等价于**强**的 Z' = Z。
+  并置使强弱关系一目了然。
 
 ## 一次通过
 
-读签名前置 + 照抄 open/universe，无迭代。
+读签名前置 + 照抄 open/universe/variable（含 {α} 的类型参数），无迭代。
 
 ## 引用图变化
 
-    真消费  348 -> 349
-    假接线  322 -> 321
-    模块数 1001 -> 1002
+    真消费  349 -> 350
+    假接线  321 -> 320
+    模块数 1002 -> 1003
 
 ## 累积
 
-集成模块 27 个，覆盖 37 个源模块。
+集成模块 28 个，覆盖 38 个源模块。

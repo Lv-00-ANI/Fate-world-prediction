@@ -175,6 +175,7 @@ Export.Coupling,Export,41,1,0,假接线
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
+Integration.BridgeZipACapstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
@@ -517,7 +518,7 @@ Predict.BridgeView2Elimination,Predict,17,1,0,假接线
 Predict.BridgeView3AtomStratification,Predict,15,0,0,孤立
 Predict.BridgeView9EdgeKernel,Predict,33,1,0,假接线
 Predict.BridgeView9EdgeKernelConsumer,Predict,15,0,0,孤立
-Predict.BridgeZipA,Predict,41,1,0,假接线
+Predict.BridgeZipA,Predict,41,2,1,真消费
 Predict.BridgeZipAConsumer,Predict,10,0,0,孤立
 Predict.BridgeZipDown,Predict,9,1,1,真消费
 Predict.BridgeZPrimeDSep,Predict,16,0,0,孤立
