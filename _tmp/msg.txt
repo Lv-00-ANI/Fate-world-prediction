@@ -1,49 +1,47 @@
-集成：ConvergenceOptimal 进入证明链（第 36 个 capstone）
+集成：AdjustmentUnified 进入证明链（第 37 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ConvergenceOptimalCapstone.lean
+FateWorld/FateV2/Integration/AdjustmentUnifiedCapstone.lean
 
-消费五条（13 条真定理、被 import 3 次）：
-    rate_eq_c_pow             速率两种记法同值
-    rate_one_minimal          eta=1 速率 <= 任何 eta
-    rate_strict_others        eta != 1 时严格小于
-    converges_fastest         误差层：eta=1 误差最小
-    convergence_optimal_summary  官方三合一
+消费四条（13 条真定理、被 import 3 次）：
+    frontdoor_works_without_separating_set   前门免分离集
+    backdoor_rejects_empty_adjustment        后门拒绝空调整集
+    zb_frontdoor_fails_backdoor_works        互补性
+    frontdoor_and_backdoor_both_correct_but_distinct  都正确但不同
 
-## 四条组合定理
+## 三条组合定理
 
-  rate_optimal_two_strengths    非严格 + 严格（两种强度）
-  rate_bridge                   |1-eta|^n = c eta ^n（两层的接点）
-  error_optimal_fastest         误差层最优性
-  convergence_summary_official  官方三合一（直接引用）
+  strategies_prerequisites   前门免前提 / 后门需构造（正反面对比）
+  zb_complementarity         前门失效恰是后门有效的原因
+  both_correct_but_distinct  「正确」不等于「唯一」
 
-## 两层结构
+## 三条的实质
 
-  速率层（rate_*）：纯标量序列 |1-eta|^n 的比较
-  误差层（converges_fastest）：把速率搬进 errA 抽象误差
+第一条：前门只需正性（不需分离集），后门必须提供非空调整集。
+两条合起来才是「前门更免前提、后门更需构造」这个对比 ——
+单看任一条都得不出。
 
-rate_bridge 是两层的接点：速率层用 c eta，误差层用 |1-eta|。
-没有这条等式，两层无法互相翻译 —— 它是 converges_fastest 证明的第一步。
+第二条（互补）：
+  只引「前门不可能」⟹ 以为两种方法都失效；
+  只引「后门可用」  ⟹ 以为后门总是可行（其实它有分离集义务）。
+  合起来才是：前门失效与后门有效是**同一结构事实的两面** ——
+  fZ 依赖 ux 使前门分解不可能，而 zb 上存在可用分离集。
+  这是「工具选择判据」的核心：不是哪个方法更好，
+  而是**这个模型的结构支持哪个方法**。
 
-rate_optimal_two_strengths 的要点：
-  只引非严格会以为「eta=1 只是并列最优之一」（其实它严格优于其它）；
-  只引严格则不知道 eta=1 自身的情形。
-  且严格版需要 hn : 0 < n（n=0 时两边都是 1）。
+第三条（最微妙）：
+  两个公式各自在自己的模型上正确（第 1、2 项），
+  但算出的干预律**不相等**（第 3 项）。
+  只看到「都正确」⟹ 会以为两条公式等价、可以互换；
+  加上「结论不同」⟹ 才知道它们是**针对不同模型的合法工具**，
+  不是同一个量的两种算法。
+  即：**「识别公式正确」不等于「识别公式唯一」**。
 
-## 方法上的一个坚持
+## 一次通过
 
-convergence_optimal_summary 本身已是三合一合取。
-我**直接引用它**，而不是手工拆开重组 ——
-这是第 144 轮的教训（当时我把六项错拆成四项，漏掉了两个深层信息）。
-
-## 过程中的失败
-
-Corrects / errA 未入作用域：
-  Corrects 在 FateV2.Loop（BoundWriteBack.lean 里定义在 Loop 下），
-  errA 在 FateV2.Loop.BoundWriteBack。
-  需要补 open FateV2.Loop.BoundWriteBack。
-另需显式声明 universe u。
+读签名前置 + 照抄 open，结论全部一次写对（含第三条那个 3 项合取，
+我提前读了 373-384 行确认）。
 
 ## 验收
 
@@ -52,10 +50,10 @@ Corrects / errA 未入作用域：
 
 ## 引用图变化
 
-    真消费  357 -> 358
-    假接线  313 -> 312
-    模块数 1010 -> 1011
+    真消费  358 -> 359
+    假接线  312 -> 311
+    模块数 1011 -> 1012
 
 ## 累积
 
-集成模块 36 个，覆盖 46 个源模块。
+集成模块 37 个，覆盖 47 个源模块。
