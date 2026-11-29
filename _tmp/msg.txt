@@ -1,71 +1,95 @@
-集成：DetFunToStep + Model.Time 进入证明链（第 49 个 capstone，覆盖 2 个源模块，一次通过）
+集成：MarkovBridgeTheorem + Modeling.Sigma 进入证明链
+      —— 第 50 个 capstone 里程碑（覆盖 2 个源模块）
+
+## 里程碑
+
+集成模块总数达 **50**，覆盖 **68 个源模块**。
+假接线从最初的 351 降至 **134**，真消费从 319 升至 **536**。
 
 ## 新增
 
-FateWorld/FateV2/Integration/TrajectoryPathCapstone.lean
+FateWorld/FateV2/Integration/PearlSigmaCapstone.lean
 
-一次覆盖两个主题相邻的假接线模块（都在讲「轨迹与迭代」）：
-    Model.DetFunToStep（4 条真定理）
-        lawDetToStep_isStep / trajOfLaw_eq_iterate_lawDetToStep
-    Model.Time（7 条真定理）
-        Trajectory.step_succ / Slice.iter_succ / Slice.iter_mech
+一次覆盖两个假接线模块：
+    Predict.MarkovBridgeTheorem（3 条真定理）—— Pearl 1.2.4 双向桥
+    Modeling.Sigma（7 条真定理）—— sigma 唯一性与非平凡桥
 
-## 两条组合定理
+## 三条组合定理
 
-  step_legit_and_trajectory_is_iterate
-      lawDetToStep 确实是 Step，且轨迹 = 它的迭代
-  trajectory_recurrence_and_invariant
-      递推律（step/iter）+ 机制正交性
+  pearl_bidirectional            双向等价（反方向需正性）
+  chain_markov_channel           第三条通道（ChainMarkov）
+  sigma_unique_no_convexity      sigma 唯一性（不需凸性）
+  bridge_nontrivial_and_transfers  桥非恒真 + 传递
 
-## 核心：两条构造路径的同一性
+## 核心：Pearl 1.2.4 的三条通道
 
-路径 A（DetFunToStep，自下而上）：
-  从 LawRule 出发构造 lawDetToStep（一个 Step），
-  再证明 trajOfLaw n = lawDetToStep^[n] x0。
-  lawDetToStep_isStep 是这条路径的**合法性前提** ——
-  它验证构造出来的函数确实属于 Step 类型（类型对齐不是显然的：
-  涉及 F.X.Carrier / F.U.Carrier / F.Ν / F.Θ / F.Act 多个参数）。
+| 假设 | 结论 CondMul | 额外前提 |
+|---|---|---|
+| 可分离 | ✓ | 无 |
+| CondMul | （反向）可分离 | **正性** |
+| ChainMarkov | ✓ | 无（假设本身更强） |
 
-路径 B（Time，自上而下）：
-  从 Trajectory / Slice 的定义出发证明递推律
-  （step_succ、iter_succ 都是 rfl 级）。
+不对称是本质的：正向不需要前提（纯代数展开）；
+反向需要正性 —— 因为要从乘积等式**构造**出 f, g 必须除以边缘概率。
+若 p 在某点为零，「除以边缘」失效，反向不成立。
 
-两者的联系：
-  A 的「轨迹 = 迭代」与 B 的「迭代 = Trajectory.step」是同一个结构，
-  只是入口不同（A 从 LawRule 构造，B 从定义展开）。
-  并置后才确认：**两条路径在「按步迭代」这一层是统一的** ——
-  这正是「LawRule 层可以驱动 Trajectory 层」的技术基础。
+所以 Pearl 1.2.4 **不是**无条件的「两种表述等价」，
+而是「**在正分布上**两种表述等价」——
+这正是源文件把两个方向分成两条定理的原因。
 
-## 「机制正交」是最重要的结构事实
+## sigma 唯一性 vs 第 35 轮的对比（值得记录）
 
-Slice.iter_mech：连走 n 步，mech 不变。
-它使「演化」与「机制修改」成为**两条独立通道** ——
-源文件明确说下游（回写层）需要分开推理。
-若机制在迭代中会变，就无法把二者分离处理。
+第 35 轮 DecompositionCapstone：严格凸 + 强制 ⟹ 唯一最小**点** gamma。
+本轮 Sigma：两个边界 ⟹ 唯一 **sigma**（gamma 可以不同！）
 
-## 「递推律抽出」的手法
+**这不需要任何凸性、连续性、强制性** —— 证明只是双向不等式：
+  sigma1 <= E gamma2 = sigma2 且 sigma2 <= E gamma1 = sigma1。
 
-step_succ / iter_succ 都是定义上的 rfl 级递推，但源文件单列，
-理由是「使下游可以按一步而不是按递归式推理」。
-这是「把定义性事实提升为可用引理」的常见手法：
-定义是递归的，但下游需要一步的形态；单列一条 rfl 定理避免每次 cases n。
+对比揭示：**sigma（值）总是唯一，gamma（位置）不总是** ——
+因为 sigma 被定义强制相等，而 gamma 是取得该值的位置，可能有多处。
 
-## 一次通过
+## 「否定平凡性」—— 本项目少见但重要的一类陈述
 
-读签名前置 + 照抄 open（Predict / Rules / Model）。
+sigmaBridge_not_trivially_true：�� ∀ a b, SigmaBridge a b
+（取 a=0, b=1 即失败）
+
+若无人指出，读者会以为 SigmaBridge 弱到自动成立（如恒等关系），
+那「桥」就没有信息量，传递引理也只是重言式。
+本定理证明它**不**恒真，于是 sigmaBridge_transfer 成为**真正的约束**。
+
+前几轮多见的是「登记某结论无内容」（Quote 的部分保真、
+RetreatPlan 的前件重述、PearlGlobalMarkov 的 Iff.rfl 层）；
+这里方向相反：证明某关系**不是**平凡的。
+
+## 过程中的失败
+
+缺 [Nonempty α] [Nonempty β]（源定理 condMul_implies_separable 要求的）。
+失败模式 11 的重演：实例参数必须逐项对照源文件。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     olean = True
+    Build completed successfully (3547 jobs)
 
 ## 引用图变化
 
-    真消费  532 -> 534  (+2)
-    假接线  138 -> 136  (-2)
-    孤立    353 -> 354
-    模块数  1023 -> 1024
+    真消费  534 -> 536  (+2)
+    假接线  136 -> 134  (-2)
+    孤立    354 -> 355
+    模块数  1024 -> 1025
 
-## 累积
+## 50 个 capstone 的完整轨迹
 
-集成模块 49 个，覆盖 66 个源模块。
+    轮次      capstone    真消费    假接线
+    115         1          319       351
+    125        10          323       351（测量修正前）
+    135        20          342       328
+    145        30          352       318
+    155        40          361       309
+    156      （测量修正） 520       150
+    165        50          536       134
+
+## 剩余
+
+假接线 134，剩余 91 轮。按每轮 1.5 个约需 89 轮 —— 仍恰好可完成。

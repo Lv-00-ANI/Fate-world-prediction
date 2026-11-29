@@ -201,6 +201,7 @@ Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
 Integration.OptimalityChainCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
+Integration.PearlSigmaCapstone,Integration,4,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
 Integration.PushCorrectnessCapstone,Integration,3,0,0,孤立
@@ -475,7 +476,7 @@ Modeling.SCMGraph,Modeling,52,4,2,真消费
 Modeling.SCMGraphSemantics,Modeling,10,0,0,孤立
 Modeling.SCMKernel,Modeling,24,0,0,孤立
 Modeling.SCMSemantics,Modeling,6,21,12,真消费
-Modeling.Sigma,Modeling,11,2,0,假接线
+Modeling.Sigma,Modeling,11,3,1,真消费
 Modeling.SumMulSep,Modeling,6,1,0,假接线
 Modeling.SumMulSepFull,Modeling,10,1,0,假接线
 Modeling.SumSeparation,Modeling,2,1,0,假接线
@@ -681,7 +682,7 @@ Predict.MainTheoremCFinal,Predict,6,2,1,真消费
 Predict.MarkovBridge,Predict,5,0,0,孤立
 Predict.MarkovBridgeAncestral,Predict,3,2,1,真消费
 Predict.MarkovBridgeReal,Predict,4,8,6,真消费
-Predict.MarkovBridgeTheorem,Predict,3,3,0,假接线
+Predict.MarkovBridgeTheorem,Predict,3,4,1,真消费
 Predict.MarkovBridgeTopo,Predict,7,1,1,真消费
 Predict.MarkovEquivalence,Predict,23,7,2,真消费
 Predict.MarkovFaithfulness,Predict,22,0,0,孤立
