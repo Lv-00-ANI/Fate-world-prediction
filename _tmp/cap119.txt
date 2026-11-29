@@ -1,0 +1,19 @@
+﻿⚠ [5/7] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3035/3037] Replayed FateWorld.FateV2.Export.Carrier
+warning: FateWorld/FateV2/Export/Carrier.lean:347:0: Definition `someIdxEq_witness` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: FateWorld/FateV2/Export/Carrier.lean:680:60: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3037/3037] Built FateWorld.FateV2.Integration.OpsExportCapstone (21s)
+Build completed successfully (3037 jobs).

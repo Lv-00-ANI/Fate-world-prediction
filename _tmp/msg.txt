@@ -1,56 +1,68 @@
-集成：Export.Coupling + Core.MonoConv 进入证明链（第 57 个 capstone，覆盖 2 个源模块）
-
-## 本轮先做了一次筛选器升级
-
-新增 _migration/_pick2.py：在原有筛选基础上加 **stub 检测**。
-发现 Error.VerdictUniversal 虽有 69 条定理，但有 **198 处 Stub** —— 应予排除。
-按「stub=0 且定理数最多」排序，新的头部是：
-    Export.Coupling       33 条  0 stub
-    Core.MonoConv         27 条  0 stub
-
-**这纠正了此前的排序逻辑**：定理数多是必要条件，但不能有 stub。
+集成：Core.OpsAlgebra + Export.Completeness 进入证明链（第 58 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/CouplingMonoConvCapstone.lean
+FateWorld/FateV2/Integration/OpsExportCapstone.lean
 
-消费六条：
-    Export.Coupling:  comp_id_left / coupling_comp_triangle
-                      derivation_collapses / joint_sigma_tight
-    Core.MonoConv:    approach / const_fails_reach / no_bot_impossible
+一次覆盖两个 0-stub 的实质模块：
+    Core.OpsAlgebra（26 条真定理）—— 判定复合的代数结构
+    Export.Completeness（26 条真定理）—— 导出完备性与不可重构性
 
-## 四条组合定理
+## 五条组合定理
 
-  unit_law_is_definitional        单位律是 rfl 级 + 复合保中间环节
-  collapse_and_tightness          推导塌缩 + 联合 sigma 取等
-  approach_with_constant_refutation  主定理 + 常数不可达反例
-  bot_approach_impossible         无下界时结构不可实例化
+  compose_assoc_structure      支撑是并（定义性）+ 结合律
+  four_ops_consistent          三算子在同一边界上一致单调
+  ops_swap_conclusion          两算子交换 -> 结论分量交换
+  complete_but_not_reconstructible  完备性
+  export_is_genuinely_lossy    导出层确实不可重构
+  noninjective_implies_not_reconstructible  非单射 -> 不可重构
 
-## 核心对比：结构可以很薄，也可以很有约束
+## 核心洞察：「完备 ⟉ 可重构」
 
-Coupling 的 comp_id_left 是 **rfl 级** ——
-单位律按定义成立，不需要任何额外假设。这是范畴结构最强形式。
+exportAll_complete 保证导出**不遗漏**任何条目（完备性）；
+export_layer_not_reconstructible 证明导出层**无法**恢复原输入（不可重构）。
 
-而 MonoConv 的 BotApproach 存在性**有条件**：
-若预序没有下界（∀ bot, ∃ x, ¬ bot ≤ x），则 BotApproach β 不可能（False）。
-**即：类型的可实现性本身是一个定理，而非隐含假设。**
+**两者可以同时成立** —— 这正是一个重要设计事实：
+「完备」（包含全部）与「可逆」（能恢复）是**不同的要求**。
 
-**同为「结构」概念，其刚性可以相差极大** —— 这个对比是本文件的核心。
+只看到前者 ⟹ 以为「导出是忠实的」；
+只看到后者 ⟹ 以为「导出无用」。
+合起来才是精确图景：**导出完备但单向**。
 
-## 反例比正定理更有价值
+## 不可重构是定理，不是假设
 
-approach 只说「有 antitone + reach 就够了」。
-const_fails_reach 说明去掉 reach 不行（常数序列）。
-源文件还有反例 2：去掉 antitone 后 approach 的**结论本身为假**。
+export_layer_not_reconstructible：¬ ∃ g : Unit → Nat, ∀ M, g () = M
+证明用 0 ≠ 1：若存在，则 g () = 0 且 g () = 1，矛盾。
 
-合起来才是完整的适用性刻画：**两个假设都是必要的**。
-这是本项目反复出现的「假设必要性」论证
-（第 170 轮 _hε 不可省、第 35 轮 Decomposition 的凸性分界）。
+导出层是 Unit → Nat（只给出一个数），目标是 Nat。
+一个 Unit 只能承载一个 Nat，不可能编码任意 Nat。
+
+**这不是「还没做完」，而是「设计上做不到」** ——
+信息论下界的具体实例：输出类型的信息量小于输入类型。
+
+这与第 171 轮 LawRuleIR 的「IR 不是无损表示」是同一类结论。
+
+## 判定代数：结合律不是平凡的
+
+compose_assoc 用 eq_of_fields 分四字段：
+  hyp/concl 是定义性的（rfl）；
+  support 需要集合并的结合律（union_assoc）；
+  status 需要「较弱」关系的结合律（weaker_assoc）。
+
+所以结合律把两类**不同**的代数性质（集合的、序的）同时用上。
+compose_support_eq_union 把这个「定义性的那一半」显式列出，
+使读者能看清哪部分免费、哪部分要证。
+
+## 一条实用的判定方法
+
+noninjective_implies_not_reconstructible：
+若 f 非单射，则 f 不可重构（不存在左逆）。
+**只需找一对 a ≠ b 使 f a = f b**，不必直接论证「不存在 g」。
+这是 injective_of_reconstruct 的逆否使用。
 
 ## 过程中的一次失败
 
-MonoConv 是嵌套命名空间（FateV2.Core.MonoConv.MonoConv），
-需要同时 open 两层。
+Judgment / Support / Status 三个命名空间未 open（失败模式 1 重演）。
 
 ## 验收
 
@@ -60,12 +72,12 @@ MonoConv 是嵌套命名空间（FateV2.Core.MonoConv.MonoConv），
 
 ## 引用图变化
 
-    真消费  546 -> 548  (+2)
-    假接线  124 -> 122  (-2)
-    孤立    361 -> 362
-    模块数  1031 -> 1032
-    真消费占比 52% -> 53%
+    真消费  548 -> 550  (+2)
+    假接线  122 -> 120  (-2)
+    孤立    362 -> 363
+    模块数  1032 -> 1033
+    真消费占比 53%（稳定）
 
 ## 累积
 
-集成模块 57 个，覆盖 80 个源模块。
+集成模块 58 个，覆盖 82 个源模块。

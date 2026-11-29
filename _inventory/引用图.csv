@@ -30,7 +30,7 @@ Core.LawRuleIR,Core,66,2,1,真消费
 Core.MonoConv,Core,32,2,1,真消费
 Core.NodupLemmas,Core,6,1,0,假接线
 Core.Ops,Core,22,6,3,真消费
-Core.OpsAlgebra,Core,26,1,0,假接线
+Core.OpsAlgebra,Core,26,2,1,真消费
 Core.Pointwise,Core,13,1,0,假接线
 Core.Quote,Core,8,4,1,真消费
 Core.Rec,Core,3,2,1,真消费
@@ -170,7 +170,7 @@ Error.VerdictGeneral,Error,52,3,2,真消费
 Error.VerdictTheory,Error,34,3,1,真消费
 Error.VerdictUniversal,Error,83,1,0,假接线
 Export.Carrier,Export,51,4,2,真消费
-Export.Completeness,Export,31,1,0,假接线
+Export.Completeness,Export,31,2,1,真消费
 Export.Coupling,Export,41,2,1,真消费
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
@@ -204,6 +204,7 @@ Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.MonoBackdoorCapstone,Integration,4,0,0,孤立
 Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
+Integration.OpsExportCapstone,Integration,6,0,0,孤立
 Integration.OptimalityChainCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PearlSigmaCapstone,Integration,4,0,0,孤立
