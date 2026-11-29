@@ -1,50 +1,50 @@
-集成：BridgeZipA 进入证明链（第 28 个 capstone，一次通过）
+集成：ErrorCriterionUnified 进入证明链（第 29 个 capstone）
 
 ## 选择
 
-BridgeZipA 有 **36 条真实定理**、被 **6 个模块 import**，
-是本轮拦截到的最高价值候选（真定理数仅次于 SCMResidual 的 45）。
+重跑筛选器后发现：ErrorCriterionUnified 有 **38 条真实定理**（此前按定义数
+排序时被排在后面），被 3 个模块 import 却无调用。
 
 ## 新增
 
-FateWorld/FateV2/Integration/BridgeZipACapstone.lean
+FateWorld/FateV2/Integration/ErrorCriterionUnifiedCapstone.lean
 
-消费五条：
-    subset_zStar                         下界
-    zStar_minimal                        上界性质（极小性）
-    zStar_eq_iff_readClosed              不溢出判据
-    zStar_exceeds_domain                 溢出反例（gch）
-    hole_iff                             洞判据
+消费四条：
+    criterion_unified        五判据统一（实为六项）
+    canonical_three_faces    Canonical 的三种面孔
+    boundary_does_not_imply_criterion_uniform
+    criterion_uniform_does_not_imply_boundary
 
 ## 三条组合定理
 
-  zStar_lower_and_minimal        下界 + 上界（极小性是「两条一起」才有）
-  zStar_criterion_and_overflow   正向判据 + 否定反例
-  hole_criterion                 增量空 ⟺ 集合相等
+  criterion_unified_and_strengthened  五判据统一（完整六项）
+  canonical_three_faces_explicit      区间 / 带损失 / 对数三面孔
+  boundary_criterion_incomparable     两个方向的互不蕴含
 
-第一条的要点：
-  第 1 条说 zStar 够大（含住 Z），第 2 条说它够小（被任何合法 Z' 包住）。
-  **只有两条一起才是「极小」** —— 只引一知会以为它是上集或可能太小。
+第三条是本文件真正的价值：
+  前两条说明「五种判据是同一个东西」；
+  这条说明那个东西与「存在全局拟合边界」**不是**同一件事。
+  只看到统一 ⟹ 会以为判据系统完全刚性；
+  加上两向反例 ⟹ 才知道 Canonical（逐点）与 HasFitBoundary（全局存在性）
+  属于两个层次。
 
-第二条与 SplitFromDAGCapstone（第 130 轮）同构：
-  只看到判据 ⟹ 会以为「检查语法条件就够，溢出不可能」；
-  zStar_exceeds_domain 恰恰表明溢出会发生（在 Fin 3 反例 gch 上）。
-  这是「条件性定理 + 无条件反例」的标准模式，已在库内出现两次。
+  两个方向都给出反例，才完整确立「互不蕴含」——
+  只给一个方向只能说明「单向不成立」。
 
-第三条的要点：
-  ∀ v ∈ Z'∖Z, v ∉ Z' 看起来像**弱**陈述，实际等价于**强**的 Z' = Z。
-  并置使强弱关系一目了然。
+## 过程中的一次修正
 
-## 一次通过
-
-读签名前置 + 照抄 open/universe/variable（含 {α} 的类型参数），无迭代。
+我按 4 项写了 criterion_unified 的展开，报错后查出它实为 6 项：
+  第 5 项是退化区（σ < 0 时判据恒假），
+  第 6 项是唯一正向联系（边界点处判据必成立）。
+  改成直接使用 criterion_unified 本身（而非手工展开），
+  既省事又完整保留了这两项深层信息。
 
 ## 引用图变化
 
-    真消费  349 -> 350
-    假接线  321 -> 320
-    模块数 1002 -> 1003
+    真消费  350 -> 351
+    假接线  320 -> 319
+    模块数 1003 -> 1004
 
 ## 累积
 
-集成模块 28 个，覆盖 38 个源模块。
+集成模块 29 个，覆盖 39 个源模块。

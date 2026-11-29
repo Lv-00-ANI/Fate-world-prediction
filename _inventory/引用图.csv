@@ -98,7 +98,7 @@ Error.ErrorBoundE6,Error,24,0,0,孤立
 Error.ErrorBoundE78,Error,5,0,0,孤立
 Error.ErrorCriterion,Error,20,5,1,真消费
 Error.ErrorCriterionImpliesBound,Error,32,2,0,假接线
-Error.ErrorCriterionUnified,Error,41,3,0,假接线
+Error.ErrorCriterionUnified,Error,41,4,1,真消费
 Error.ErrorDimUnified,Error,13,2,0,假接线
 Error.ErrorGraph,Error,17,2,0,假接线
 Error.ErrorMagnitude,Error,33,4,1,真消费
@@ -183,6 +183,7 @@ Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
+Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
