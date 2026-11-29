@@ -1,64 +1,71 @@
-集成：ErrDefinitions + ClosureStableFinal2 进入证明链（第 61 个 capstone，覆盖 2 个源模块）
+集成：Layer1NoisyChain + WiringFourOperators 进入证明链（第 62 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ErrDefClosureCapstone.lean
+FateWorld/FateV2/Integration/Layer1FourOpsCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Error.ErrDefinitions（21 条真定理）—— 误差的定义性质
-    Core.ClosureStableFinal2（20 条真定理）—— 闭包增量计数
+    Error.Layer1NoisyChain（20 条真定理）—— 噪声在链上的累积行为
+    Rules.WiringFourOperators（19 条真定理）—— 四算子联合可用性
 
 ## 四条组合定理
 
-  error_ignores_plan_and_crosses_functorals  只依赖轨迹 + 不依赖 plan
-  band_criterion_both_functorals             带内 iff + 跨泛函损失相等
-  count_subadditive_and_unit                 次可加 + 单元素界
-  expandable_gives_witness                   从布尔判定提取见证
+  drift_definition_and_degenerate_point  漂移定义式 + n=0 退化点
+  reuse_does_not_accumulate              复用观测 ⟹ 不累积
+  est_noise_does_not_decay               est 的 L¹ 幅度不随迭代衰减
+  four_operators_work_with_standard_gamma  标准 gamma 下相容 + 共同不动点
+  arbitrary_gamma_fails                  任意 gamma 不相容（反例）
 
-## 核心一：「不依赖」是误差定义的核心内容
+## 核心一：噪声的两种相反行为必须分开陈述
 
-trackErr_congr_traj：只依赖轨迹。
-trackErr_plan_irrel：plan 任意替换，误差不变（rfl）。
+同一个迭代公式 noisyIter，在两种观测模式下行为相反：
+  复用观测（reuse_does_not_accumulate）：limsup = 0，噪声收敛到零；
+  新样本  （源文件 noise_fresh_accumulation）：累积到 d/(1-r)，有非零稳态。
 
-**为什么「不依赖」值得专门证明**：
-  它们说的不是「等于某个值」，而是「与某个字段无关」。
-  **这类陈述界定接口**：
-    算误差只需轨迹（不是 Scenario 全体）；
-    缓存误差只需以轨迹为键（换 plan 不必重算）。
+**只看到任一条都会得出错误的一般结论**：
+  只看复用   ⟹ 以为噪声总会消失（过度乐观）
+  只看新样本 ⟹ 以为噪声必然积累（过度悲观）
 
-  **「不依赖」比「依赖什么」更难验证** —— 它是**全称否定**
-  （对任意替换都成立）。
+正确陈述：**噪声行为取决于观测的「新鲜度」，不是迭代本身的性质。**
 
-## 核心二：次可加而非加性
+est_noise_does_not_decay 提供了「新样本会累积」的机制：
+右端 2√(varOf P / n) 只依赖**样本量 n**，不依赖**迭代步** ——
+即每次估计的噪声幅度不随时间衰减，于是会累积。
 
-cntNew_append_le：cntNew B (as ++ bs) ≤ cntNew B as + cntNew B bs。
+drift_definition_and_degenerate_point 的 n=0 单列：
+它是「除以零被定义为零」的边界。下游在 n=0 处套用 n>0 的性质会出错。
 
-若 as 与 bs 有**重复**元素，拼接后计数**小于**两者之和（重复只算一次）。
-所以正确关系是**不等式**。
-**若误以为相等，会在有重复时得出错误上界** ——
-而重复在增量构建中恰恰常见（同一文件被多处依赖）。
+## 核心二：联合相容性需特定 gamma
 
-## 核心三：从布尔判定提取见证
+four_operators_joint_compatibility：在**标准泛化** gammaK 下四算子联合相容。
+four_operators_common_fixed_point：四算子有共同不动点。
 
-expandable_witness：若 expandable g B fr = true，
-则存在 r ∈ fr 使 inb r B = true 且 depsOf g r 非空。
+arbitrary_gamma_fails 是反例：取 gammaTop、B = ∅，
+  α(gammaTop ∅) = closureOp univ = univ
+  α ∅ = closureOp ∅ = ∅
+  univ ≠ ∅，故不相等。
 
-布尔值只告诉「可以扩展」，**不说怎么扩**；
-见证给出**具体哪个 r** 及其两个必要条件。
-**「从布尔判定提取见证」是把判定转化为可行动信息的关键一步。**
+**反例把「前件不可省」变成可验证的事实** ——
+源文件明确登记：若去掉「gamma 是标准泛化」这一前件
+（声称任意 GenOp 与 α、υ 相容），命题为**假**。
 
-## 第三次自我修正（语义空洞已成本能检查项）
+这与第 35 轮 Decomposition、第 143 轮 BridgeZipA 是同一模式：
+**正定理（带前件）+ 反例（去前件后为假）= 前件必要性的完整证明。**
 
-第一版给「不依赖 plan」写了 `(∀ plan, True = True)` ——
-这是第 149、170、174 轮同类错误的**第四次**。
+## 两个模块的共同点：拒绝一刀切
 
-已改为使用真实的 trackErr_plan_irrel
-（`trackErr d trueTraj n {s with plan := plan'} = trackErr d trueTraj n s`），
-并把 `True = True` 加入验收模式检查（现无命中）。
+    Layer1NoisyChain:     复用 ⟹ 不累积 | 新观测 ⟹ 累积
+    WiringFourOperators:  标准 gamma ⟹ 相容 | 任意 gamma ⟹ 不相容
 
-**这个错误反复出现说明：写「不依赖」型陈述时最容易滑向空洞形式。**
-因为「与 X 无关」很容易被写成「对任意 X 是恒真的」。
-**正确写法必须是：对任意 X 替换，函数值不变** —— 即等式，而非恒真命题。
+**两者都拒绝给出虚假的一般性断言，而是精确标出条件的边界。**
+这是本项目证明工程的一贯品质。
+
+## 过程中的两次迭代
+
+K3 在 FateV2.Rules.AlphaInstance（不是 Wiring 里）；
+noisyIter 需要 open FateV2.Loop.ClosedLoopNoisy。
+**教训**：K3 这类具体实例常量，其命名空间与使用它的定理所在命名空间
+往往不同 —— 必须单独查明。
 
 ## 验收
 
@@ -68,11 +75,12 @@ expandable_witness：若 expandable g B fr = true，
 
 ## 引用图变化
 
-    真消费  554 -> 556  (+2)
-    假接线  116 -> 114  (-2)
-    孤立    365 -> 366
-    模块数  1035 -> 1036
+    真消费  556 -> 558  (+2)
+    假接线  114 -> 112  (-2)
+    孤立    366 -> 367
+    模块数  1036 -> 1037
+    假接线占比 11% -> 10%
 
 ## 累积
 
-集成模块 61 个，覆盖 88 个源模块。
+集成模块 62 个，覆盖 90 个源模块。

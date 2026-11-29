@@ -128,7 +128,7 @@ Error.GridGeometry,Error,8,1,0,假接线
 Error.H3LowerBound,Error,14,0,0,孤立
 Error.H5AdjudicationK,Error,15,1,1,真消费
 Error.InfoCompleteness,Error,17,2,1,真消费
-Error.Layer1NoisyChain,Error,21,1,0,假接线
+Error.Layer1NoisyChain,Error,21,2,1,真消费
 Error.LipschitzFromFinite,Error,6,2,1,真消费
 Error.LipschitzTransfer,Error,11,1,0,假接线
 Error.LoopBound,Error,7,1,0,假接线
@@ -201,6 +201,7 @@ Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
+Integration.Layer1FourOpsCapstone,Integration,5,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
@@ -1033,5 +1034,5 @@ Rules.VersionSpace,Rules,27,1,1,真消费
 Rules.VersionSpaceBoundary,Rules,11,0,0,孤立
 Rules.WiringFCAAlpha,Rules,31,1,1,真消费
 Rules.WiringFCAAlphaConsumer,Rules,26,0,0,孤立
-Rules.WiringFourOperators,Rules,28,1,0,假接线
+Rules.WiringFourOperators,Rules,28,2,1,真消费
 Rules.WiringFourOpFixed,Rules,30,3,2,真消费
