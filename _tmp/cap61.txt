@@ -1,0 +1,20 @@
+﻿✖ [2999/2999] Building FateWorld.FateV2.Integration.ThreeViewsCapstone (217s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\ThreeViewsCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ThreeViewsCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ThreeViewsCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ThreeViewsCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ThreeViewsCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/ThreeViewsCapstone.lean:110:57: Application type mismatch: The argument
+  hs
+has type
+  SCM
+of sort `Type v` but is expected to have type
+  ?m.32 ∈ bridge ?m.31
+of sort `Prop` in the application
+  quot_collapses_fiber bridge h hs
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.ThreeViewsCapstone
+lake.exe : error: build failed
+所在位置 行:9 字符: 1
++ & lake build FateWorld.FateV2.Integration.ThreeViewsCapstone 2>&1 | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

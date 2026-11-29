@@ -1,47 +1,43 @@
-集成：CliqueSideSeparable 进入证明链（第 24 个 capstone）
+集成：ThreeViews 进入证明链（第 25 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/CliqueSideCapstone.lean
+FateWorld/FateV2/Integration/ThreeViewsCapstone.lean
 
-消费五条（12 条真定理、被 import 5 次）：
-    side_iff / not_cA_iff_cB              侧谓词展开 + 二分桥
-    clique_side_implies_separable         团侧归属 ⟹ 可分离
-    clique_not_meet_both                  分离的团不横跨两侧
+消费 Graph/SCM「三视角」的六条（13 条真定理、被 import 4 次）：
+    section_iff_rightInverse / surjective_of_section      视角一
+    bridgeRel_symm / bridgeRel_trans                      视角二
+    quotient_is_finest / quot_collapses_fiber             视角三
 
 ## 三条组合定理
 
-  side_unfold_and_bridge           定义展开 + 二分桥
-  clique_side_separable_full       完整假设包的可分离性
-  separated_clique_not_both        图论侧的组合约束
+  section_right_inverse_and_surjective   选择 ⟹ 满射（完整链条）
+  bridgeRel_symmetric_but_transitive_needs_disjoint  对称无条件 / 传递须假设
+  quotient_finest_and_collapses          最细性 + 商层折叠
 
-side_unfold_and_bridge 的组合有实质：
-  Side 展成两个分支（side_iff），而 ¬cA ↔ cB
-  **不是**平凡的 not_or —— 需要 hside 排除「两支都假」。
-  只引定义会以为 ¬cA 还可能有第三种情况；
-  桥定理把这个漏洞堵上，使「cA 不成立 ⟹ 走 cB 分支」可用。
-  这是可分离性证明的枢纽。
+第二条是本轮最重要的发现：
+  bridgeRel_symm 是**无条件**成立的，
+  而 bridgeRel_trans **需要纤维两两不交**。
+  只看到对称性 ⟹ 会以为桥关系是等价关系；
+  加上传递性的前置条件 ⟹ 才知道它一般**不是**等价关系。
+  **两条定理的假设强度不同，分开引用时极易忽略。**
 
-两层结构的对照也很关键：
-  代数层（Side 谓词 + 桥）与图论层（分离 ⟹ 团不横跨）并置，
-  才展示「图论假设 ⟹ 侧谓词 ⟹ 可分离性」的完整链条。
+第三条同样有实质：
+  最细性是**关系层**断言（bridgeRel ≤ r），
+  折叠是**商层**断言（mk s = mk t）。同一事实的两种表述。
 
-## 本轮三次迭代，两条新教训
+## 过程中的两次迭代
 
-1. 结论凭猜测写错 → 查真实签名（USeparated 只有 3 个参数，
-   结论是 ∃ F G 形式而非 Separable）—— 失败模式 4 重演
-2. **新失败模式 15**：源文件 ariable {V : Type} 是 universe 0，
-   我写 {V : Type*}（任意 universe）导致 Finset.{u} V 与 Finset.{0} V
-   不匹配。修法：照抄源文件的 universe 写法。
-
-失败模式 15 已补入集成指南（现共 15 条）。
+结论全部提前读过（不再凭猜），失败都是隐式参数问题：
+  quot_collapses_fiber 的 r 是隐式 → 需 (r := r)
+  λ 绑定把隐式 {s t} 当成了显式参数 → 类型改成 (s t : SCM) 显式
 
 ## 引用图变化
 
-    真消费  345 -> 346
-    假接线  325 -> 324
-    模块数  998 -> 999
+    真消费  346 -> 347
+    假接线  324 -> 323
+    模块数  999 -> 1000
 
 ## 累积
 
-集成模块 24 个，覆盖 34 个源模块。
+集成模块 25 个，覆盖 35 个源模块。模块总数首次达 1000。

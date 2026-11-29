@@ -196,6 +196,7 @@ Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
+Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Loop.AdaptiveEtaConsumer,Loop,21,0,0,孤立
@@ -819,7 +820,7 @@ Predict.TailOutExtract,Predict,6,4,3,真消费
 Predict.TailTailCollapse,Predict,2,0,0,孤立
 Predict.TailVerdict,Predict,16,0,0,孤立
 Predict.ThreeNodeFactorizes,Predict,36,9,2,真消费
-Predict.ThreeViews,Predict,18,4,0,假接线
+Predict.ThreeViews,Predict,18,5,1,真消费
 Predict.TieredScheme,Predict,16,2,2,真消费
 Predict.TowerAudit,Predict,4,3,0,假接线
 Predict.TowerExactLaw,Predict,8,2,0,假接线
