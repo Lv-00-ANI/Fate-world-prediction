@@ -67,7 +67,7 @@ Error.CfNecessity,Error,35,2,0,假接线
 Error.ChainBudgetBound,Error,28,12,1,真消费
 Error.ChainErrorBudget,Error,22,6,1,真消费
 Error.ChainErrorBudgetBound,Error,22,4,3,真消费
-Error.ChainErrorBudgetGrounded,Error,27,4,0,假接线
+Error.ChainErrorBudgetGrounded,Error,27,5,1,真消费
 Error.ChainErrorBudgetPredN,Error,10,2,0,假接线
 Error.ChainErrorBudgetPredNGen,Error,8,0,0,孤立
 Error.ChainErrorBudgetPredNTight,Error,3,1,0,假接线
@@ -176,6 +176,7 @@ Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
+Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
