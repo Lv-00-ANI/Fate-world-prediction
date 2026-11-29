@@ -192,6 +192,7 @@ Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
+Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
@@ -740,7 +741,7 @@ Predict.QuantCompletion,Predict,6,1,0,假接线
 Predict.QuotientCardinality,Predict,6,1,1,真消费
 Predict.RebaseSplit,Predict,11,2,1,真消费
 Predict.RegressFinMarkov,Predict,13,1,1,真消费
-Predict.RetreatPlan,Predict,16,2,0,假接线
+Predict.RetreatPlan,Predict,16,3,1,真消费
 Predict.RouteBGapNote,Predict,0,2,0,假接线
 Predict.RouteC,Predict,11,0,0,孤立
 Predict.Rule13Genuine,Predict,24,1,1,真消费
@@ -797,7 +798,7 @@ Predict.T1A2,Predict,18,12,11,真消费
 Predict.T1A2Bridge,Predict,7,0,0,孤立
 Predict.T1A2Chain,Predict,3,0,0,孤立
 Predict.T1A2CI,Predict,4,5,3,真消费
-Predict.T1A2CI3,Predict,10,2,0,假接线
+Predict.T1A2CI3,Predict,10,3,1,真消费
 Predict.T1A2Encode,Predict,17,0,0,孤立
 Predict.T1A2Fin,Predict,8,0,0,孤立
 Predict.T1A2N,Predict,2,0,0,孤立

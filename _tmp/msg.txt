@@ -1,58 +1,59 @@
-集成：Classical.Shell + Error.GaussMarkovVector 进入证明链（第 46 个 capstone，覆盖 2 个源模块）
+集成：T1A2CI3 + RetreatPlan 进入证明链（第 47 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ShellGaussCapstone.lean
+FateWorld/FateV2/Integration/ForkRetreatCapstone.lean
 
 一次覆盖两个假接线模块：
-    Classical.Shell（14 条真定理）
-        le_antisymm / classical_covers_axioms / pure_not_covers_propext
-        union_covers_union / covers_mono
-    Error.GaussMarkovVector（12 条真定理）
-        gauss_markov_vector_lower_bound / _iff
+    Predict.T1A2CI3（10 条真定理）
+        fork_full_package / fork_product_and_readsets
+    Predict.RetreatPlan（8 条真定理）
+        middleZone_empty_iff_injective / lost_coordinate_breaks_retreat
+        q33_retreat_plan / q33_retreat_iff_empty
 
-## 四条组合定理
+## 五条组合定理
 
-  shell_antisymm_is_extensional   外壳偏序反对称 = 假设集相同
-  coverage_two_extremes           classical 全覆盖 / pure 不覆盖
-  coverage_monotone_and_closed    覆盖的单调性 + 并集封闭
-  gauss_markov_vector_complete    下界 + 充要取等条件
-  uniform_weights_attain          均匀权重确实达到下界
+  fork_package                   因子分解完整包（四项）
+  fork_readsets_concrete         读集具体化（{0,1} / {1,2} / {2}）
+  middle_zone_is_injectivity     中间地带为空 = 单射
+  lost_coordinate_kills_plan     坐标丢失破坏方案（具体机制）
+  retreat_plan_is_restated_premise  退守方案 = 前件的重述
 
 ## 要点
 
-1. 覆盖能力的两个极端（本轮最重要的架构陈述）：
-   只给 classical 覆盖 ⟹ 以为外壳总能覆盖经典公理（那 pure 就没意义）；
-   只给 pure 不覆盖 ⟹ 以为外壳不能表达经典性（那 classical 就没意义）。
-   合起来：覆盖能力取决于外壳的假设集，pure 与 classical 是两个极端。
-   源文件用意：**pure 不覆盖经典公理不是缺陷，是设计目标** ——
-   它使「构造性核不依赖经典」在外壳层可被检查。
+1. fork_package 的打包理由：
+   下游用因子分解时通常**同时**需要因子存在、正性（除法/对数）、
+   乘积式。若分四次引用，每处都要重新 obtain 并处理局部性。
+   注意第 4 项（0 < p x）是第 2+3 项的推论，但形式更直接可用。
 
-2. shell_antisymm_is_extensional 揭示 le 的「纯粹性」：
-   反对称性直接就是集合外延相等 —— 说明 Shell.le 没有附加结构。
-   若 le 带有额外条件，反对称性会需要更多论证；这里是恰好等价，
-   说明外壳的设计是「薄」的。
+2. fork_readsets_concrete 的实用化：
+   上一条的读集形式是 insert v (forkDAG.parents v) —— 需展开才知道具体坐标。
+   本条给出字面集合 {0,1} / {1,2} / {2}，可直接用于
+   「某因子不依赖某坐标」的推理 —— 这是**结构证据**：
+   pi 0 不读 2、pi 2 不读 0,1。
+   与第 42 轮 sigma_of_split、第 160 轮 dsep_reduced_to_walks 同类型。
 
-3. gauss_markov_vector_complete 与第 151 轮 ConvergenceOptimal 是同一模式：
-   那里是「速率最小 + 取等条件（eta=1）」，
-   这里是「均匀权重的方差最小 + 取等条件（a_i = 1/n）」。
-   都是「偏序上的最优元 + 充要取等」。
+3. 本轮最重要的诚实披露（源文件原文）：
+   > 「退守方案的有效性**精确等价于**前件，
+   >   故它**不是额外假设，是前件的重述**。」
+   这意味着：引入「退守方案」**不增加任何新承诺**。
+   若不加这条声明，读者会以为它是独立假设、需要额外论证；
+   而实际它与前件完全等价，没有增加任何内容。
+   这是「诚实登记」的第三例（前两例：Construction 的 combine_no_faith、
+   PearlGlobalMarkov 的 Iff.rfl 层）。
 
-4. 两个模块的层次对比本身有价值：
-   Shell.le 是离散的（集合包含），反对称性直接等于集合相等；
-   trCovEst 是数值的（实数 ≤），取等需要 0 < trCov 才能从乘积等式推到权重相等。
-   说明「偏序上的最优」在离散与数值两种情形下**形式相同、技术难点不同**。
+4. lost_coordinate_kills_plan 把等价具体化：
+   等价（第 3 条）说明两个概念相同；破坏机制说明它在实践中如何被违反。
+   「等价 + 破坏机制」才是完整的 —— 找一对折叠即可验证方案失效。
 
-## 过程中的四次迭代
+## 方法论：减少下游负担的两种做法
 
-1. Support 的 union 是命名空间函数（Support.union），不是 ∪ 运算符
-2. covers_mono 需要漏传的 s.covers sup 参数
-3. Gauss 侧缺 [MeasurableSpace E]
-4. 还缺 [BorelSpace E]（源文件的 TrCov section 声明的）
+A. 把常一起用的结论打成包（fork_package）
+B. 明确声明某结论等价于已有前提，不必当成新假设（retreat_plan_is_restated_premise）
 
-第 3、4 条是失败模式 12/13 的重演：
-**测度论模块的 variable 块必须整段照抄**，
-包括 [MeasurableSpace E] [BorelSpace E] 这类看似"背景"的实例。
+## 一次通过
+
+读签名前置 + 照抄 open（T1A2 / T1A2CI / T1A2Substance / Modeling / Finset）。
 
 ## 验收
 
@@ -61,11 +62,11 @@ FateWorld/FateV2/Integration/ShellGaussCapstone.lean
 
 ## 引用图变化
 
-    真消费  526 -> 528  (+2)
-    假接线  144 -> 142  (-2)
-    孤立    350 -> 351
-    模块数  1020 -> 1021
+    真消费  528 -> 530  (+2)
+    假接线  142 -> 140  (-2)
+    孤立    351 -> 352
+    模块数  1021 -> 1022
 
 ## 累积
 
-集成模块 46 个，覆盖 60 个源模块。
+集成模块 47 个，覆盖 62 个源模块。
