@@ -1,61 +1,51 @@
-集成：Modeling.Construction 进入证明链（第 42 个 capstone）
-
-## 选择
-
-Modeling.Construction 有 **37 条真实定理**（全库第四多），
-被 2 个模块 import 却无调用。它横跨三个子命名空间：
-    ConstructionRecord    构造记录（spec 与 result 两层）
-    ConstructionProfile   剖面（粒度、sigma 曲线、Sound）
-    ConstructionProfile.SigmaSplit  sigma 的方差分解
+集成：Error.CfNecessity 进入证明链（第 43 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ConstructionCapstone.lean
+FateWorld/FateV2/Integration/CfNecessityCapstone.lean
 
-消费五条：
-    two_layers_separate        规格与产物两层独立存在
-    combine_no_faith           组合后 faithClaim = none
-    sound_witness              存在合格记录的具体见证
-    sigma_of_split             sigma = sqrt(scale * (B+V))
-    record_sigma_unidentifiable  某条件下 sigma 不可识别
+消费五条（31 条真定理、被 import 2 次）：
+    cfWithAbduction_eq_sum_post   反事实律 = sum post · 指示
+    doLaw_eq_sum_pU               干预律 = sum pU · 指示
+    cf_eq_doLaw_iff               两律相等 <-> 两权重求和相等
+    converse_fails                反例 A：phi 依赖 u 但两律仍相等
+    M₄_diff_exists                反例 B：存在一格两律不等
 
 ## 三条组合定理
 
-  two_layers_and_no_faith    两层分离 + 组合拒绝忠实性主张
-  sound_is_attainable        合格性可达到（具体见证）
-  sigma_identifiability_two_sides  给定分解则唯一 / 仅有误差曲线则不可识别
+  two_laws_and_criterion    两个展开式 + 判据（判据的来源）
+  two_counterexamples       两个方向的反例并置
+  fiber_mass_sufficient     纤维质量和相等 ⟹ 两律相等（实用充分条件）
 
 ## 三条的实质
 
-第一条（架构声明）：
-  第 1 项说规格与产物没有跨层承诺（记录不强制 spec 决定 result）；
-  第 2 项说组合更进一步，显式**拒绝**忠实性主张。
-  合起来才是精确立场：**构造记录是「账目」而非「合约」** ——
-  它记录做了什么，不保证结果忠实。只有显式通过 Sound 检查的才被承认。
-  这是「诚实登记」的架构化：库不假装组合是忠实的。
+第一条：
+  两个展开式把两条律化成同构形式 —— 差别只在权重（post vs pU）。
+  判据据此把「分布相等」这个语义问题降为「求和相等」这个算术问题。
+  不并置就无法理解判据的来源：只看判据会以为它是技巧性改写，
+  看到展开式才知道它来自「两条律只差权重」这一结构事实。
 
-第二条（否定 + 正例的配对）：
-  上一条说组合不自动继承忠实性。若故事到此为止，
-  结论就是「没有任何记录合格」—— Sound 会变成空概念。
-  sound_witness 表明单条记录**可以**合格，于是 Sound 是有内容的约束。
-  「组合不继承」（否定自动性）+「但存在合格记录」（肯定实在性），
-  两者缺一，Sound 的地位就不清楚。
+第二条（两个方向的反例）：
+  反例 A（M₃）：phi 确实依赖 u，但两律仍然处处相等
+    ⟹ 打破「phi 依赖 u ⟹ 两律不等」这一看似自然的猜想
+  反例 B（M₄）：存在具体一格两律真的不等
+    ⟹ 打破「两律总是相等」这一相反的猜想
+  **两个猜想都被打破** —— 这是最精确的处境：
+  相等的判定不能靠结构性直觉，必须实际比较两个权重求和。
 
-第三条（本轮最有价值）：
-  第 1 项：**如果**观测到 (B, V) 方差分解，sigma 就是它们的函数，唯一可算；
-  第 2 项：**如果**只观测到 err 曲线（不满足边界条件），sigma 无法识别。
-  **所以「sigma 可识别吗」没有绝对答案** —— 取决于**观测到什么**。
-  这是统计「参数可识别性」概念在库内的精确落点。
+  另：源文件记录 M₄_diff_exists 明确**否定**了 T43Abduction.lean
+  文件头「不可能构造 ≠ 实例」这一文档声称 ——
+  所以这条不只给出数学反例，还纠正了一处文档错误。
 
-## 过程中的三次迭代
+第三条（判据 → 实用充分条件）：
+  判据要求「在所有指示函数上求和相等」（|X|×|Y| 项，代价高）；
+  本条件化简为「按纤维比较质量和」（|X→Y| 个纤维，每次一比较）。
+  这是「精确判据 → 可操作检验」的典型演化。
 
-1. 命名空间层级搞错：SigmaSplit 不是 FateV2.Modeling.SigmaSplit，
-   而是 FateV2.Modeling.ConstructionProfile.SigmaSplit（嵌套）
-2. 误把 SigmaSplit（结构名）当作 namespace 去 open
-3. 大量全限定名写错 → 改为 open + 裸名
+## 过程中的注意点
 
-教训：**结构名与命名空间同名时，必须查清哪个是 namespace**。
-查看源文件的 namespace/end 层级最可靠。
+源文件里有大量以 M₃_ / M₄_ 开头的定理（下标字符导致正则只截到 M），
+需读完整 theorem 行才能得到真实名字。已按真实名字引用。
 
 ## 验收
 
@@ -64,11 +54,11 @@ FateWorld/FateV2/Integration/ConstructionCapstone.lean
 
 ## 引用图变化
 
-    真消费  520 -> 521
-    假接线  150 -> 149
-    孤立    346 -> 347
-    模块数  1016 -> 1017
+    真消费  521 -> 522
+    假接线  149 -> 148
+    孤立    347 -> 348
+    模块数  1017 -> 1018
 
 ## 累积
 
-集成模块 42 个，覆盖 53 个源模块。
+集成模块 43 个，覆盖 54 个源模块。

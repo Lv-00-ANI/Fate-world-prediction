@@ -63,7 +63,7 @@ Error.AudUnivLayer2,Error,11,1,0,假接线
 Error.AudUnivLayer2b,Error,3,0,0,孤立
 Error.BlockLayerLowerBound,Error,7,0,0,孤立
 Error.BridgeNW,Error,39,2,1,真消费
-Error.CfNecessity,Error,35,2,0,假接线
+Error.CfNecessity,Error,35,3,1,真消费
 Error.ChainBudgetBound,Error,28,12,11,真消费
 Error.ChainErrorBudget,Error,22,6,4,真消费
 Error.ChainErrorBudgetBound,Error,22,4,4,真消费
@@ -180,6 +180,7 @@ Integration.BridgeFinalCapstone,Integration,3,0,0,孤立
 Integration.BridgeZipACapstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
+Integration.CfNecessityCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.ConstructionCapstone,Integration,3,0,0,孤立

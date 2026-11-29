@@ -1,0 +1,49 @@
+﻿⚠ [1052/1055] Replayed FateWorld.FateV2.Modeling.CausDAG
+warning: FateWorld/FateV2/Modeling/CausDAG.lean:239:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3505/3507] Replayed FateWorld.FateV2.Predict.T43Abduction
+warning: FateWorld/FateV2/Predict/T43Abduction.lean:119:0: automatically included section variable(s) unused in theorem `FateV2.Predict.T43.mem_obsSet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/T43Abduction.lean:123:0: automatically included section variable(s) unused in theorem `FateV2.Predict.T43.obsEventMass_eq_sum_obsSet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/T43Abduction.lean:160:0: automatically included section variable(s) unused in theorem `FateV2.Predict.T43.no_abduction_eq_doLaw`:
+  [Fintype X]
+  [DecidableEq X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/T43Abduction.lean:164:0: automatically included section variable(s) unused in theorem `FateV2.Predict.T43.cfWithAbduction_eq_sum`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3506/3507] Built FateWorld.FateV2.Error.CfNecessity (243s)
+warning: FateWorld/FateV2/Error/CfNecessity.lean:103:0: automatically included section variable(s) unused in theorem `FateV2.Error.CfNecessity.doLaw_eq_sum_pU`:
+  [Fintype X]
+  [DecidableEq X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [DecidableEq X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3507/3507] Built FateWorld.FateV2.Integration.CfNecessityCapstone (18s)
+Build completed successfully (3507 jobs).
