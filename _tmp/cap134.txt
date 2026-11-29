@@ -1,0 +1,269 @@
+﻿⚠ [722/739] Replayed FateWorld.FateV2.Modeling.CausDAG
+warning: FateWorld/FateV2/Modeling/CausDAG.lean:239:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [730/739] Replayed FateWorld.FateV2.Modeling.CausSeparation
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:205:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:486:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:558:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FateWorld/FateV2/Modeling/CausSeparation.lean:684:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [913/915] Replayed FateWorld.FateV2.Predict.FinCondIndep
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:199:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.condMulGuard_iff_condRatio`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:270:8: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.swapXY_swapXY`:
+  [Fintype α]
+  [Fintype β]
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [Fintype β] [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:287:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.margXZ_swapXY`:
+  [Fintype β]
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype β] [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:295:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.margYZ_swapXY`:
+  [Fintype α]
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:321:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.condMulGuard_iff_sym`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:339:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.margZ_swapXY_def`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinCondIndep.lean:436:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinCondIndep.condMul_of_factorization`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [957/960] Replayed FateWorld.FateV2.Predict.FinJoint
+warning: FateWorld/FateV2/Predict/FinJoint.lean:101:7: The namespace `FinJoint` is duplicated in the declaration `FateV2.Predict.FinJoint.FinJoint`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [3531/3555] Replayed FateWorld.FateV2.Predict.FinMarkov
+warning: FateWorld/FateV2/Predict/FinMarkov.lean:165:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinMarkov.sum_ite_triple_eq`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinMarkov.lean:220:0: automatically included section variable(s) unused in theorem `FateV2.Modeling.PearlHierarchy.SCM.margAB_jointLaw3`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinMarkov.lean:284:26: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hca, hcb', and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FateWorld/FateV2/Predict/FinMarkov.lean:334:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinMarkov.factorizes_condIndepFin`:
+  [DecidableEq A]
+  [DecidableEq B]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq B] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FateWorld/FateV2/Predict/FinMarkov.lean:385:0: automatically included section variable(s) unused in theorem `FateV2.Predict.FinMarkov.condIndepFin_iff_ratio`:
+  [DecidableEq A]
+  [DecidableEq B]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq B] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3538/3555] Replayed FateWorld.FateV2.Predict.SeparableCondMul
+warning: FateWorld/FateV2/Predict/SeparableCondMul.lean:69:0: automatically included section variable(s) unused in theorem `FateV2.Predict.SeparableCondMul.separable_implies_condMul`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3540/3555] Replayed FateWorld.FateV2.Predict.CondMulSeparable
+warning: FateWorld/FateV2/Predict/CondMulSeparable.lean:60:0: automatically included section variable(s) unused in theorem `FateV2.Predict.CondMulSeparable.condMul_implies_separable`:
+  [Fintype γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3542/3555] Replayed FateWorld.FateV2.Predict.DAGFactorization
+warning: FateWorld/FateV2/Predict/DAGFactorization.lean:259:0: automatically included section variable(s) unused in theorem `FateV2.Predict.DAGFactorization.unpin_self`:
+  [Fintype V]
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3553/3555] Replayed FateWorld.FateV2.Rules.Classification
+warning: FateWorld/FateV2/Rules/Classification.lean:1460:25: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [3554/3555] Replayed FateWorld.FateV2.Rules.RebaseAbstract
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:142:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_base' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:143:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_gaze' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:200:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_pushfwd' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:215:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_injective' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:227:0: 'FateV2.Rules.RebaseAbstract.InvPair.pushfwd_base' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:228:0: 'FateV2.Rules.RebaseAbstract.InvPair.pushfwd_gaze' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:229:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_gaze_eq' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:263:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_comp' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:269:0: 'FateV2.Rules.RebaseAbstract.InvPair.pushfwd_comp' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:314:0: 'FateV2.Rules.RebaseAbstract.InvPair.pushAction' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:344:0: 'FateV2.Rules.RebaseAbstract.InvPair.ofEquiv' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:354:0: 'FateV2.Rules.RebaseAbstract.InvPair.toEquiv' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:364:0: 'FateV2.Rules.RebaseAbstract.InvPair.toEquiv_ofEquiv' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:374:0: 'FateV2.Rules.RebaseAbstract.InvPair.ofEquiv_toEquiv' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:385:0: 'FateV2.Rules.RebaseAbstract.InvPair.rebase_apply_abstract' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:409:0: 'FateV2.Rules.RebaseAbstract.rebase_eq_rebaseInvPair' does not depend on any axioms
+info: FateWorld/FateV2/Rules/RebaseAbstract.lean:428:0: 'FateV2.Rules.RebaseAbstract.rebase_apply_via_abstract' depends on axioms: [Quot.sound]
+✖ [3555/3555] Building FateWorld.FateV2.Integration.ThreeNodeRebaseCapstone (22s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\ThreeNodeRebaseCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ThreeNodeRebaseCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ThreeNodeRebaseCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ThreeNodeRebaseCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ThreeNodeRebaseCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:151:42: failed to synthesize instance of type class
+  DecidableEq N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:153:30: failed to synthesize instance of type class
+  DecidableEq N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:154:14: failed to synthesize instance of type class
+  DecidableEq N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:154:24: failed to synthesize instance of type class
+  Insert ?m.17 (Finset N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:154:45: failed to synthesize instance of type class
+  DecidableEq N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:154:55: overloaded, errors 
+  failed to synthesize instance of type class
+    Insert ?m.32 (Finset N)
+  
+  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+  
+  154:56 unsupported structure instance field abbreviation, expecting identifier
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:154:28: failed to synthesize instance of type class
+  OfNat N 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  N
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:155:9: Function expected at
+  CondMul
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (jointXZ p)
+
+Hint: The identifier `CondMul` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:182:12: Application type mismatch: The argument
+  {0}
+has type
+  Finset N
+but is expected to have type
+  Finset ThreeNodeFactorizes.N
+in the application
+  ThreeNodeFactorizes.colliderDAG.dSep {0}
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:182:14: failed to synthesize instance of type class
+  OfNat N 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  N
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:182:31: failed to synthesize instance of type class
+  OfNat N 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  N
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:182:48: failed to synthesize instance of type class
+  OfNat N 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  N
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:180:11: Function expected at
+  CondMul
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (jointXZ (FateV2.Predict.ThreeNodeFactorizes.colliderP (α := Bool)))
+
+Hint: The identifier `CondMul` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:243:3: Unknown identifier `toEquiv_ofEquiv`
+error: FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean:243:22: Unknown identifier `ofEquiv_toEquiv`
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.ThreeNodeRebaseCapstone
+lake.exe : error: build failed
+所在位置 行:10 字符: 1
++ & lake build FateWorld.FateV2.Integration.ThreeNodeRebaseCapstone 2>& ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

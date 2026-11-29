@@ -1,82 +1,87 @@
-集成：AICDataPath + DoLawWorldModel 进入证明链（第 63 个 capstone，覆盖 2 个源模块）
+集成：BridgeThreeNode + RebaseAbstract 进入证明链（第 64 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/BVTradeoffDoWorldCapstone.lean
+FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Error.AICDataPath（18 条真定理）—— 偏差-方差权衡
-    Loop.DoLawWorldModel（16 条真定理）—— do-算子的世界模型层
+    Predict.BridgeThreeNode（16 条真定理）—— 三点图 d-分离 -> CondMul
+    Rules.RebaseAbstract（16 条真定理）—— rebase/pushfwd 互逆对
 
-## 三条组合定理
+## 四条组合定理
 
-  tradeoff_two_marginals        两个相反方向的边际 + 惩罚反单调
-  tradeoff_boundaries_broken    两个反例（破坏方差单调性 / 破坏唯一性）
-  doworld_algebra               世界模型层的幂等 + 后写者胜 + 分布层
-  doprob_is_distribution        归一 + 非负 = 合法概率分布
+  dsep_gives_reads_and_condmul       dSep 强制读集 + 主定理
+  collider_is_exactly_what_the_premise_excludes  撞子被前件精确排除
+  invpair_two_sided_and_injective    双向互逆 + 单射推论
+  invpair_equiv_roundtrip            InvPair <-> Equiv 完全往返
 
-## 核心一：权衡需要两个相反方向的边际
+## 核心一：撞子反例比一般反例更精细
 
-cross_gap 的前提：n₁ ≤ n₂（样本增）与 γ₂ ≤ γ₁（复杂度**降**）——
-两个方向相反。
+主定理：dSep {0} {2} {1} + Factorizes p G ⟹ CondMul (jointXZ p)。
 
-它说的是：**在 γ 更小处，n 带来的总改进更小** ——
-即「简单模型的边际收益较低」，这是「过拟合风险随复杂度上升」的定量形式。
+撞子的三合一反例：
+  1. Factorizes colliderP colliderDAG  —— 撞子**满足**因子化
+  2. ¬ CondMul (jointXZ colliderP)     —— 但 CondMul **失败**
+  3. ¬ colliderDAG.dSep {0} {2} {1}    —— **前件确实不成立**
 
-penalty_antitone_in_n 是同一现象的惩罚项版本：
-样本越多，复杂度惩罚越轻 —— 大样本下可承受更复杂模型。
+**即：dSep 前件正是排除撞子的那道门。**
 
-两个反例揭示边界：
-  var_monotone_breaks_errAt：方差若随 n 增加（反常），误差单调性被破坏
-  not_optimal_sigma_strict：某 γ=7 处 v+b=0 恒成立，σ 最优值不唯一
+与第 178 轮 arbitrary_gamma_fails 相比，本轮的反例**更精细**：
+它不只说「存在反例」，而是**精确指出前件排除了哪个反例**，
+并验证该反例满足**其余**前件（Factorizes）。
+**这使「必要性」的论证无懈可击** —— 排除了
+「反例其实不满足别的前提」这一质疑。
 
-**正定理（标准假设下成立）+ 反例（去掉哪个假设就不成立）= 假设必要性。**
+## 核心二：双向互逆，单射是推论
 
-## 核心二：同一事实的三层证明（本项目「层次化证明」最佳实例）
+rebase_pushfwd：rebase (pushfwd s) = s（左逆）
+pushfwd_rebase：pushfwd (rebase t) = t（右逆）
 
-干预的幂等半群作用在**三个抽象层**上都被证明：
+只给左逆 ⟹ pushfwd 单射，但 rebase 未必满射；
+只给右逆 ⟹ rebase 满射，但 pushfwd 未必单射。
+**两条合起来才是互逆**（InvPair 的全名正是指此）。
 
-    层               第 142 轮 / 本轮
-    结构 DoCalculus  do_idempotent / —
-    结构 世界模型     — / doWorld_idempotent
-    分布 CausalRouteDo  doLaw_stable_under_do / —
-    分布 世界模型     — / doLaw_after_do
+rebase_injective 用的是 **pushfwd_rebase（右逆）**，不是左逆 ——
+因为要证 rebase 单射，需要「消去 rebase」的算子，
+即 pushfwd 作为 rebase 的**左逆**。
+**「单射对应左逆」这个一般原则在此具体化。**
 
-**不是证明一次就够，而是每个抽象层都形式化一次**，
-使任一层的下游都能直接引用。
+## 往返是否完全，需逐例检查
 
-## 两种「保持」的区分（证明工程成熟的标志）
+invpair_equiv_roundtrip：InvPair <-> Equiv 两个方向都恒等（**完全**往返）。
+第 171 轮 LawRuleIR 的往返只保 hyp/concl（PredId 丢失，**部分**往返）。
 
-    AICDataPath:      条件性的保持（权衡需精确假设）
-    DoLawWorldModel:  无条件的保持（do-代数律，rfl 级）
+**「往返是否完全」不能一概而论** —— 必须逐例检查。
 
-同一个项目里，有些性质**无条件**成立（do-算子的代数律），
-有些**需要精确的假设**（权衡需要两个方向的边际条件）。
-**能区分这两类，是证明工程成熟的标志。**
+## 过程中的五次迭代（本轮最难）
 
-doprob_is_distribution 的完整形式：非负 + 归一 = 合法概率分布。
-只给归一（可能取负值）不够；只给非负（总和不为一）也不够。
+1. N 是 abbrev（= Fin 3），不是变量 —— 需 open ThreeNodeFactorizes
+2. 声明 [Fintype N] [DecidableEq N] 为 variable 实例导致
+   「instance not definitionally equal」（与 Fin 3 的具体实例冲突）
+   —— **移除以 N 为参数的实例声明**
+3. CondMul 需 open FinCondIndep
+4. toEquiv_ofEquiv 在 InvPair 命名空间内
+5. 之前的替换未生效（docstring 不匹配），改用逐行插入
 
-## 过程中的两次迭代
+**教训 1**：`abbrev` 定义的类型（如 N := Fin 3）**不要**为它声明实例变量 ——
+具体类型已有实例，再声明会冲突。
 
-doProb_sum_eq_one 需要 hU（外生律归一）；
-doProb_nonneg 还需要 hpU（pU ≥ 0）与 hpos（分母正）。
-**教训**：源定理的前提可能分散在多处，必须逐条读签名。
+**教训 2**：先检查 open/variable 是否真的在文件里，再怀疑语义问题。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    olean = True（Build completed successfully, 3529 jobs）
+    olean = True
 
 ## 引用图变化
 
-    真消费  558 -> 560  (+2)
-    假接线  112 -> 110  (-2)
-    孤立    367 -> 368
-    模块数  1037 -> 1038
-    假接线占比 11% -> 10%
+    真消费  560 -> 562  (+2)
+    假接线  110 -> 108  (-2)
+    孤立    368 -> 369
+    模块数  1038 -> 1039
+    真消费占比 53% -> 54%
 
 ## 累积
 
-集成模块 63 个，覆盖 92 个源模块。
+集成模块 64 个，覆盖 94 个源模块。
