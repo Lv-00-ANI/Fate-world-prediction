@@ -1,46 +1,46 @@
-集成：PearlLawRuleBridge 进入证明链（第 22 个 capstone）
+集成：T34DoPushforward 进入证明链（第 23 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/PearlLawRuleCapstone.lean
+FateWorld/FateV2/Integration/DoPushforwardCapstone.lean
 
-消费五条（19 条真定理、被 import 4 次）：
-    toLawRule_state_indep            构造对 c 无感
-    toLawRule_diag_eq                对角处与无上下文版本一致
-    toLawRule_eq_iff_L2_family_eq    忠实性（双向）
-    isPoint_toLawRule / deterministic_toLawRule
-    toLawRule_not_constraining       永不携带约束
+消费六条（13 条真定理、被 import 5 次）：
+    doMap_fst / doMap_snd              逐分量行为
+    t34_pushforward                    推前公式
+    lawDiffAt_zero_iff                 混淆判据
+    t34_norm_zero_unconfounded         无混淆实例（差 = 0）
+    t34_norm_pos_confounded            混淆实例（差 = 1/2）
 
-## 三条组合定理
+## 四条组合定理
 
-  toLawRule_indep_but_diag_matches       丢上下文 + 对角仍一致
-  toLawRule_faithful_but_not_constraining 忠实 vs 不携带约束（核心）
-  toLawRule_isPoint_and_deterministic    点质量 ⟹ 确定性
+  doMap_components                  do 只改 X、不动 Y 方程
+  doLaw_is_pushforward              doLaw 是结构方程族的推前
+  doLaw_mass_conserved              总质量守恒
+  confounding_criterion_and_witnesses  判据 + 无混淆实例
+  confounding_witness_pos           混淆实例（1/2）
 
-第二条是本轮核心价值：
-  忠实性说明构造在 L2_family 维上不丢信息（可区分性保持）；
-  not_constraining 说明构造在 (c,x) 维上丢掉全部约束信息。
-  只看到前者 ⟹ 以为 toLawRule 保留了 SCM 的全部内容；
-  只看到后者 ⟹ 以为构造毫无用处。
-  合起来才是精确陈述：它在分布族上忠实，但在「同一输入多可能输出」
-  这一结构上完全无能 —— 这正是「SCM → LawRule 方向有损」的定量刻画。
+其中 doMap_components 的组合有实质：
+  两条都是 rfl，但合起来才是 do 的语义定义。
+  只引第 1 条会以为 do 只是「赋值」；只引第 2 条会以为 do 什么都不做。
+  并置后「改一处、留其余」的精确语义才成立。
 
-## 本轮发现两条新失败模式（已补入指南）
+confounding_criterion_and_witnesses 与 confounding_witness_pos 配对：
+  一个给出差 = 0，一个给出差 = 1/2，
+  共同说明 lawDiffAt 在「无混淆 → 有混淆」之间**确实发生变化**，
+  不是恒零的伪度量。这正是「度量有效」的标准论证。
 
-13. **local instance 不导出到下游模块**
-    源文件用 local instance 声明 MeasurableSpace Y / MeasurableSingletonClass Y，
-    下游集成模块拿不到，报 failed to synthesize instance 且看不出原因。
-    修法：在集成模块里重新声明同样的 local instance。
+## 一次猜错（已修正）
 
-14. **variable (M : SCM X Y) 的圆括号使参数变为显式**
-    调用源定理必须写 toLawRule_not_constraining M，而非裸名。
+我把 lawDiffAt_zero_iff 的右端猜成 doLawNoCtx，
+真实是 condY。这条正是集成指南里的
+「失败模式 4：不要凭印象写结论」。查源文件后一次修正。
 
 ## 引用图变化
 
-    真消费  343 -> 344
-    假接线  327 -> 326
-    模块数  996 -> 997
+    真消费  344 -> 345
+    假接线  326 -> 325
+    模块数  997 -> 998
 
 ## 累积
 
-集成模块 22 个，覆盖 32 个源模块。
+集成模块 23 个，覆盖 33 个源模块。

@@ -177,6 +177,7 @@ Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
+Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
@@ -790,7 +791,7 @@ Predict.T21FiniteSearchConsumer,Predict,11,0,0,孤立
 Predict.T314Identifiability,Predict,18,0,0,孤立
 Predict.T33DoGraph,Predict,35,1,1,真消费
 Predict.T33DoGraphConsumer,Predict,10,0,0,孤立
-Predict.T34DoPushforward,Predict,15,5,0,假接线
+Predict.T34DoPushforward,Predict,15,6,1,真消费
 Predict.T35Confounding,Predict,9,6,4,真消费
 Predict.T35Rule1NoConfounding,Predict,15,0,0,孤立
 Predict.T35Rule1Split,Predict,42,2,1,真消费
