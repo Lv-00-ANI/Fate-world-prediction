@@ -1,71 +1,63 @@
-集成：DSeparation + LawRuleBridge 进入证明链（第 53 个 capstone，覆盖 2 个源模块）
+集成：MonoConvReal + BackdoorAdjustment 进入证明链（第 54 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/DSepLawRuleCapstone.lean
+FateWorld/FateV2/Integration/MonoBackdoorCapstone.lean
 
 一次覆盖两个假接线模块：
-    Predict.DSeparation（4 条真定理）—— d-分离的路径刻画与反单调性
-    Bridge.LawRuleBridge（3 条真定理）—— 解释器的语义/账本分离
+    Error.MonoConvReal（3 条真定理）—— 单调收敛的三种入口
+    Predict.BackdoorAdjustment（3 条真定理）—— 调整公式与可证边界
 
-## 四条组合定理
+## 三条组合定理
 
-  dsep_walk_criterion_and_trivial_block  路径刻画 + 空真阻断
-  dsep_anti_monotone_with_mechanism      反单调性 + 底层机制
-  interp_preserves_semantics_not_ledger  保语义结构 + 不动账本
-  compose_grows_ledger                   复合只扩大支撑
+  squeeze_from_above_and_below  上界形式 + 下界形式（两方向分开）
+  shift_from_zero               第三种入口：f - M -> 0 则 f -> M
+  adjustment_fragments          退化情形 + 「Z 决定 X」片段
+  adjustment_as_definition      定义性等式（未含完整准则）
 
-## 主题 A：方向容易搞反，必须强调
+## 主题 A：两个方向的夹逼必须分开
 
-dseparated_anti_mono：Z ⊆ Z' 且 a ⟂ b | Z' ⟹ a ⟂ b | Z。
+上界形式：f n <= M 且 f 能从**下侧**任意逼近 M。
+下界形式：M <= f n 且 f 能从**上侧**任意逼近 M。
 
-**这是「反」单调而非常规单调**：
-  条件集更大（Z'）时**更容易**分离（更多顶点能阻断）；
-  条件集更小（Z）时**更难**分离。
+**为什么不能合并成一条**：
+  假设方向相反。强行合并只能写成「有界 + 双向逼近」这类更弱形式，
+  从而**丢失方向信息** —— 而方向在单调收敛中恰恰是关键
+  （哪侧是界、哪侧要逼近，决定论证结构）。
+  同时给出两条不是冗余，而是保留精确性。
 
-所以正确方向是「Z'-分离 ⟹ Z-分离」—— DSeparated 对条件集是**反变**的。
-这个方向在文献与代码中经常被写反（写成「Z-分离 ⟹ Z'-分离」，
-那在 Z' 更大时是**假的**）。源文件用 anti_mono 命名正是为了提醒。
+三种入口对照：
+    入口                需要界   类型
+    上界 + 下侧逼近     是       构造性
+    下界 + 上侧逼近     是       构造性
+    f - M -> 0          否       转化性
 
-底层机制：blockedBy_mono 说「Z ⊆ Z' 且被 Z 阻断 ⟹ 被 Z' 阻断」——
-这是**常规单调**（阻断性随条件集增大而增大）。
-**「阻断单调 + 分离反单调」是一对**，缺一就说不清方向。
+## 主题 B：诚实标记「完整准则未证」
 
-## 「空真阻断」不 trivial
+backdoor_adjustment 的前提 h **直接假设**了「调整公式 = 干预律」——
+即把要证的东西当成了假设。它的作用只是陈述公式的求和形态。
 
-blockedBy_of_no_inner：若 walk 的支撑只含端点，则 BlockedBy w Z 对任意 Z 成立。
-BlockedBy 的形式是「存在中间顶点 v ∈ Z 且 v ≠ a,b」——
-若无中间顶点，存在性断言的分支条件永不满足，于是**空真**。
+源文件 §4 明确登记：backdoor 准则的**完整**证明需要
+  1. 图侧：Z 阻断所有后门路径（依赖缺口 1 / d-分离）
+  2. 概率侧：某种分解条件
 
-它给了「短路径不破坏分离」的形式依据：
-单边路径总被任何条件集阻断，永远不会成为反例。
-加上路径刻画，就得到「只需检查长路径」这一实用推论。
+所以本轮必须如实说明：adjustment_fragments 的两条
+（退化情形可算、一个局部充分条件片段）**是片段，不是全局结论**。
+把它们与「定义性等式」并置，是为了让读者看清已有什么、还缺什么。
 
-## 主题 B：看似矛盾却不矛盾（本轮最重要的辨析）
+## 「诚实标记定理真实分量」是本项目的反复做法
 
-interp_compose：解释器作用在**结构**上（复合 → 复合）；
-interp_support_unchanged：解释器**不**作用在**支撑**上。
+  第 165 轮 Sigma 的 sigmaBridge_not_trivially_true（否定平凡性）
+  第 167 轮 Cache 的零公理纪律（宁可走长路也不引公理）
+  本轮 adjustment_as_definition（前提即结论，标记未完成）
 
-**它们是不同的「不动」**：
-  interp 是语义取值（Judgment → LawRule），作用于语义内容，
-         因此复合关系被保留；
-  support 是账本字段，interp 根本不读它，因此不变。
+三者都是**不让读者高估已有成果**。这是本项目区别于
+「把能编译的都当成功」的关键品质。
 
-**这正是「语义」与「账本」的分离**：
-解释器只关心语义，账本由构建过程维护 ——
-账本是元数据，不该被语义解释器修改。
-这是第 166、167 轮「账本化」架构的延伸。
+## 过程中的三次迭代
 
-compose_grows_ledger 补充：
-  compose（组合判定）：支撑**单调扩大**（组合了两者的假设）；
-  interp（语义取值）：支撑**完全不变**（不读该字段）。
-精确陈述：支撑只在**构造**（compose）时增长，在**解释**（interp）时冻结。
-
-## 过程中的一次失败
-
-interp_support_unchanged 的 sem 参数是显式的，我漏传了。
-修法：传 (fun _ => 0) —— 该定理与 sem 无关（支撑是账本字段）。
-**这个细节本身印证了本轮的论点**：支撑不依赖语义。
+1. MonoConvReal 未 open（bound_limit 等未入作用域）
+2. Backdoor 侧缺 [DecidableEq X]（if fx u = x 需要可判定）
 
 ## 验收
 
@@ -74,11 +66,11 @@ interp_support_unchanged 的 sem 参数是显式的，我漏传了。
 
 ## 引用图变化
 
-    真消费  540 -> 542  (+2)
-    假接线  130 -> 128  (-2)
-    孤立    357 -> 358
-    模块数  1027 -> 1028
+    真消费  542 -> 544  (+2)
+    假接线  128 -> 126  (-2)
+    孤立    358 -> 359
+    模块数  1028 -> 1029
 
 ## 累积
 
-集成模块 53 个，覆盖 74 个源模块。
+集成模块 54 个，覆盖 76 个源模块。

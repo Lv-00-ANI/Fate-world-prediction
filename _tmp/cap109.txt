@@ -1,0 +1,36 @@
+﻿ℹ [2003/2007] Replayed FateWorld.FateV2.Error.MonoConvReal
+info: FateWorld/FateV2/Error/MonoConvReal.lean:151:0: 'FateV2.Error.MonoConvReal.bound_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FateWorld/FateV2/Error/MonoConvReal.lean:152:0: 'FateV2.Error.MonoConvReal.bound_limit_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FateWorld/FateV2/Error/MonoConvReal.lean:153:0: 'FateV2.Error.MonoConvReal.bound_limit_of_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2006/2007] Replayed FateWorld.FateV2.Modeling.CausDAG
+warning: FateWorld/FateV2/Modeling/CausDAG.lean:239:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✖ [3507/3507] Building FateWorld.FateV2.Integration.MonoBackdoorCapstone (289s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\MonoBackdoorCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\MonoBackdoorCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\MonoBackdoorCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\MonoBackdoorCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\MonoBackdoorCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/MonoBackdoorCapstone.lean:215:10: failed to synthesize instance of type class
+  Decidable (fx u = x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/MonoBackdoorCapstone.lean:216:13: failed to synthesize instance of type class
+  Decidable (g (fz u) = x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: FateWorld/FateV2/Integration/MonoBackdoorCapstone.lean:218:3: failed to synthesize instance of type class
+  DecidableEq X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.MonoBackdoorCapstone
+lake.exe : error: build failed
+所在位置 行:9 字符: 1
++ & lake build FateWorld.FateV2.Integration.MonoBackdoorCapstone 2>&1 | ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
