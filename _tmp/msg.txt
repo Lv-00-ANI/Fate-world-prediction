@@ -1,65 +1,84 @@
-集成：WorldModelAssembly 进入证明链（第 39 个 capstone）
+集成：T1Verify + KernelQuotientExtra 进入证明链（第 40 个 capstone，一次通过）
+      + 第四次测量修正：真消费实为 51%（原报 35%）
 
-## 新增
+## 1. 新增 capstone
 
-FateWorld/FateV2/Integration/WorldModelAssemblyCapstone.lean
+FateWorld/FateV2/Integration/T1KernelCapstone.lean
 
-消费五条（12 条真定理、被 import 3 次）：
-    assembly_optimal_eta_noisy            噪声下 eta=1 严格最优
-    assembly_steadyErr_zero_consistent    无噪声时稳态恒为零
-    assembly_eta_one_zero_vs_floor        eta=1 双面貌
-    layer_bias_eq_half                    层偏置恰为 1/2
-    assembly_layer_bias_sets_steady_floor 偏置设定稳态下限（三项）
+一次覆盖两个「被 import 5 次」的高接线价值模块：
+
+  Loop.T1Verify（4 条真定理）
+      fixed_iff_of_injective / fixed_iff_of_id
+      corrects₀_iff_comp / corrects_does_not_mention_injectivity
+  Modeling.KernelQuotientExtra（4 条真定理）
+      kernel_congr / kernel_le_kernel_comp / kernel_le_iff / kernel_joint_iff
 
 ## 三条组合定理
 
-  noisy_optimal_and_noiseless_flat  有噪声严格最优 + 无噪声并列
-  eta_one_two_faces                 迭代归零 + 稳态是 d
-  layer_bias_and_floor              偏置 1/2 + limsup 界 + 下界
+  fixed_point_iff      不动点判据（需 phi 单射）+ phi=id 特例
+  corrects_content     Corrects 的真正内容：只有 A o phi = id，不含单射
+  kernel_algebra       核的四条代数性质（同值同核 / 复合变粗 / 上界刻画 / 联合读出）
 
-## 三条的实质
+第二条是本轮核心：
+  第一条的判据**需要** phi 单射；本条说明 Corrects **给不出**单射。
+  **所以「写回正确」与「参数可恢复」是两个不同条件**：
+    Corrects：A (phi r) = r（写回能还原）
+    单射：不同的 r 不产生相同的 phi r
+  前者不蕴含后者 —— 源文件明确标注了这一点。
+  只引 Corrects 会以为「写回正确就万事大吉」；
+  加上本条才知道判据还差一个前提。
 
-第一条（对照）：
-  有噪声时 eta=1 严格最优；完全没有噪声时任何 eta 都给零稳态。
-  合起来才说明：**eta=1 的优势只在「有噪声」时显现**。
-  若 d=0，eta=1 与其它 eta 在稳态上并列最优。
-  与第 153 轮的「非严格 vs 强化」是同一辩题，只是对比对象是噪声。
+第三条与第二条是**同一概念的两种语言**：
+  T1Verify 说「phi 非单射 ⟹ 判据失效」（ker phi ≠ bottom 的后果）；
+  KernelQuotientExtra 说「核是可比的关系」（读得越少核越粗，联合读数取交）。
 
-第二条（双面貌，看似矛盾）：
-  第 1 项「迭代误差归零」看起来误差完全消失；
-  第 2 项「稳态是 d」却说明含噪稳态等于噪声幅度。
-  **不矛盾**：前者是学习误差（errA，参数与目标之差），
-  后者是含噪稳态偏差。eta=1 一步消除学习误差，
-  但每次观测都被噪声扰动，故稳态偏差恰为 d。
-  只引第 1 项 ⟹ 得出「闭环完美」（忽略噪声下限）；
-  只引第 2 项 ⟹ 得出「eta=1 也没好处」（忽略学习项已归零）。
+## 2. 第四次测量修正（重要）
 
-第三条（组装的实质）：
-  第 1 项给偏置数值（1/2，来自具体混淆模型 T35.M）；
-  第 2、3 项把它代入稳态公式作为噪声幅度。
-  合起来才是「不同来源的误差被逐项装进同一个界」：
-  学习项（errA）、噪声项（d）、层分离偏置（1/2）。
+本轮 capstone 编译通过，但 refgraph 显示真消费**没变** —— 这说明检测器漏检。
 
-## 过程中的失败
+根因：refgraph 的正则用 `(?<![\w.])name` 排除「前面有点」的名字，
+本意是避免匹配字段访问。但**它同时排除了全限定引用** `Ns.name`。
+本轮我全部使用全限定名（FateV2.Loop.T1Verify.fixed_iff_of_injective），
+于是被全部漏掉。
 
-我把 assembly_layer_bias_sets_steady_floor 的结论写成两项，
-报 Type mismatch 后发现它实为**三项**（第三项是 1/2 <= steadyErr eta (1/2)）。
-**这已经是我第三次在「源定理是多项合取」上凭猜测写错**（第 144、154 轮）。
+修正：
+  1. 前瞻改为 `(?<![\w])` —— 允许前面的点（即允许全限定引用）
+  2. 加长度过滤 len(name) >= 4 —— 避免 c / f / d 这类单字母短名
+     匹配所有局部变量而产生假阳性（实测只影响 2 个模块）
 
-对策：此后凡遇到结论跨多行的定理，一律先打印结论的**全部**行，
-数清合取项数再写。已记入指南。
+修正后的真实数字：
 
-## 验收
+    状态        修正前            修正后
+    真消费      361 (35%)    ->   519 (51%)
+    假接线      309 (30%)    ->   151 (14%)
+    孤立        344 (33%)    ->   345 (33%)
 
-    Integration 目录中的 sorry/admit: 0
-    olean = True
+按域（修正后）：
+    Predict   共409  真200  假 55  孤154
+    Rules     共132  真 71  假 11  孤 50
+    Loop      共121  真 75  假  6  孤 40
+    Error     共114  真 62  假 29  孤 23
+    Modeling  共 91  真 56  假 18  孤 17
+    Core      共 36  真 19  假 15  孤  2
 
-## 引用图变化
+**即：超过一半的模块真正参与了证明链**，而不是此前报告的 35%。
 
-    真消费  360 -> 361
-    假接线  310 -> 309
-    模块数 1013 -> 1014
+## 本项目四次测量 bug 的回顾
+
+这是第四次同类错误（前三次：DECL_RE 缺 (?m)、IMPORT_RE 缺 (?m)、
+以及最初的「依赖方向搞反」）。四次都是**测量工具而非被测对象**出错，
+且每次都表现为「数字看起来合理但系统性偏低」。
+
+教训：**引用图是决策依据，必须定期用具体模块的人工核查来校准**。
+本项目这次正是因为「capstone 编译通过但指标不动」这个矛盾才发现的。
+
+## 引用图变化（修正后基线）
+
+    真消费  519  (51%)
+    假接线  151  (14%)
+    孤立    345  (33%)
+    模块数  1015
 
 ## 累积
 
-集成模块 39 个，覆盖 49 个源模块。
+集成模块 40 个，覆盖 51 个源模块。

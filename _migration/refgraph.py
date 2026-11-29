@@ -88,9 +88,11 @@ def main():
             body = modules[other]['body']
             own = modules[other]['decls']
             for d in m['decls']:
+                if len(d) < 4:
+                    continue
                 if d in own:
                     continue
-                if re.search(r'(?<![\w.])' + re.escape(d) + r'(?![\w])', body):
+                if re.search(r'(?<![\w])' + re.escape(d) + r'(?![\w])', body):
                     consumed_by.add(other)
                     break
 
