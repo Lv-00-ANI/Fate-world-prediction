@@ -1,84 +1,66 @@
-集成：T1Verify + KernelQuotientExtra 进入证明链（第 40 个 capstone，一次通过）
-      + 第四次测量修正：真消费实为 51%（原报 35%）
+集成：Data.Ingest 进入证明链（第 41 个 capstone，一次通过）
 
-## 1. 新增 capstone
+## 选择
 
-FateWorld/FateV2/Integration/T1KernelCapstone.lean
+修正检测器后重跑筛选器，候选名单完全变了。
+Data.Ingest 有 **47 条真实定理**（全库第三多），此前按定义数排序被埋没。
 
-一次覆盖两个「被 import 5 次」的高接线价值模块：
+## 新增
 
-  Loop.T1Verify（4 条真定理）
-      fixed_iff_of_injective / fixed_iff_of_id
-      corrects₀_iff_comp / corrects_does_not_mention_injectivity
-  Modeling.KernelQuotientExtra（4 条真定理）
-      kernel_congr / kernel_le_kernel_comp / kernel_le_iff / kernel_joint_iff
+FateWorld/FateV2/Integration/DataIngestCapstone.lean
 
-## 三条组合定理
+消费六条，按摄入链顺序组织：
+    eqI_isEq                等价关系（IsEq）
+    parse_full              良构 ⟹ 每列长度一致
+    wf_witness              demoData 的具体良构见证
+    discLawFromColumn_valid 非空列 ⟹ 合法分布
+    modelFromData_isSome_iff  成功 ⟺ vars ≠ []
+    dataToPrediction_eq_predict  成功时预测 = predict 输出
 
-  fixed_point_iff      不动点判据（需 phi 单射）+ phi=id 特例
-  corrects_content     Corrects 的真正内容：只有 A o phi = id，不含单射
-  kernel_algebra       核的四条代数性质（同值同核 / 复合变粗 / 上界刻画 / 联合读出）
+## 五条组合定理
 
-第二条是本轮核心：
-  第一条的判据**需要** phi 单射；本条说明 Corrects **给不出**单射。
-  **所以「写回正确」与「参数可恢复」是两个不同条件**：
-    Corrects：A (phi r) = r（写回能还原）
-    单射：不同的 r 不产生相同的 phi r
-  前者不蕴含后者 —— 源文件明确标注了这一点。
-  只引 Corrects 会以为「写回正确就万事大吉」；
-  加上本条才知道判据还差一个前提。
+  equivalence_and_parse       关系代数 + 数据几何
+  demo_is_wellformed          良构性的具体见证
+  discLaw_valid_with_premise  分布合法性（前提不可省）
+  model_success_iff_vars_nonempty  成败分水岭
+  prediction_equals_predict   链路出口
 
-第三条与第二条是**同一概念的两种语言**：
-  T1Verify 说「phi 非单射 ⟹ 判据失效」（ker phi ≠ bottom 的后果）；
-  KernelQuotientExtra 说「核是可比的关系」（读得越少核越粗，联合读数取交）。
+## 几个要点
 
-## 2. 第四次测量修正（重要）
+1. 「一般定理 + 具体见证」模式：
+   parse_full 是「WF spec ⟹ 列长一致」的条件性结论。
+   若库里没有任何数据被证明良构，那条定理就是空洞的 ——
+   形式上正确但永远无法使用。
+   wf_witness 提供 demoData 的具体证明，使 parse_full 可被实例化。
+   这与前几轮的「定理 + 反例」是同一种模式的正面版本。
 
-本轮 capstone 编译通过，但 refgraph 显示真消费**没变** —— 这说明检测器漏检。
+2. 前提不可省有负结果佐证：
+   discLawFromColumn_valid 带 col ≠ [] 前提，
+   源文件另有一条 nolaw_empty_ne 专门说明「空列上 1 ≠ 0」。
+   所以保留这个前提不是形式主义 —— 去掉它结论就是假的。
 
-根因：refgraph 的正则用 `(?<![\w.])name` 排除「前面有点」的名字，
-本意是避免匹配字段访问。但**它同时排除了全限定引用** `Ns.name`。
-本轮我全部使用全限定名（FateV2.Loop.T1Verify.fixed_iff_of_injective），
-于是被全部漏掉。
+3. 链路出口揭示架构决策：
+   prediction_equals_predict 把「从原始表算预测」完全归约到
+   抽象的 predict M (dataEval M) … intPushFamily。
+   即：摄入层**没有自己的预测语义**，只是翻译数据后调用 Predict 层。
+   这正是「数据层不重复实现预测」的形式化。
 
-修正：
-  1. 前瞻改为 `(?<![\w])` —— 允许前面的点（即允许全限定引用）
-  2. 加长度过滤 len(name) >= 4 —— 避免 c / f / d 这类单字母短名
-     匹配所有局部变量而产生假阳性（实测只影响 2 个模块）
+## 一次通过
 
-修正后的真实数字：
+读签名前置 + 照抄 open（Modeling / Predict / DataIngest）。
 
-    状态        修正前            修正后
-    真消费      361 (35%)    ->   519 (51%)
-    假接线      309 (30%)    ->   151 (14%)
-    孤立        344 (33%)    ->   345 (33%)
+## 验收
 
-按域（修正后）：
-    Predict   共409  真200  假 55  孤154
-    Rules     共132  真 71  假 11  孤 50
-    Loop      共121  真 75  假  6  孤 40
-    Error     共114  真 62  假 29  孤 23
-    Modeling  共 91  真 56  假 18  孤 17
-    Core      共 36  真 19  假 15  孤  2
-
-**即：超过一半的模块真正参与了证明链**，而不是此前报告的 35%。
-
-## 本项目四次测量 bug 的回顾
-
-这是第四次同类错误（前三次：DECL_RE 缺 (?m)、IMPORT_RE 缺 (?m)、
-以及最初的「依赖方向搞反」）。四次都是**测量工具而非被测对象**出错，
-且每次都表现为「数字看起来合理但系统性偏低」。
-
-教训：**引用图是决策依据，必须定期用具体模块的人工核查来校准**。
-本项目这次正是因为「capstone 编译通过但指标不动」这个矛盾才发现的。
+    Integration 目录中的 sorry/admit: 0
+    olean = True
 
 ## 引用图变化（修正后基线）
 
-    真消费  519  (51%)
-    假接线  151  (14%)
-    孤立    345  (33%)
-    模块数  1015
+    真消费  519 -> 520
+    假接线  151 -> 150
+    孤立    345 -> 346
+    模块数  1015 -> 1016
 
 ## 累积
 
-集成模块 40 个，覆盖 51 个源模块。
+集成模块 41 个，覆盖 52 个源模块。

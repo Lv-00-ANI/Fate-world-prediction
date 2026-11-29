@@ -1,0 +1,36 @@
+﻿⚠ [4/5] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3043/3048] Built FateWorld.FateV2.Modeling.Construction (69s)
+ℹ [3047/3048] Built FateWorld.FateV2.Data.Ingest (15s)
+info: FateWorld/FateV2/Data/Ingest.lean:1027:0: "── 演示数据（4 行 × 3 列）──"
+info: FateWorld/FateV2/Data/Ingest.lean:1028:0: { vars := ["x", "flag", "z"],
+  rows := [[1, 0, 0], [2, 1, 1], [3, 1, 0], [1, 0, 0]],
+  colTypes := [FateV2.DataIngest.ColType.num, FateV2.DataIngest.ColType.bool, FateV2.DataIngest.ColType.cat] }
+info: FateWorld/FateV2/Data/Ingest.lean:1029:0: "── ① 解析：三列 ──"
+info: FateWorld/FateV2/Data/Ingest.lean:1030:0: [[1, 2, 3, 1], [0, 1, 1, 0], [0, 1, 0, 0]]
+info: FateWorld/FateV2/Data/Ingest.lean:1031:0: "── ② 经验分布：第 0 列 [1,2,3,1] → 合并 ──"
+info: FateWorld/FateV2/Data/Ingest.lean:1032:0: [(1, 2), (2, 1), (3, 1)]
+info: FateWorld/FateV2/Data/Ingest.lean:1033:0: "── ③ 模型的外生律 P_U（应等于 ②）──"
+info: FateWorld/FateV2/Data/Ingest.lean:1034:0: some [(1, 2), (2, 1), (3, 1)]
+info: FateWorld/FateV2/Data/Ingest.lean:1035:0: "── ④ 端到端：数据 → 模型 → 预测 ──"
+info: FateWorld/FateV2/Data/Ingest.lean:1036:0: some [(1, 2), (2, 1), (3, 1)]
+info: FateWorld/FateV2/Data/Ingest.lean:1037:0: "── ⑤ 重复值列 [2,2,3] 的合并（权重相加，条数变少）──"
+info: FateWorld/FateV2/Data/Ingest.lean:1038:0: [2, 3]
+info: FateWorld/FateV2/Data/Ingest.lean:1039:0: [2, 1]
+info: FateWorld/FateV2/Data/Ingest.lean:1040:0: "── ⑥ 空列给 Dirac（总质量 1，不是 0）──"
+info: FateWorld/FateV2/Data/Ingest.lean:1041:0: [0]
+info: FateWorld/FateV2/Data/Ingest.lean:1042:0: [1]
+info: FateWorld/FateV2/Data/Ingest.lean:1043:0: "── ⑦ 无变量数据：链路失败（有据可查）──"
+info: FateWorld/FateV2/Data/Ingest.lean:1044:0: none
+info: FateWorld/FateV2/Data/Ingest.lean:1045:0: "── ⑧ 解析器全性：良构 ⟹ 不丢行；短行 ⟹ 真的丢行 ──"
+info: FateWorld/FateV2/Data/Ingest.lean:1046:0: 4
+info: FateWorld/FateV2/Data/Ingest.lean:1047:0: 4
+info: FateWorld/FateV2/Data/Ingest.lean:1048:0: 1
+info: FateWorld/FateV2/Data/Ingest.lean:1049:0: 2
+✔ [3048/3048] Built FateWorld.FateV2.Integration.DataIngestCapstone (14s)
+Build completed successfully (3048 jobs).
