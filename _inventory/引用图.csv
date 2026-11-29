@@ -44,7 +44,7 @@ Core.Syntax,Core,9,9,5,真消费
 Core.Unified,Core,34,3,1,真消费
 Core.VerdictAlgebra,Core,76,2,1,真消费
 Data.Ingest,Data,81,3,1,真消费
-Demo.EdgeCases,Demo,116,1,0,假接线
+Demo.EdgeCases,Demo,116,2,1,真消费
 Demo.ExecutableAll,Demo,1,2,0,假接线
 Demo.ExecutableExport,Demo,9,2,1,真消费
 Demo.ExecutableGraph,Demo,11,2,1,真消费
@@ -190,6 +190,7 @@ Integration.DecompositionCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.DSepLawRuleCapstone,Integration,4,0,0,孤立
 Integration.DSepQuoteCapstone,Integration,4,0,0,孤立
+Integration.EdgeCasesCapstone,Integration,4,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立

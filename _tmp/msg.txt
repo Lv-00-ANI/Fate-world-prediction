@@ -1,76 +1,85 @@
-集成：MonoConvReal + BackdoorAdjustment 进入证明链（第 54 个 capstone，覆盖 2 个源模块）
+集成：Demo.EdgeCases 进入证明链（第 55 个 capstone）
+      —— 边界用例库：主链前提的否证性证据
+
+## 选择理由
+
+Demo.EdgeCases 有 **75 条真实定理**（全库最多），被 1 个模块 import 却无调用。
+它不是「演示代码」而是「反例库」：
+集中记录退化情形下违反直觉的现象，作用是**给主链算法划定适用边界**。
 
 ## 新增
 
-FateWorld/FateV2/Integration/MonoBackdoorCapstone.lean
+FateWorld/FateV2/Integration/EdgeCasesCapstone.lean
 
-一次覆盖两个假接线模块：
-    Error.MonoConvReal（3 条真定理）—— 单调收敛的三种入口
-    Predict.BackdoorAdjustment（3 条真定理）—— 调整公式与可证边界
+消费五条，围绕四个反直觉现象：
+    zeroAllLaw_support_contains / zeroAllLaw_noSupport   口径陷阱
+    zeroResidual_not_accepts                              未使用但必要的前提
+    invalidate_self_loop / invalidate_cycle               环上失效传播
+    depsOfRoots_single                                    近名不同义
 
-## 三条组合定理
+## 四条组合定理
 
-  squeeze_from_above_and_below  上界形式 + 下界形式（两方向分开）
-  shift_from_zero               第三种入口：f - M -> 0 则 f -> M
-  adjustment_fragments          退化情形 + 「Z 决定 X」片段
-  adjustment_as_definition      定义性等式（未含完整准则）
+  zero_weight_two_measures       同一对象、相反结论（口径陷阱）
+  unused_but_necessary_premise   假设在证明里用不到，但不可省
+  cycles_break_dag_algorithms    环上失效传播不是偏序
+  near_names_differ              singleGraph ≠ selfGraph
 
-## 主题 A：两个方向的夹逼必须分开
+## 四个现象的实质
 
-上界形式：f n <= M 且 f 能从**下侧**任意逼近 M。
-下界形式：M <= f n 且 f 能从**上侧**任意逼近 M。
+1. 口径陷阱（本轮最重要）：
+   1 在表里（vals 口径），但正权重支撑为空（noSupport 口径）。
+   **两条都真，因为数的不是同一样子**：
+     vals：表里有哪些键（含零权重）
+     noSupport：正权重的键（零权重不计）
+   若不显式区分口径，同一事实会被报告成矛盾。
+   下游任何在 vals 与 inSupp 之间搬运结论的代码，
+   都必须先确认权重非零 —— 否则会静默出错。
 
-**为什么不能合并成一条**：
-  假设方向相反。强行合并只能写成「有界 + 双向逼近」这类更弱形式，
-  从而**丢失方向信息** —— 而方向在单调收敛中恰恰是关键
-  （哪侧是界、哪侧要逼近，决定论证结构）。
-  同时给出两条不是冗余，而是保留精确性。
+2. 未使用的假设仍是必要假设：
+   源文件明确说「_hε 在本证明里用不到，但它是必须保留的前件：
+   没有它，ε < σ ≤ 0 时 0 仍可能落进 [σ-ε, σ+ε]，命题为假。」
+   这给出一条判定原则：**「假设是否必要」不能看证明是否用到它，
+   而要看去掉后命题是否仍真。**
 
-三种入口对照：
-    入口                需要界   类型
-    上界 + 下侧逼近     是       构造性
-    下界 + 上侧逼近     是       构造性
-    f - M -> 0          否       转化性
+3. 环使最小不动点算法失效：
+   invalidate 的方向是「谁依赖我」；有环时成对出现。
+   于是「失效传播」在环上不是偏序 ——
+   任何依赖「失效集是最小不动点」的下游算法都必须先排除环。
+   **这类定理界定「什么图结构允许某类算法」**，而非给出某次结果。
 
-## 主题 B：诚实标记「完整准则未证」
+4. 近名不同义：
+   singleGraph（0 无依赖）上 depsOfRoots [0] = [0]（一次）；
+   selfGraph（0 自环）上按源文件对照会把 0 带两次。
+   名称相似但结构不同 —— 边界用例库专门记录的一类陷阱。
 
-backdoor_adjustment 的前提 h **直接假设**了「调整公式 = 干预律」——
-即把要证的东西当成了假设。它的作用只是陈述公式的求和形态。
+## 为什么这个模块值得接入
 
-源文件 §4 明确登记：backdoor 准则的**完整**证明需要
-  1. 图侧：Z 阻断所有后门路径（依赖缺口 1 / d-分离）
-  2. 概率侧：某种分解条件
+主链（Error / Loop / Predict）的算法都在「无环、正权重、ε ≥ 0」等前提下工作，
+而这个模块正是那些前提的**否证性证据**。
+把它接入证明链，等于把「主链为何需要这些前提」形式化。
 
-所以本轮必须如实说明：adjustment_fragments 的两条
-（退化情形可算、一个局部充分条件片段）**是片段，不是全局结论**。
-把它们与「定义性等式」并置，是为了让读者看清已有什么、还缺什么。
+## 两次自我修正
 
-## 「诚实标记定理真实分量」是本项目的反复做法
+1. 第一版给「口径陷阱」写了 `→ True` 的空洞形式 ——
+   这正是第 149 轮识别的「语义空洞」。改为用真实定理
+   zeroAllLaw_noSupport（¬ ∃ w, w ∈ wt ∧ 0 < w）。
+   并在验收流程中加入了 `→ True` 的模式检查（现无命中）。
 
-  第 165 轮 Sigma 的 sigmaBridge_not_trivially_true（否定平凡性）
-  第 167 轮 Cache 的零公理纪律（宁可走长路也不引公理）
-  本轮 adjustment_as_definition（前提即结论，标记未完成）
-
-三者都是**不让读者高估已有成果**。这是本项目区别于
-「把能编译的都当成功」的关键品质。
-
-## 过程中的三次迭代
-
-1. MonoConvReal 未 open（bound_limit 等未入作用域）
-2. Backdoor 侧缺 [DecidableEq X]（if fx u = x 需要可判定）
+2. 图的名称我猜成 cycleGraph，真实是 cycGraph。查源文件后修正。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
+    无 True/trivial 空洞
     olean = True
 
 ## 引用图变化
 
-    真消费  542 -> 544  (+2)
-    假接线  128 -> 126  (-2)
-    孤立    358 -> 359
-    模块数  1028 -> 1029
+    真消费  544 -> 545  (+1，本次覆盖 1 个模块)
+    假接线  126 -> 125  (-1)
+    孤立    359 -> 360
+    模块数  1029 -> 1030
 
 ## 累积
 
-集成模块 54 个，覆盖 76 个源模块。
+集成模块 55 个，覆盖 77 个源模块。

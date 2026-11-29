@@ -1,0 +1,64 @@
+﻿⚠ [491/492] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [3057/3058] Replayed FateWorld.FateV2.Demo.EdgeCases
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1380:0: { vals := [], wt := [] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1381:0: { vals := [42], wt := [1] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1382:0: { vals := [7], wt := [3] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1383:0: { vals := [7, 7, 7], wt := [1, 1, 1] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1386:0: { vals := [], wt := [] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1387:0: { vals := [1], wt := [1] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1388:0: { vals := [0, 1], wt := [0, 0] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1391:0: [0, 0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1392:0: { vals := [0], wt := [0] }
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1397:0: 250/1000
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1401:0: 500/1000
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1403:0: true
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1406:0: true
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1409:0: 1400/1000
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1410:0: 1900/1000
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1415:0: 0
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1416:0: false
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1418:0: 1
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1419:0: false
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1421:0: 2
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1424:0: 0
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1426:0: true
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1432:0: []
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1433:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1435:0: []
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1436:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1438:0: [1]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1439:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1440:0: [0, 1]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1442:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1443:0: [0, 0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1445:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1446:0: [3, 1, 2]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1449:0: [0]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1450:0: [3, 1, 2]
+info: FateWorld/FateV2/Demo/EdgeCases.lean:1451:0: [0, 3, 1, 2]
+✖ [3058/3058] Building FateWorld.FateV2.Integration.EdgeCasesCapstone (304s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\EdgeCasesCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\EdgeCasesCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\EdgeCasesCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\EdgeCasesCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\EdgeCasesCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/EdgeCasesCapstone.lean:189:25: Application type mismatch: The argument
+  invalidate_cycle.left
+has type
+  keysOf (cycGraph.invalidate 0 Core.BodyKind.body) = [1]
+but is expected to have type
+  keysOf (cycleGraph.invalidate 0 Core.BodyKind.body) = [1]
+in the application
+  And.intro invalidate_cycle.left
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.EdgeCasesCapstone
+lake.exe : error: build failed
+所在位置 行:13 字符: 1
++ & lake build FateWorld.FateV2.Integration.EdgeCasesCapstone 2>&1 | Ou ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
