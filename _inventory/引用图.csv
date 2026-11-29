@@ -104,7 +104,7 @@ Error.ErrorGraph,Error,17,3,1,真消费
 Error.ErrorMagnitude,Error,33,4,3,真消费
 Error.ErrorQuadruple,Error,36,1,1,真消费
 Error.ErrProfile,Error,0,1,0,假接线
-Error.ErrProfileFromData,Error,16,1,0,假接线
+Error.ErrProfileFromData,Error,16,2,1,真消费
 Error.ErrProfileN,Error,6,3,2,真消费
 Error.EstimateErrorBound,Error,10,3,3,真消费
 Error.EtaMaxFromData,Error,4,2,1,真消费
@@ -164,7 +164,7 @@ Error.SigmaToVerdict,Error,19,4,1,真消费
 Error.SigmaUnified,Error,17,1,0,假接线
 Error.SteadyErrEstimate,Error,16,5,4,真消费
 Error.SupportBound,Error,18,2,1,真消费
-Error.TightCells,Error,17,1,0,假接线
+Error.TightCells,Error,17,2,1,真消费
 Error.VerdictFull,Error,49,3,1,真消费
 Error.VerdictGeneral,Error,52,3,2,真消费
 Error.VerdictTheory,Error,34,3,1,真消费
@@ -198,6 +198,7 @@ Integration.ErrDefClosureCapstone,Integration,4,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
+Integration.ErrProfileCellsCapstone,Integration,4,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.FitBoundaryAlphaCapstone,Integration,4,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立

@@ -1,87 +1,78 @@
-集成：FitBoundaryLowerBoundConsumer + AlphaDataToPartition 进入证明链（第 65 个 capstone，覆盖 2 个源模块，一次通过）
+集成：ErrProfileFromData + TightCells 进入证明链（第 66 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/FitBoundaryAlphaCapstone.lean
+FateWorld/FateV2/Integration/ErrProfileCellsCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Error.FitBoundaryLowerBoundConsumer（15 条真定理）—— 两条路线对照
-    Rules.AlphaDataToPartition（15 条真定理）—— alphaCell 的商结构
+    Error.ErrProfileFromData（14 条真定理）—— 从数据构造误差剖面
+    Error.TightCells（14 条真定理）—— 胞腔数的双界与紧性
 
-## 四条组合定理
+## 三条组合定理
 
-  boundary_components_and_convex_role  边界定义 + 严格凸的真实作用
-  two_routes_contrasted                IsMinOn 路线成功 vs 严格凸路线失败
-  alphacell_equivalence_and_kernel     对称 + 传递 + 核刻画
-  alphacell_gives_partition            像集是连通划分
+  two_limits_differ                方差趋零 vs 误差趋偏差
+  profile_controls_and_decides     方差剖面控制样本方差
+  two_bounds_and_combined          参数界 + 数据界 + 合并界
+  parametr_bound_is_tight          参数界可达（紧性）
 
-## 核心一：「成败并置」比单条定理更有价值
+## 核心一：两个极限不同 —— 样本再多也消除不了偏差
 
-minOn_route_works_strictConvex_route_does_not 是一条合取：
-  1. IsMinOn 路线成立：IsWeakBoundary + IsMinOn ⟹ ∀ γ', σ ≤ W.err γ'
-  2. 严格凸路线**不**成立：即使 W.err γ = σ 且 σ 唯一取到，
-     也推不出 ∀ γ', σ ≤ W.err γ'
+varProfile_tendsto_zero：方差项 → 0（样本多了，估计更准）
+errProfile_tendsto_bias：误差 → b γ（**偏差不变**）
 
-**这消除了任何歧义**：
-  只给第 1 条 ⟹ 以为下界总可以这样得到
-  只给第 2 条否定 ⟹ 以为下界无法得到
+误差剖面是 err = bias + var。当 n → ∞：
+  方差项 → 0；偏差项 → b γ（模型复杂度的固有代价）
 
-合起来才是精确结论：**下界必须走 IsMinOn 路线；
-严格凸只给唯一性，不给下界。**
+**所以误差剖面的极限是 b γ，不是 0。**
 
-fitBoundary_iff_weak_and_isMinOn_consumed 揭示为什么：
-IsFitBoundary **恰好等于**「弱边界 ∧ IsMinOn」——
-即 IsMinOn 是**定义性**的一部分，而严格凸不是。
+只看到「方差趋零」⟹ 以为「多采样就能做对」；
+加上「误差趋 bias」⟹ 才知**存在不可消除的地板**。
 
-boundarySet_singleton_consumed 界定严格凸的真实作用：
-严格凸 + 边界 ⟹ 峰值集是**单点**。
-**即：严格凸给「在哪里」，IsMinOn 给「有多低」。**
+**这是第 178 轮 AICDataPath 的偏差-方差权衡在数据路径上的具体化**：
+那里是抽象的 biasN/varN，这里是**从数据算出来**的 varProfile 与 b。
 
-## 核心二：商结构的三段式
+## 核心二：界的价值取决于它是否可达
 
-alphaCell: 自反/对称/传递（等价关系）
-           → alphaCell_eq_ker（是**哪个**等价关系：ker alpha）
-           → range 是 IsConnectedPartition（**合法划分**）
+num_cells_le_succ_pow：胞腔数 ≤ (n+1)^d（参数界）
+num_cells_le_card：胞腔数 ≤ |S|（数据界）
+num_cells_le_min：合并为 min —— 小样本时 |S| 可能远小于 (n+1)^d，
+单一参数界会严重高估。
 
-**三者缺一不可**：
-  只知是等价关系 ⟹ 不知道它是哪个
-  只知是 ker alpha ⟹ 不知道能否给出划分
-  只知是划分 ⟹ 不知道代数来源
+num_cells_succ_pow_attained：存在具体 θ, S 使胞腔数**恰等于** (n+1)^d。
 
-**«等价关系 → 具体刻画 → 划分» 是商结构的标准三段式。**
+**上界只说「不超过」——可能是松的。**
+**紧性证明告诉我们这个界可达，即它不能更小。**
+**只有「上界 + 可达」才说明这是一个好界。**
 
-与第 172 轮 LawRuleIR 的「往返保真」形成对照：
-那里问「编码是否无损」；这里问「块结构是否合法」。
-**两者都是表示层的核心性质，方向不同。**
+与第 175 轮 OptimalStop（存在性 + 初始窗口）、
+第 165 轮 Sigma（下界 + 取等条件）是同一模式。
 
-## 两个模块的共同点：拒绝模糊表述
+## 两个模块的共同点：拒绝「看起来更好」的结论
 
-    前者：成败对照（IsMinOn 成功 / 严格凸失败）
-    后者：层次对照（等价关系 / 核刻画 / 划分）
+    前者：不说「误差趋于零」（听起来更好但不成立）
+    后者：不满足于「上界存在」，还要证明可达
 
-**两者都不写「严格凸有助于确定下界」这类含糊话，
-而是精确到「它能给唯一性，不能给下界」。**
-
-**这是本项目证明工程最重要的品质：
-宁可给出带限定的精确陈述，也不给听起来更好但含糊的断言。**
+**宁可要弱的真结论，不要强的假结论。**
 
 ## 一次通过
 
-读签名前置 + 照抄 open（Error / Core / Set / Model / Modeling / AlphaData）。
+读签名前置 + 照抄 open（MeasureTheory / Filter / SigmaEstimation / ErrorN /
+ErrProfileFromData / Finset / TightCells）。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    olean = True
+    olean = True（Build completed successfully, 8698 jobs）
 
 ## 引用图变化
 
-    真消费  562 -> 564  (+2)
-    假接线  108 -> 106  (-2)
-    孤立    369 -> 370
-    模块数  1039 -> 1040
+    真消费  564 -> 566  (+2)
+    假接线  106 -> 104  (-2)
+    孤立    370 -> 371
+    模块数  1040 -> 1041
+    假接线占比 10% -> 9%
 
 ## 累积
 
-集成模块 65 个，覆盖 96 个源模块。
+集成模块 66 个，覆盖 98 个源模块。
