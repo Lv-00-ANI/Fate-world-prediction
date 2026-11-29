@@ -73,7 +73,7 @@ Error.ChainErrorBudgetPredNGen,Error,8,0,0,孤立
 Error.ChainErrorBudgetPredNTight,Error,3,1,0,假接线
 Error.ChainErrorBudgetTightWiring,Error,6,0,0,孤立
 Error.ContinuousEvalQ,Error,11,1,1,真消费
-Error.Decomposition,Error,15,3,0,假接线
+Error.Decomposition,Error,15,4,1,真消费
 Error.Dimensions,Error,18,1,0,假接线
 Error.EndToEndError,Error,24,5,1,真消费
 Error.ErrBandLink,Error,35,3,1,真消费
@@ -181,6 +181,7 @@ Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
+Integration.DecompositionCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立

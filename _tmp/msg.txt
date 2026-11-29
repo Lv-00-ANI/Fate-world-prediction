@@ -1,61 +1,51 @@
-集成：BridgeFinal 进入证明链（第 34 个 capstone，一次通过）
+集成：Decomposition 进入证明链（第 35 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/BridgeFinalCapstone.lean
+FateWorld/FateV2/Integration/DecompositionCapstone.lean
 
-消费三条（15 条真定理、被 import 3 次）：
-    fiber_real_eq_sum                测度量算术化（四级下降第一级）
-    kernelValue_product_of_fiber_ne  核层乘积（第三级）
-    bridge_final                     最终通道（第四级）
+消费三条（13 条真定理、被 import 3 次）：
+    isFitBoundary_iff_isMinOn                        边界的分析学翻译
+    existsUnique_isMinOn_of_strictConvexOn_coercive  分析版唯一性
+    existsUnique_isFitBoundary_of_strictConvexOn_coercive  误差版（更强的刻画）
+    boundary_not_unique_with_convex                  凸但非严格凸的反例
 
 ## 三条组合定理
 
-  fiber_arithmetic_and_product   算术化 + 集合层乘法
-  kernel_product_of_fiber_ne     核层乘积（带 fiber ≠ 0 前提）
-  bridge_channel_complete        算术条件 ⟹ 桥陈述
+  fit_boundary_as_min              拟合边界 <-> 全局最小点
+  unique_min_analysis_and_error    分析版 + 误差版并置
+  convex_not_enough_hinge_witness  凸不蕴含唯一的完整见证
 
-## 层级结构
+第三条是本轮核心：
+  前面说「**严格**凸 ⟹ 唯一」。本定理说明去掉"严格"就不成立 ——
+  而反例不是病态构造，正是**铰链损失**本身。
+  铰链损失 max(gamma-1,0)+max(-gamma-1,0) 在 [-1,1] 上恒为 0，
+  整段都是平段 —— 这就是「凸而不严格凸」的几何来源。
 
-这是一条「同一事实的四级下降」：
-    测度量算术化 -> 集合层乘法 -> 核层乘积 -> 桥陈述
+  四部分缺一不可：1 满足凸性（不是随便的反例）；
+  2 说明它恰好卡在"严格"门槛上；3 给出两个具体最优点；4 确认它们不同。
+  这是「结论的边界在哪里」的完整刻画。
 
-只引 bridge_final 得到结论，但**不知道它依赖哪些中间步骤**；
-一旦下游需要可解释的论证（审计或文档），就必须回到这些中间层。
-三条并置把这条通道完全显式化。
+## 过程中的失败
 
-kernel_product_of_fiber_ne 带一个**不可省的前提** fiber ≠ 0 ——
-否则核值涉及除法、无定义。下游若漏掉这个前提，
-会得到「空洞的真」。
+Type mismatch：源定理把凸性写成 `fun γ => profHinge.err γ`，
+我写成了 `hingeErr`。两者经 profHinge_err 相等，但**类型上不等**。
+修法：照抄源定理的函数形式，不做等价改写。
 
-## 本轮自我修正
-
-我第一版给「核层」写了一个结论为 `True := by trivial` 的占位定理。
-这虽然编译通过、也没有 sorry，但它是**退化的**：
-它没有承载任何数学内容。
-
-发现后我读了 kernelValue_product_of_fiber_ne 的完整结论（12 行），
-按真实签名重写，删除占位。现文件里没有任何 True/trivial 空洞。
-
-**教训**：`sorry` 检查只能挡住显式空洞；
-`True := trivial` 这类**语义空洞**会更隐蔽 ——
-它们编译通过、不触发 sorry 警告、也不违反任何 lint。
-
-决策：集成模块的定理结论**必须是源定理的真实结论或其组合**，
-不得出现 `True`、`trivial`、恒真式作为结论。
+这再次印证：**不要对源定理的陈述做「看起来无害的等价改写」**。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     olean = True
-    无 True/trivial 空洞占位
+    无 True/trivial 语义空洞
 
 ## 引用图变化
 
-    真消费  355 -> 356
-    假接线  315 -> 314
-    模块数 1008 -> 1009
+    真消费  356 -> 357
+    假接线  314 -> 313
+    模块数 1009 -> 1010
 
 ## 累积
 
-集成模块 34 个，覆盖 44 个源模块。
+集成模块 35 个，覆盖 45 个源模块。
