@@ -212,6 +212,7 @@ Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
+Integration.WorldModelAssemblyCapstone,Integration,3,0,0,孤立
 Loop.AdaptiveEtaConsumer,Loop,21,0,0,孤立
 Loop.BackdoorPremisesCheck,Loop,10,1,0,假接线
 Loop.BanachFixedPoint,Loop,6,1,0,假接线
@@ -320,7 +321,7 @@ Loop.ThetaMatters,Loop,47,0,0,孤立
 Loop.TwoDPrediction,Loop,26,0,0,孤立
 Loop.TwoVersionsConsumer,Loop,15,0,0,孤立
 Loop.WiringConvergence,Loop,19,13,4,真消费
-Loop.WorldModelAssembly,Loop,12,3,0,假接线
+Loop.WorldModelAssembly,Loop,12,4,1,真消费
 Loop.WorldModelCapstone,Loop,50,9,1,真消费
 Loop.WorldModelCapstoneConsumer,Loop,8,1,0,假接线
 Loop.WorldModelCapstoneConsumerFixes,Loop,2,0,0,孤立
