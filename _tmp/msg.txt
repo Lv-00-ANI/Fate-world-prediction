@@ -1,83 +1,79 @@
-集成：Core.OpsAlgebra + Export.Completeness 进入证明链（第 58 个 capstone，覆盖 2 个源模块）
+集成：CondMassTower + AcceptsGeneral 进入证明链（第 59 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/OpsExportCapstone.lean
+FateWorld/FateV2/Integration/CondMassAcceptsCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Core.OpsAlgebra（26 条真定理）—— 判定复合的代数结构
-    Export.Completeness（26 条真定理）—— 导出完备性与不可重构性
+    Predict.CondMassTower（26 条真定理）—— 条件质量的塔分解
+    Error.AcceptsGeneral（24 条真定理）—— 判定的泛化层
 
-## 五条组合定理
+## 四条组合定理
 
-  compose_assoc_structure      支撑是并（定义性）+ 结合律
-  four_ops_consistent          三算子在同一边界上一致单调
-  ops_swap_conclusion          两算子交换 -> 结论分量交换
-  complete_but_not_reconstructible  完备性
-  export_is_genuinely_lossy    导出层确实不可重构
-  noninjective_implies_not_reconstructible  非单射 -> 不可重构
+  tower_two_orders          塔分解的两种顺序（基集随之改变）
+  mass_basics               质量-条件质量关系 + 常数提取
+  generalization_keeps_meaning_but_weakens  语义不变，假设可弱化
+  accepts_general_package   五项汇总（直接引用）
 
-## 核心洞察：「完备 ⟉ 可重构」
+## 主题 A：塔分解的非平凡之处
 
-exportAll_complete 保证导出**不遗漏**任何条目（完备性）；
-export_layer_not_reconstructible 证明导出层**无法**恢复原输入（不可重构）。
+两条塔分解只是**并的顺序**不同（T ∪ U vs U ∪ T），
+但**第二个因子的基集不同**：S ∪ T vs S ∪ U。
 
-**两者可以同时成立** —— 这正是一个重要设计事实：
-「完备」（包含全部）与「可逆」（能恢复）是**不同的要求**。
+即：交换并的顺序会**改变后续因子的基集** ——
+这正是条件链式法则的非平凡之处。
 
-只看到前者 ⟹ 以为「导出是忠实的」；
-只看到后者 ⟹ 以为「导出无用」。
-合起来才是精确图景：**导出完备但单向**。
+若只引一条，下游在需要另一种顺序时无处可用；
+且若误以为「两种顺序给出同一个第二因子」，会得到错误结论。
 
-## 不可重构是定理，不是假设
+## 主题 B：语义不变 ≠ 什么都一样
 
-export_layer_not_reconstructible：¬ ∃ g : Unit → Nat, ∀ M, g () = M
-证明用 0 ≠ 1：若存在，则 g () = 0 且 g () = 1，矛盾。
+accepts_eq_acceptsG 是 Iff.rfl —— 泛化**没有**改变语义。
+acceptsG_nonsym_upper 说泛化**确实**带来收益：
+假设从**双侧**（|σ̂-σ| ≤ δ）弱化为**单侧**（σ ≤ σ̂+δ）。
 
-导出层是 Unit → Nat（只给出一个数），目标是 Nat。
-一个 Unit 只能承载一个 Nat，不可能编码任意 Nat。
+**这不矛盾**：语义不变不等于「什么都一样」——
+泛化改变的是**可用假设的形态**，不是**谓词的含义**。
 
-**这不是「还没做完」，而是「设计上做不到」** ——
-信息论下界的具体实例：输出类型的信息量小于输入类型。
+具体版（第 148 轮）要求双侧；泛化版只需单侧上界 ——
+因为结论 e ≤ σ̂+(ε+δ) 也只有上界方向。
+**「假设强度与结论强度匹配」** 是这里的工程原则：
+只要上界结论，就不该要求双侧假设。
 
-这与第 171 轮 LawRuleIR 的「IR 不是无损表示」是同一类结论。
+## 直接引用而不拆开
 
-## 判定代数：结合律不是平凡的
+accepts_general_summary 本身已是五项合取，直接引用。
+五项分工：
+  1 定义展开（无内容）
+  2、3 退化情形（ε = 0、+ 0）
+  4 泛化的语义保持
+  5 证明中用到的算术事实（显式登记，不隐藏）
 
-compose_assoc 用 eq_of_fields 分四字段：
-  hyp/concl 是定义性的（rfl）；
-  support 需要集合并的结合律（union_assoc）；
-  status 需要「较弱」关系的结合律（weaker_assoc）。
+**第 5 项尤其值得注意**：它登记「证明依赖交换律」这一事实，
+而不是让读者自己发现。这是「诚实登记」的又一例。
 
-所以结合律把两类**不同**的代数性质（集合的、序的）同时用上。
-compose_support_eq_union 把这个「定义性的那一半」显式列出，
-使读者能看清哪部分免费、哪部分要证。
+## 两次自我修正
 
-## 一条实用的判定方法
+1. 第一版给「语义不变」写了 `∧ True` 的**语义空洞** ——
+   这是第 149、170 轮同类错误的第三次。
+   已改为把两项都写成实质陈述，
+   并在验收流程中把 `∧ True` 加入模式检查（现无命中）。
 
-noninjective_implies_not_reconstructible：
-若 f 非单射，则 f 不可重构（不存在左逆）。
-**只需找一对 a ≠ b 使 f a = f b**，不必直接论证「不存在 g」。
-这是 injective_of_reconstruct 的逆否使用。
-
-## 过程中的一次失败
-
-Judgment / Support / Status 三个命名空间未 open（失败模式 1 重演）。
+2. Fintype α / DecidableEq α 缺失，以及 mass 未 open（DAGFactorization）。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞
+    无语义空洞（含 ∧ True 检查）
     olean = True
 
 ## 引用图变化
 
-    真消费  548 -> 550  (+2)
-    假接线  122 -> 120  (-2)
-    孤立    362 -> 363
-    模块数  1032 -> 1033
-    真消费占比 53%（稳定）
+    真消费  550 -> 552  (+2)
+    假接线  120 -> 118  (-2)
+    孤立    363 -> 364
+    模块数  1033 -> 1034
 
 ## 累积
 
-集成模块 58 个，覆盖 82 个源模块。
+集成模块 59 个，覆盖 84 个源模块。

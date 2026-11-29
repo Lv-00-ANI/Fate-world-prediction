@@ -55,7 +55,7 @@ Demo.SyntheticRun,Demo,42,2,1,真消费
 Demo.SyntheticRunMerge,Demo,68,2,1,真消费
 Demo.IntScaled.DemoInt,Demo,57,2,1,真消费
 Demo.IntScaled.Scaling,Demo,38,1,1,真消费
-Error.AcceptsGeneral,Error,27,1,0,假接线
+Error.AcceptsGeneral,Error,27,2,1,真消费
 Error.AdjudicationKUnified,Error,17,0,0,孤立
 Error.AICDataPath,Error,24,1,0,假接线
 Error.AttrAcceptable,Error,18,2,1,真消费
@@ -183,6 +183,7 @@ Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.CfNecessityCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
+Integration.CondMassAcceptsCapstone,Integration,4,0,0,孤立
 Integration.ConstructionCapstone,Integration,3,0,0,孤立
 Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
 Integration.CouplingMonoConvCapstone,Integration,4,0,0,孤立
@@ -588,7 +589,7 @@ Predict.ColliderPValues,Predict,3,1,1,真消费
 Predict.ConcreteBridge,Predict,14,1,1,真消费
 Predict.ConcreteBridgeQuant,Predict,9,1,0,假接线
 Predict.CondIndep2,Predict,46,1,1,真消费
-Predict.CondMassTower,Predict,29,1,0,假接线
+Predict.CondMassTower,Predict,29,2,1,真消费
 Predict.CondMI,Predict,20,0,0,孤立
 Predict.CondMulSeparable,Predict,1,4,4,真消费
 Predict.ContinuousEvalQBridge,Predict,1,0,0,孤立
