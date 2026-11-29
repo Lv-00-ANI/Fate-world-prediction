@@ -176,6 +176,7 @@ Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
+Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
@@ -533,7 +534,7 @@ Predict.CausalFCADSep,Predict,24,0,0,孤立
 Predict.CausalOnWorldModel,Predict,9,1,1,真消费
 Predict.CausalOnWorldModelAdjust,Predict,5,0,0,孤立
 Predict.CausalPath,Predict,11,9,6,真消费
-Predict.CausalRouteDo,Predict,12,5,0,假接线
+Predict.CausalRouteDo,Predict,12,6,1,真消费
 Predict.CausBayesBallEquiv,Predict,5,1,0,假接线
 Predict.CFLattice,Predict,14,1,1,真消费
 Predict.CFLatticeGen,Predict,34,2,0,假接线

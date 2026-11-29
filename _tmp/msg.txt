@@ -1,45 +1,48 @@
-集成：ErrorCriterion 进入证明链（第 26 个 capstone）
+集成：CausalRouteDo 进入证明链（第 27 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ErrorCriterionCapstone.lean
+FateWorld/FateV2/Integration/CausalRouteDoCapstone.lean
 
-消费六条（19 条真定理、被 import 4 次）：
-    errorAcceptable_iff_mem_Icc / lower / upper   集合形式与分量形式
-    iff_ratio                                     比值形式（无量纲）
-    self_acceptable / downward_closed             非空性与下闭性
-    scale_invariant                               伸缩不变性
+消费六条（10 条真定理、被 import 5 次）：
+    doLaw_eq_push / doLaw_eq_L2_do / doLaw_pU_preserved
+    doLaw_stable_under_do / doLaw_comp
+    L3_determines_doLaw
 
 ## 三条组合定理
 
-  criterion_three_forms          同一判据的三种等价刻画
-  criterion_interval_properties  区间非空 + 下闭
-  criterion_scale_invariant      伸缩不变性（「同阶」的形式化）
+  doLaw_two_forms_and_pU_preserved   推前形式 + L2_do 形式 + 噪声保持
+  doLaw_stable_single_and_composite  单步稳定 + 复合稳定
+  L3_determines_interventional_law   L3_cf 决定干预律
 
-第一条的组合要点：
-  集合形式喂 simp/omega、分量形式拆 h.1/h.2、比值形式做无量纲论证。
-  而且**比值形式是唯一带额外前提 hσ : 0 < σ 的一个** ——
-  缺了它除法无意义，分开引用时极易漏掉。
+第一条的组合有实质：
+  推前形式供测度论、L2_do 形式供语义层，二者都是 rfl；
+  而 doLaw_pU_preserved 是推前公式的**技术前提** ——
+  之所以可以直接沿用 M.pU，正因为干预不动它。
 
-第二条的组合要点：
-  downward_closed **不是**「ε' ≤ ε 就合格」，还要求 σ/2 ≤ ε'。
-  这个细节是「下闭」与「随便缩小都行」的分界。
+第二条的组合有实质：
+  doLaw_comp 是 doLaw_stable_under_do 的**迭代形式**。
+  只引复合 ⟹ 不知为何成立；只引单步 ⟹ 不知能迭代。
+  并置后「干预是幂等半群作用」在 doLaw 层显式成立 ——
+  这正是 DoCalculus 的 do_idempotent/do_comp 在**分布层**的对应
+  （后者已在第 124 轮的 PredictBatch1 接入，是**结构层**陈述）。
 
-第三条是最强的一条：判据不含绝对尺度，
-把误差与基准同时放大/缩小，合格性不变 —— 这正是「同阶」的形式化。
-且 hc : 0 < c 不可省（c=0 退化、c<0 不等号翻转）。
+第三条与前面几条**类型不同**：
+  前面说「doLaw 由 pU 与 sg 决定」（构造性来源）；
+  本定理说「doLaw 由 L3_cf 决定」（信息论来源）。
+  后者更强：干预律不超出反事实分布的信息量 →
+  L2 层被 L3 层完全覆盖。这是 Pearl 层级结构的具体落点。
 
-## 一次迭代
+## 一次通过
 
-downward_closed 的 σ 是隐式 → 需 (σ := σ)。
-读签名前置让结论一次写对，失败只在隐式参数上。
+读签名前置 + 照抄 open/universe，无迭代。
 
 ## 引用图变化
 
-    真消费  347 -> 348
-    假接线  323 -> 322
-    模块数 1000 -> 1001
+    真消费  348 -> 349
+    假接线  322 -> 321
+    模块数 1001 -> 1002
 
 ## 累积
 
-集成模块 26 个，覆盖 36 个源模块。
+集成模块 27 个，覆盖 37 个源模块。
