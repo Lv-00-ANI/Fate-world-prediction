@@ -1,37 +1,45 @@
-集成：ChainErrorBudgetGrounded 进入证明链（第 20 个 capstone，一次通过）
+集成：WiringFrontdoor 进入证明链（第 21 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ChainBudgetGroundedCapstone.lean
+FateWorld/FateV2/Integration/WiringFrontdoorCapstone.lean
 
-消费四条（24 条真定理中被 import 4 次的那个模块）：
-    sigma_est_nonneg_and_le_rms
-    learn_and_steady_both_bounded
-    chain_learn_le_est
+消费四条（20 条真定理中被 import 5 次的模块）：
+    worldModel_frontdoor_identification             逐点形式
+    worldModel_frontdoor_identification_pointwise   全称形式
+    demoWorldModel_do_identifiable                  Bool demo 上的识别
+    demoWorldModel_do_ne_obs                        干预律 ≠ 观察律
 
-## 三条组合定理
+## 两条组合定理
 
-  sigma_est_is_valid_lower_bound       估计项非负 + 被方差控制
-  chain_budget_both_sides_bounded      学习侧 + 稳态侧同时有界
-  learn_multiplier_contracts_est       学习乘子作用在估计尺度上不放大
+  frontdoor_identification_pointwise_and_universal  逐点 + 全称（两种形态）
+  frontdoor_identified_and_nontrivial               识别成立 + 非平凡见证
 
-第三条是本轮核心，也是把两个侧面接起来的运算：
-  sigma_est 是估计侧的量，r^N 是学习侧的乘子。
-  本定理说明「学习过程对该尺度非扩张」——
-  这正是端到端预算能把两侧**相加**（而非相乘）的技术原因。
-  必须同时用上「sigma_est ≥ 0」（估计侧）与「r ∈ [0,1]」（学习侧）。
+第二条是本轮核心价值：
+  只引「识别成立」⟹ 会以为干预律本来就是观察律的函数，
+                    识别是同义反复；
+  加上「干预律 ≠ 观察律」⟹ 才知道识别确实给出新信息。
 
-## 一次通过（第 6 次）
+这正是「前门准则不可省」的核心论证 ——
+一个可运行的 Bool 反例 + 一个可运行的 Bool 识别，
+共同确立「准则有内容」。
 
-open 与 variable 全部照抄源文件。最近 6 轮里 6 次一次通过 ——
-失败模式清单 + 整段复制已成标准流程。
+## 过程中的失败
+
+R 未在作用域（?m.1）—— 在 FateV2.Predict.R242。
+源文件的 open 是带选择器的：
+    open FateV2.Predict.R242 (MargX Q MargXZ R Joint DoLaw ind)
+我只写了 open FateV2.Predict，没照抄这行。
+
+**教训**：open 行的**选择器**也是作用域的一部分，
+必须整段照抄（与失败模式 12 同理）。已补入指南。
 
 ## 引用图变化
 
-    真消费  341 -> 342
-    假接线  329 -> 328
-    模块数  994 -> 995
+    真消费  342 -> 343
+    假接线  328 -> 327
+    模块数  995 -> 996
 
 ## 累积
 
-集成模块 20 个，覆盖 30 个源模块。
+集成模块 21 个，覆盖 31 个源模块。

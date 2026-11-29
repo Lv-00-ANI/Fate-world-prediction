@@ -194,6 +194,7 @@ Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
+Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Loop.AdaptiveEtaConsumer,Loop,21,0,0,孤立
 Loop.BackdoorPremisesCheck,Loop,10,1,0,假接线
 Loop.BanachFixedPoint,Loop,6,1,0,假接线
@@ -852,7 +853,7 @@ Predict.WiringBackdoorConsumer,Predict,15,0,0,孤立
 Predict.WiringBackdoorFixed,Predict,40,6,1,真消费
 Predict.WiringDoCalcFixed,Predict,38,1,1,真消费
 Predict.WiringDoCalcFixedConsumer,Predict,29,0,0,孤立
-Predict.WiringFrontdoor,Predict,36,5,0,假接线
+Predict.WiringFrontdoor,Predict,36,6,1,真消费
 Predict.WorldModel,Predict,11,22,13,真消费
 Predict.WorldModelNoPredict,Predict,14,2,0,假接线
 Predict.WorldScenario,Predict,6,6,2,真消费
