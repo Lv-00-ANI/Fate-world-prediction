@@ -1,50 +1,47 @@
-集成：ErrorCriterionUnified 进入证明链（第 29 个 capstone）
+集成：PushCorrectness 进入证明链（第 30 个 capstone，一次通过）
 
-## 选择
+## 里程碑
 
-重跑筛选器后发现：ErrorCriterionUnified 有 **38 条真实定理**（此前按定义数
-排序时被排在后面），被 3 个模块 import 却无调用。
+这是第 30 个手工集成模块，覆盖第 40 个源模块。
 
 ## 新增
 
-FateWorld/FateV2/Integration/ErrorCriterionUnifiedCapstone.lean
+FateWorld/FateV2/Integration/PushCorrectnessCapstone.lean
 
-消费四条：
-    criterion_unified        五判据统一（实为六项）
-    canonical_three_faces    Canonical 的三种面孔
-    boundary_does_not_imply_criterion_uniform
-    criterion_uniform_does_not_imply_boundary
+消费六条（35 条真定理、被 import 3 次）：
+    keyOf_addAt_hit / keyOf_addAt_miss   键插入两分支
+    distEq_iff                            分布相等降为算术
+    validPush_is_distribution             ValidPush 三条义务
+    pushMerge_len_le                      长度不增
+    allPos_not_sufficient_for_iff         全正不足判定单射
 
 ## 三条组合定理
 
-  criterion_unified_and_strengthened  五判据统一（完整六项）
-  canonical_three_faces_explicit      区间 / 带损失 / 对数三面孔
-  boundary_criterion_incomparable     两个方向的互不蕴含
+  addAt_two_branches                命中不改 / 未命中前插
+  validPush_obligations_and_length  契约 + 计数版本
+  distEq_arithmetic_and_allPos_insufficient  算术化 + 否定边界
 
-第三条是本文件真正的价值：
-  前两条说明「五种判据是同一个东西」；
-  这条说明那个东西与「存在全局拟合边界」**不是**同一件事。
-  只看到统一 ⟹ 会以为判据系统完全刚性；
-  加上两向反例 ⟹ 才知道 Canonical（逐点）与 HasFitBoundary（全局存在性）
-  属于两个层次。
+第二条的要点：
+  质量守恒 + 支集受控 + 键不重复是 ValidPush 的三条契约；
+  长度不增是它们的**计数推论**（不产生新键）。
+  只引契约看不出「合并不膨胀」；只引长度界不知它由 nodup 保证。
 
-  两个方向都给出反例，才完整确立「互不蕴含」——
-  只给一个方向只能说明「单向不成立」。
+第三条是「正向工具 + 否定边界」模式的第三例：
+  distEq_iff 把语义问题降为可判定问题；
+  allPos_not_sufficient_for_iff 提醒「看起来够强的局部条件可能不够」
+  —— 单射性就不能这样降维，即使加上 AllPos。
+  与前两例（SplitFromDAG、BridgeZipA）同构。
 
-## 过程中的一次修正
+## 一次通过
 
-我按 4 项写了 criterion_unified 的展开，报错后查出它实为 6 项：
-  第 5 项是退化区（σ < 0 时判据恒假），
-  第 6 项是唯一正向联系（边界点处判据必成立）。
-  改成直接使用 criterion_unified 本身（而非手工展开），
-  既省事又完整保留了这两项深层信息。
+读签名前置 + 照抄 open/universe，无迭代。
 
 ## 引用图变化
 
-    真消费  350 -> 351
-    假接线  320 -> 319
-    模块数 1003 -> 1004
+    真消费  351 -> 352
+    假接线  319 -> 318
+    模块数 1004 -> 1005
 
 ## 累积
 
-集成模块 29 个，覆盖 39 个源模块。
+集成模块 30 个，覆盖 40 个源模块。

@@ -191,6 +191,7 @@ Integration.NaryMarkovCapstone,Integration,2,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
+Integration.PushCorrectnessCapstone,Integration,3,0,0,孤立
 Integration.ResidualCapstone,Integration,3,0,0,孤立
 Integration.RulesErrorBatch1,Integration,3,0,0,孤立
 Integration.SCMEndToEndCapstone,Integration,3,0,0,孤立
@@ -716,7 +717,7 @@ Predict.Predict,Predict,19,5,1,真消费
 Predict.PredictZero,Predict,18,1,0,假接线
 Predict.ProdSplitSides,Predict,4,2,1,真消费
 Predict.ProxyRefinement,Predict,10,0,0,孤立
-Predict.PushCorrectness,Predict,42,3,0,假接线
+Predict.PushCorrectness,Predict,42,4,1,真消费
 Predict.PushFamilyMerge,Predict,54,3,1,真消费
 Predict.PushMerge,Predict,43,5,2,真消费
 Predict.QuantCompletion,Predict,6,1,0,假接线

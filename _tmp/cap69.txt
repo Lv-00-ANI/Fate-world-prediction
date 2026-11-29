@@ -1,0 +1,13 @@
+﻿⚠ [4/5] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3041/3045] Built FateWorld.FateV2.Demo.SyntheticRun (235s)
+✔ [3042/3045] Built FateWorld.FateV2.Demo.SyntheticRunMerge (23s)
+✔ [3043/3045] Built FateWorld.FateV2.Predict.Correctness (14s)
+✔ [3044/3045] Built FateWorld.FateV2.Predict.PushCorrectness (15s)
+✔ [3045/3045] Built FateWorld.FateV2.Integration.PushCorrectnessCapstone (17s)
+Build completed successfully (3045 jobs).
