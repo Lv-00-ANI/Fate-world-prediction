@@ -1,43 +1,45 @@
-集成：ThreeViews 进入证明链（第 25 个 capstone）
+集成：ErrorCriterion 进入证明链（第 26 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ThreeViewsCapstone.lean
+FateWorld/FateV2/Integration/ErrorCriterionCapstone.lean
 
-消费 Graph/SCM「三视角」的六条（13 条真定理、被 import 4 次）：
-    section_iff_rightInverse / surjective_of_section      视角一
-    bridgeRel_symm / bridgeRel_trans                      视角二
-    quotient_is_finest / quot_collapses_fiber             视角三
+消费六条（19 条真定理、被 import 4 次）：
+    errorAcceptable_iff_mem_Icc / lower / upper   集合形式与分量形式
+    iff_ratio                                     比值形式（无量纲）
+    self_acceptable / downward_closed             非空性与下闭性
+    scale_invariant                               伸缩不变性
 
 ## 三条组合定理
 
-  section_right_inverse_and_surjective   选择 ⟹ 满射（完整链条）
-  bridgeRel_symmetric_but_transitive_needs_disjoint  对称无条件 / 传递须假设
-  quotient_finest_and_collapses          最细性 + 商层折叠
+  criterion_three_forms          同一判据的三种等价刻画
+  criterion_interval_properties  区间非空 + 下闭
+  criterion_scale_invariant      伸缩不变性（「同阶」的形式化）
 
-第二条是本轮最重要的发现：
-  bridgeRel_symm 是**无条件**成立的，
-  而 bridgeRel_trans **需要纤维两两不交**。
-  只看到对称性 ⟹ 会以为桥关系是等价关系；
-  加上传递性的前置条件 ⟹ 才知道它一般**不是**等价关系。
-  **两条定理的假设强度不同，分开引用时极易忽略。**
+第一条的组合要点：
+  集合形式喂 simp/omega、分量形式拆 h.1/h.2、比值形式做无量纲论证。
+  而且**比值形式是唯一带额外前提 hσ : 0 < σ 的一个** ——
+  缺了它除法无意义，分开引用时极易漏掉。
 
-第三条同样有实质：
-  最细性是**关系层**断言（bridgeRel ≤ r），
-  折叠是**商层**断言（mk s = mk t）。同一事实的两种表述。
+第二条的组合要点：
+  downward_closed **不是**「ε' ≤ ε 就合格」，还要求 σ/2 ≤ ε'。
+  这个细节是「下闭」与「随便缩小都行」的分界。
 
-## 过程中的两次迭代
+第三条是最强的一条：判据不含绝对尺度，
+把误差与基准同时放大/缩小，合格性不变 —— 这正是「同阶」的形式化。
+且 hc : 0 < c 不可省（c=0 退化、c<0 不等号翻转）。
 
-结论全部提前读过（不再凭猜），失败都是隐式参数问题：
-  quot_collapses_fiber 的 r 是隐式 → 需 (r := r)
-  λ 绑定把隐式 {s t} 当成了显式参数 → 类型改成 (s t : SCM) 显式
+## 一次迭代
+
+downward_closed 的 σ 是隐式 → 需 (σ := σ)。
+读签名前置让结论一次写对，失败只在隐式参数上。
 
 ## 引用图变化
 
-    真消费  346 -> 347
-    假接线  324 -> 323
-    模块数  999 -> 1000
+    真消费  347 -> 348
+    假接线  323 -> 322
+    模块数 1000 -> 1001
 
 ## 累积
 
-集成模块 25 个，覆盖 35 个源模块。模块总数首次达 1000。
+集成模块 26 个，覆盖 36 个源模块。

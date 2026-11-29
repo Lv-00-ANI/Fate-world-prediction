@@ -1,0 +1,26 @@
+﻿✖ [974/974] Building FateWorld.FateV2.Integration.ErrorCriterionCapstone (16s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\ErrorCriterionCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ErrorCriterionCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\ErrorCriterionCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ErrorCriterionCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\ErrorCriterionCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/ErrorCriterionCapstone.lean:92:23: Application type mismatch: The argument
+  downward_closed σ
+has type
+  ∀ (ε' : ℝ), ErrorAcceptable σ ?m.20 → ?m.20 / 2 ≤ ε' → ε' ≤ σ → ErrorAcceptable ε' ?m.20
+but is expected to have type
+  ∀ (ε : ℝ) (ε' : ℝ), ErrorAcceptable ε σ → σ / 2 ≤ ε' → ε' ≤ ε → ErrorAcceptable ε' σ
+in the application
+  ⟨self_acceptable hσ, downward_closed σ⟩
+warning: FateWorld/FateV2/Integration/ErrorCriterionCapstone.lean:110:6: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.ErrorCriterionCapstone
+lake.exe : error: build failed
+所在位置 行:6 字符: 1
++ & lake build FateWorld.FateV2.Integration.ErrorCriterionCapstone 2>&1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
