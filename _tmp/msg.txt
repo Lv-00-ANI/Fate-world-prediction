@@ -1,50 +1,55 @@
-﻿集成：FirstLayerBound 进入证明链（第 32 个 capstone）
+集成：SigmaToVerdict 进入证明链（第 33 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/FirstLayerBoundCapstone.lean
+FateWorld/FateV2/Integration/SigmaToVerdictCapstone.lean
 
 消费五条（20 条真定理、被 import 3 次）：
-    first_layer_bound_real       一般形式
-    first_layer_bound_clean      零噪声形式（假设更少）
-    first_layer_optimum          eta=1 时学习项为零
-    first_layer_bound_eta_one    eta=1 坍缩形式
-    concrete_bound               具体数值形式
+    accepts_of_estimate_near    估计误差传递
+    accepts_mono_eps            带宽单调（传递的引擎）
+    accepts_of_accepts_hat      反方向（对称）
+    accepts_of_sample_size      样本量足够 ⟹ 放宽量有界
+    accepts_of_sample_size_squeeze  放宽量随 eta -> 0 收缩
 
 ## 三条组合定理
 
-  first_layer_real_and_clean       一般 + 零噪声（特化链第一级）
-  first_layer_eta_one_collapse     eta=1 坍缩 + 其技术前提
-  first_layer_concrete_witness     具体数值见证
+  accepts_two_way_estimate   双向传递 + 引擎（三条并置）
+  accepts_cost_vanishes      代价随样本量消失
+  accepts_squeeze_abstract   抽象趋零版本
 
-四种形式构成一条特化链：
-    real --[d=0]--> clean --[eta=1]--> eta_one --[具体数]--> concrete
-每一步丢掉一个假设、得到更强的结论。四层并置后下游可按需取用。
+第一条的要点：
+  第 1、2 条是跨尺度传递（真值 <-> 估计），
+  第 3 条是技术引擎 —— 传递的证明正是「先 abs_le 拆开，再带宽单调放宽」。
+  而且两个方向的放宽量**完全相同**（都是 eps+delta），
+  这依赖 |sigmahat - sigma| = |sigma - sigmahat| —— 单看一条看不出这层对称。
 
-第二条的要点：
-  eta_one 形式里那个 0 不是装饰 —— 它正是 first_layer_optimum 给出的等式。
-  只引坍缩形式会以为 sigmaLearn 1 … 只是碰巧为零；
-  加上前提定理才知道「eta=1 一步到位」在限界层的对应。
-  且 first_layer_optimum 需要 hn : 0 < n（n=0 时不为零），易漏。
+第二条是本文件最有价值的：
+  如果故事停在「用估计要付 +delta 代价」，结论就是「必然永久丢精度」。
+  第 1 项说样本量够大时代价被可控量界住；
+  第 2 项说代价序列若趋零则最终等于没代价。
+  **传递有代价，但代价随 n 消失** —— 这才是完整图景。
 
-第三条的深层意义（回应源文件记录的审计 R249）：
-  旧版 first_layer_capstone 的 Omega 是自由变量，审计用任意
-  NormedAddCommGroup 复现了它（只需三角不等式）。
-  本定理左端是真实的端到端残差（含具体模型与具体参数），
-  因此不可能在任意群上成立 —— 这是「Omega 不再自由」的实证。
+## 过程中的失败
 
-## 验收纪律已加强
+typeclass instance problem is stuck（IsProbabilityMeasure ?m.24）。
+根因：accepts_of_sample_size_squeeze 有一个**未使用的** P 参数
+（该定理本身不涉及 P），Lean 无法从上下文推断它。
+修法：给自己的定理也加 { P : Measure ℝ } [IsProbabilityMeasure P]，
+并在调用时传 (P := P)。
 
-每轮构建后附加 check_sorry.py：
+这是新的失败模式：**源定理有「未使用的类型参数」时，调用方必须显式提供**。
+
+## 验收
+
     Integration 目录中的 sorry/admit: 0
-指南中也补入了这条（含 Domain.lean 的 admit 是标识符非 tactic 的说明）。
+    olean = True
 
 ## 引用图变化
 
-    真消费  353 -> 354
-    假接线  317 -> 316
-    模块数 1006 -> 1007
+    真消费  354 -> 355
+    假接线  316 -> 315
+    模块数 1007 -> 1008
 
 ## 累积
 
-集成模块 32 个，覆盖 42 个源模块。
+集成模块 33 个，覆盖 43 个源模块。
