@@ -1,55 +1,61 @@
-集成：SigmaToVerdict 进入证明链（第 33 个 capstone）
+集成：BridgeFinal 进入证明链（第 34 个 capstone，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SigmaToVerdictCapstone.lean
+FateWorld/FateV2/Integration/BridgeFinalCapstone.lean
 
-消费五条（20 条真定理、被 import 3 次）：
-    accepts_of_estimate_near    估计误差传递
-    accepts_mono_eps            带宽单调（传递的引擎）
-    accepts_of_accepts_hat      反方向（对称）
-    accepts_of_sample_size      样本量足够 ⟹ 放宽量有界
-    accepts_of_sample_size_squeeze  放宽量随 eta -> 0 收缩
+消费三条（15 条真定理、被 import 3 次）：
+    fiber_real_eq_sum                测度量算术化（四级下降第一级）
+    kernelValue_product_of_fiber_ne  核层乘积（第三级）
+    bridge_final                     最终通道（第四级）
 
 ## 三条组合定理
 
-  accepts_two_way_estimate   双向传递 + 引擎（三条并置）
-  accepts_cost_vanishes      代价随样本量消失
-  accepts_squeeze_abstract   抽象趋零版本
+  fiber_arithmetic_and_product   算术化 + 集合层乘法
+  kernel_product_of_fiber_ne     核层乘积（带 fiber ≠ 0 前提）
+  bridge_channel_complete        算术条件 ⟹ 桥陈述
 
-第一条的要点：
-  第 1、2 条是跨尺度传递（真值 <-> 估计），
-  第 3 条是技术引擎 —— 传递的证明正是「先 abs_le 拆开，再带宽单调放宽」。
-  而且两个方向的放宽量**完全相同**（都是 eps+delta），
-  这依赖 |sigmahat - sigma| = |sigma - sigmahat| —— 单看一条看不出这层对称。
+## 层级结构
 
-第二条是本文件最有价值的：
-  如果故事停在「用估计要付 +delta 代价」，结论就是「必然永久丢精度」。
-  第 1 项说样本量够大时代价被可控量界住；
-  第 2 项说代价序列若趋零则最终等于没代价。
-  **传递有代价，但代价随 n 消失** —— 这才是完整图景。
+这是一条「同一事实的四级下降」：
+    测度量算术化 -> 集合层乘法 -> 核层乘积 -> 桥陈述
 
-## 过程中的失败
+只引 bridge_final 得到结论，但**不知道它依赖哪些中间步骤**；
+一旦下游需要可解释的论证（审计或文档），就必须回到这些中间层。
+三条并置把这条通道完全显式化。
 
-typeclass instance problem is stuck（IsProbabilityMeasure ?m.24）。
-根因：accepts_of_sample_size_squeeze 有一个**未使用的** P 参数
-（该定理本身不涉及 P），Lean 无法从上下文推断它。
-修法：给自己的定理也加 { P : Measure ℝ } [IsProbabilityMeasure P]，
-并在调用时传 (P := P)。
+kernel_product_of_fiber_ne 带一个**不可省的前提** fiber ≠ 0 ——
+否则核值涉及除法、无定义。下游若漏掉这个前提，
+会得到「空洞的真」。
 
-这是新的失败模式：**源定理有「未使用的类型参数」时，调用方必须显式提供**。
+## 本轮自我修正
+
+我第一版给「核层」写了一个结论为 `True := by trivial` 的占位定理。
+这虽然编译通过、也没有 sorry，但它是**退化的**：
+它没有承载任何数学内容。
+
+发现后我读了 kernelValue_product_of_fiber_ne 的完整结论（12 行），
+按真实签名重写，删除占位。现文件里没有任何 True/trivial 空洞。
+
+**教训**：`sorry` 检查只能挡住显式空洞；
+`True := trivial` 这类**语义空洞**会更隐蔽 ——
+它们编译通过、不触发 sorry 警告、也不违反任何 lint。
+
+决策：集成模块的定理结论**必须是源定理的真实结论或其组合**，
+不得出现 `True`、`trivial`、恒真式作为结论。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     olean = True
+    无 True/trivial 空洞占位
 
 ## 引用图变化
 
-    真消费  354 -> 355
-    假接线  316 -> 315
-    模块数 1007 -> 1008
+    真消费  355 -> 356
+    假接线  315 -> 314
+    模块数 1008 -> 1009
 
 ## 累积
 
-集成模块 33 个，覆盖 43 个源模块。
+集成模块 34 个，覆盖 44 个源模块。

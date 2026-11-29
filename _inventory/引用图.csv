@@ -175,6 +175,7 @@ Export.Coupling,Export,41,1,0,假接线
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
+Integration.BridgeFinalCapstone,Integration,3,0,0,孤立
 Integration.BridgeZipACapstone,Integration,3,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
@@ -381,7 +382,7 @@ Modeling.Basic,Modeling,13,32,18,真消费
 Modeling.BridgeB2,Modeling,18,1,0,假接线
 Modeling.BridgeCarriers,Modeling,7,0,0,孤立
 Modeling.BridgeEquiv,Modeling,2,4,0,假接线
-Modeling.BridgeFinal,Modeling,15,3,0,假接线
+Modeling.BridgeFinal,Modeling,15,4,1,真消费
 Modeling.BridgeKernel,Modeling,20,3,1,真消费
 Modeling.BridgeProof,Modeling,2,1,0,假接线
 Modeling.BridgeProofStep3,Modeling,2,2,0,假接线
