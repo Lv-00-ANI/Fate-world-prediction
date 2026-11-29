@@ -1,51 +1,61 @@
-集成：Decomposition 进入证明链（第 35 个 capstone）
+集成：ConvergenceOptimal 进入证明链（第 36 个 capstone）
 
 ## 新增
 
-FateWorld/FateV2/Integration/DecompositionCapstone.lean
+FateWorld/FateV2/Integration/ConvergenceOptimalCapstone.lean
 
-消费三条（13 条真定理、被 import 3 次）：
-    isFitBoundary_iff_isMinOn                        边界的分析学翻译
-    existsUnique_isMinOn_of_strictConvexOn_coercive  分析版唯一性
-    existsUnique_isFitBoundary_of_strictConvexOn_coercive  误差版（更强的刻画）
-    boundary_not_unique_with_convex                  凸但非严格凸的反例
+消费五条（13 条真定理、被 import 3 次）：
+    rate_eq_c_pow             速率两种记法同值
+    rate_one_minimal          eta=1 速率 <= 任何 eta
+    rate_strict_others        eta != 1 时严格小于
+    converges_fastest         误差层：eta=1 误差最小
+    convergence_optimal_summary  官方三合一
 
-## 三条组合定理
+## 四条组合定理
 
-  fit_boundary_as_min              拟合边界 <-> 全局最小点
-  unique_min_analysis_and_error    分析版 + 误差版并置
-  convex_not_enough_hinge_witness  凸不蕴含唯一的完整见证
+  rate_optimal_two_strengths    非严格 + 严格（两种强度）
+  rate_bridge                   |1-eta|^n = c eta ^n（两层的接点）
+  error_optimal_fastest         误差层最优性
+  convergence_summary_official  官方三合一（直接引用）
 
-第三条是本轮核心：
-  前面说「**严格**凸 ⟹ 唯一」。本定理说明去掉"严格"就不成立 ——
-  而反例不是病态构造，正是**铰链损失**本身。
-  铰链损失 max(gamma-1,0)+max(-gamma-1,0) 在 [-1,1] 上恒为 0，
-  整段都是平段 —— 这就是「凸而不严格凸」的几何来源。
+## 两层结构
 
-  四部分缺一不可：1 满足凸性（不是随便的反例）；
-  2 说明它恰好卡在"严格"门槛上；3 给出两个具体最优点；4 确认它们不同。
-  这是「结论的边界在哪里」的完整刻画。
+  速率层（rate_*）：纯标量序列 |1-eta|^n 的比较
+  误差层（converges_fastest）：把速率搬进 errA 抽象误差
+
+rate_bridge 是两层的接点：速率层用 c eta，误差层用 |1-eta|。
+没有这条等式，两层无法互相翻译 —— 它是 converges_fastest 证明的第一步。
+
+rate_optimal_two_strengths 的要点：
+  只引非严格会以为「eta=1 只是并列最优之一」（其实它严格优于其它）；
+  只引严格则不知道 eta=1 自身的情形。
+  且严格版需要 hn : 0 < n（n=0 时两边都是 1）。
+
+## 方法上的一个坚持
+
+convergence_optimal_summary 本身已是三合一合取。
+我**直接引用它**，而不是手工拆开重组 ——
+这是第 144 轮的教训（当时我把六项错拆成四项，漏掉了两个深层信息）。
 
 ## 过程中的失败
 
-Type mismatch：源定理把凸性写成 `fun γ => profHinge.err γ`，
-我写成了 `hingeErr`。两者经 profHinge_err 相等，但**类型上不等**。
-修法：照抄源定理的函数形式，不做等价改写。
-
-这再次印证：**不要对源定理的陈述做「看起来无害的等价改写」**。
+Corrects / errA 未入作用域：
+  Corrects 在 FateV2.Loop（BoundWriteBack.lean 里定义在 Loop 下），
+  errA 在 FateV2.Loop.BoundWriteBack。
+  需要补 open FateV2.Loop.BoundWriteBack。
+另需显式声明 universe u。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     olean = True
-    无 True/trivial 语义空洞
 
 ## 引用图变化
 
-    真消费  356 -> 357
-    假接线  314 -> 313
-    模块数 1009 -> 1010
+    真消费  357 -> 358
+    假接线  313 -> 312
+    模块数 1010 -> 1011
 
 ## 累积
 
-集成模块 35 个，覆盖 45 个源模块。
+集成模块 36 个，覆盖 46 个源模块。
