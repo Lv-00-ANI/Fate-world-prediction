@@ -1,79 +1,82 @@
-集成：CondMassTower + AcceptsGeneral 进入证明链（第 59 个 capstone，覆盖 2 个源模块）
+集成：OptimalStop + RevClosure 进入证明链（第 60 个 capstone，覆盖 2 个源模块）
+
+## 里程碑
+
+集成模块总数达 **60**，覆盖 **86 个源模块**。
+假接线从最初的 351 降至 **116**，真消费从 319 升至 **554**。
 
 ## 新增
 
-FateWorld/FateV2/Integration/CondMassAcceptsCapstone.lean
+FateWorld/FateV2/Integration/OptimalStopRevClosureCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Predict.CondMassTower（26 条真定理）—— 条件质量的塔分解
-    Error.AcceptsGeneral（24 条真定理）—— 判定的泛化层
+    Loop.OptimalStop（24 条真定理）—— 最优停止（双侧边界）
+    Core.RevClosure（21 条真定理）—— 反向闭包（依赖传播）
 
 ## 四条组合定理
 
-  tower_two_orders          塔分解的两种顺序（基集随之改变）
-  mass_basics               质量-条件质量关系 + 常数提取
-  generalization_keeps_meaning_but_weakens  语义不变，假设可弱化
-  accepts_general_package   五项汇总（直接引用）
+  band_is_two_sided                    判定是双侧区间，太大坏
+  optimal_stop_exists_with_initial_window  存在性 + 初始窗口前提
+  revdeps_semantics_and_upper_bound    语义刻画 + 上界（不多）
+  revclosure_lower_bound               下界（不漏）
 
-## 主题 A：塔分解的非平凡之处
+## 核心一：「太小也坏」
 
-两条塔分解只是**并的顺序**不同（T ∪ U vs U ∪ T），
-但**第二个因子的基集不同**：S ∪ T vs S ∪ U。
+stop_too_early_bad：σ + ε < e ⟹ 不合格（误差太大）。
+判定是**区间**（σ-ε ≤ e ∧ e ≤ σ+ε），所以**过小同样不合格** ——
+源文件称之为「裁剪 K 区别于「越小越好」的全部内容」。
 
-即：交换并的顺序会**改变后续因子的基集** ——
-这正是条件链式法则的非平凡之处。
+即：**目标不是最小化误差，而是让误差落在指定带内**。
+只看到「太大坏」会以为这是最小化问题（一直训练总有好处）；
+加上「太小坏」才知道**过度训练同样失败**（过拟合的抽象形式）。
 
-若只引一条，下游在需要另一种顺序时无处可用；
-且若误以为「两种顺序给出同一个第二因子」，会得到错误结论。
+存在性的关键前提：σ ≤ |e₀| ≤ σ + ε —— 要求初始误差**已在带内**，
+于是 n = 0 即合格，最优停止点必存在。
+「初始条件决定存在性」是这类停止问题的特征。
 
-## 主题 B：语义不变 ≠ 什么都一样
+## 核心二：「不漏也不多」
 
-accepts_eq_acceptsG 是 Iff.rfl —— 泛化**没有**改变语义。
-acceptsG_nonsym_upper 说泛化**确实**带来收益：
-假设从**双侧**（|σ̂-σ| ≤ δ）弱化为**单侧**（σ ≤ σ̂+δ）。
+上界（revdeps_semantics_and_upper_bound 第 2 项）：
+失效集包含在反向闭包里，不会误伤无关条目 —— **不多报**。
+下界（revclosure_lower_bound）：
+两个依赖者都在闭包里 —— **不漏报**。
 
-**这不矛盾**：语义不变不等于「什么都一样」——
-泛化改变的是**可用假设的形态**，不是**谓词的含义**。
+缺任一条，失效传播的正确性就不完整：
+  只给上界 ⟹ 可能漏报（少标脏，用过期产物）
+  只给下界 ⟹ 可能多报（多标脏，浪费重编译）
 
-具体版（第 148 轮）要求双侧；泛化版只需单侧上界 ——
-因为结论 e ≤ σ̂+(ε+δ) 也只有上界方向。
-**「假设强度与结论强度匹配」** 是这里的工程原则：
-只要上界结论，就不该要求双侧假设。
+**「不漏也不多」是增量构建系统的核心正确性要求。**
 
-## 直接引用而不拆开
+revdeps_semantics_and_upper_bound 第 1 项是基石：
+depsOfBack g k = keysOf (dependents g k) ——
+把**递归定义**与**集合式**联系起来，于是「反向依赖」有了语义解释（谁指向我）。
 
-accepts_general_summary 本身已是五项合取，直接引用。
-五项分工：
-  1 定义展开（无内容）
-  2、3 退化情形（ε = 0、+ 0）
-  4 泛化的语义保持
-  5 证明中用到的算术事实（显式登记，不隐藏）
+## 两个模块的共同点：双向正确性
 
-**第 5 项尤其值得注意**：它登记「证明依赖交换律」这一事实，
-而不是让读者自己发现。这是「诚实登记」的又一例。
+    OptimalStop:  太小坏 | 太大坏
+    RevClosure:   不漏（下界） | 不多（上界）
 
-## 两次自我修正
+**「双向正确性」比「单向充分」强得多**，也是本项目的一贯标准
+（第 35 轮 Decomposition 两向反例、第 165 轮 Sigma 的 iff 双向、
+第 173 轮 Completeness 的「完备 ⟉ 可重构」）。
 
-1. 第一版给「语义不变」写了 `∧ True` 的**语义空洞** ——
-   这是第 149、170 轮同类错误的第三次。
-   已改为把两项都写成实质陈述，
-   并在验收流程中把 `∧ True` 加入模式检查（现无命中）。
+## 一次通过
 
-2. Fintype α / DecidableEq α 缺失，以及 mass 未 open（DAGFactorization）。
+读签名前置 + 照抄 open（Convergence / ErrorN / DeclGraph / RevClosure）。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞（含 ∧ True 检查）
+    无语义空洞
     olean = True
 
 ## 引用图变化
 
-    真消费  550 -> 552  (+2)
-    假接线  120 -> 118  (-2)
-    孤立    363 -> 364
-    模块数  1033 -> 1034
+    真消费  552 -> 554  (+2)
+    假接线  118 -> 116  (-2)
+    孤立    364 -> 365
+    模块数  1034 -> 1035
 
 ## 累积
 
-集成模块 59 个，覆盖 84 个源模块。
+集成模块 60 个，覆盖 86 个源模块。
