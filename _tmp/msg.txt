@@ -1,66 +1,68 @@
-集成：SCMIdentifiability + ClosureFirstPos 进入证明链（第 44 个 capstone，一次覆盖 2 个源模块）
+集成：PearlGlobalMarkov + ErrorGraph 进入证明链（第 45 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/IdentifiabilityFirstPosCapstone.lean
+FateWorld/FateV2/Integration/SepGateCapstone.lean
 
 一次覆盖两个假接线模块：
-    Loop.SCMIdentifiability（24 条真定理）
-        scmThetaSubsingleton_pred_eq_all
-        identifiable_iff_not_subsingleton_of_reading
-        selfCheck_identical_models_opposite_verdicts
-    Core.ClosureFirstPos（21 条真定理）
-        firstPos_unique
-        firstPos_characterization
+    Predict.PearlGlobalMarkov（21 条真定理）
+        dsep_set_iff_pairwise / dsep_set_iff_all_walks_blocked
+        dsep_set_reduced_to_paths
+    Error.ErrorGraph（18 条真定理）
+        E2E.gateOK_iff / not_gateOK_of_undershoot / not_gateOK_of_overshoot
+        criterion_pair / ErrorGraph.ok_iff
 
 ## 五条组合定理
 
-  subsingleton_gives_pointwise_eq  退化从类型层落到语义层
-  identifiable_criterion           判据（需分离读出）
-  criterion_selfcheck              判据的双向自检
-  first_pos_unique                 首次出现位置唯一
-  first_pos_characterized          首次出现的可判定刻画
+  dsep_set_is_pairwise     集合层 = 逐元素层（Iff.rfl，无内容）
+  dsep_reduced_to_walks    存在性否定 -> 全称可验证（有内容）
+  gate_iff_and_two_negations  充要条件 + 两个方向的否定
+  two_criteria_same_loss   两个判定共用同一损失函数，只是尺度不同
+  graph_ok_decomposes      局部合格与整体合格完全等价
 
-## 两个方法论对照
+## 要点
 
-A. SCMIdentifiability 侧：「判据 + 双向自检」
-   判据是 iff 形式，若没有具体实例，可能只是形态上正确的空洞等价。
-   selfCheck 给出可辨识（twoPointModel）与不可辨识（regressedModel）
-   各一个实例，于是两个方向都被真正使用过。
+1. 「诚实登记无内容的部分」本身有价值：
+   dsep_set_iff_pairwise 是 Iff.rfl，源文件明确说这层**完全没有内容**。
+   本文件把它单列，正是为了不让读者误以为这里有数学内容。
+   若把定义展开与实质定理混在一起陈述，读者会高估这一层的分量。
 
-B. ClosureFirstPos 侧：「唯一性 + 可判定刻画」
-   firstPos_unique 只说「至多一个」（允许从不出现在闭包里的情形）；
-   firstPos_characterization 把它转化成
-   「m < n 时不在、n <= m 时一直在」的两段全称量化。
-   这是从「抽象最小元」到「可计算判据」的转化。
+2. 实质归约在下一层：
+   「不存在 d-连接路径」（存在性否定）
+   -> 「所有 walk 都不 open」（全称可验证）
+   两者经典等价，但**在使用中不同**：后者给出逐条验证方法。
+   这与第 42 轮 sigma_of_split（分解存在 -> 开方公式）是同一类型。
 
-## 本项目证明风格的第五种模式
+3. 两个否定都要：
+   只给下界 ⟹ 以为「只有太小才不合格」；
+   只给上界 ⟹ 以为「只有太大才不合格」。
+   两条并置才是「带外必不合格」的完整陈述。
 
-此前见过：
-  1. 条件性定理 + 无条件反例（SplitFromDAG, BridgeZipA）
-  2. 定理 + 具体正例（DataIngest）
-  3. 否定组合自动性 + 肯定概念实在性（Construction）
-  4. 精确判据 + 可操作充分条件（CfNecessity）
-  5. 本次：判据 + 双向实例；唯一性 + 可判定刻画
+4. two_criteria_same_loss 解释了一个可能的困惑：
+   gateOK 与 gapOK 是两个不同判定，但**不冲突** ——
+   它们用同一个 bandLoss，只是代入不同的尺度（sigma2 / sigma1）。
+   只看「两个判定并存」会以为它们矛盾或需协调。
 
-**共同点是「抽象断言 + 具体化验证」** —— 这是本项目贯穿始终的方法论。
+5. graph_ok_decomposes 是 iff 而非单向：
+   单向只说明充分条件；反向说明整体合格不会遗漏任何一层。
+   合起来才是「整体合格 = 各部分合格之和」，
+   没有隐藏的、未被检查的合格性来源。
 
-## 一个跨轮次的呼应
+## 方法论：本项目证明风格的第六种表现
 
-identifiable_criterion 需要 hsep（分离读出）前提：
-**可辨识性不是参数的固有性质，而是「观测 + 参数」的联合性质**。
-这与第 42 轮 Construction 里「sigma 的可识别性取决于观测到什么」
-是同一个道理 —— 同一个洞察在两个不同领域各出现一次。
+**存在性否定 → 全称可验证**
+  d-分离：否存在 path -> 所有 walk 不 open（可逐条判）
+  误差图：gateOK 抽象谓词 -> 区间条件（可 linarith 判）
+
+前五种（见第 159 轮记录）：条件性定理+反例、定理+正例、
+否定自动性+肯定实在性、精确判据+充分条件、判据+双向实例。
 
 ## 过程中的失败
 
-DeclGraph 未入作用域（?m.2）。查明：
-  DeclGraph 结构在 FateV2.Core（Core/DeclGraph.lean）
-  closureN / IsFirstPos 在 FateV2.Core.DeclGraph 命名空间
-需要 open FateV2.Core + open FateV2.Core.DeclGraph 两者。
-
-**教训**：结构名与其命名空间同名时，要分开查「结构在哪」与
-「定理在哪」—— 它们可能在不同层级。
+DSeparatedStd 未入作用域。查明源文件有
+    open FateV2.Predict.CausalDescendant FateV2.Predict.CausalPath
+而我只写了 open FateV2.Predict。
+**教训（失败模式 12 的重演）**：源文件的 open 行必须整段照抄，含选择器。
 
 ## 验收
 
@@ -69,11 +71,11 @@ DeclGraph 未入作用域（?m.2）。查明：
 
 ## 引用图变化
 
-    真消费  522 -> 524  (+2，因覆盖 2 个模块)
-    假接线  148 -> 146  (-2)
-    孤立    348 -> 349
-    模块数  1018 -> 1019
+    真消费  524 -> 526  (+2)
+    假接线  146 -> 144  (-2)
+    孤立    349 -> 350
+    模块数  1019 -> 1020
 
 ## 累积
 
-集成模块 44 个，覆盖 56 个源模块。
+集成模块 45 个，覆盖 58 个源模块。

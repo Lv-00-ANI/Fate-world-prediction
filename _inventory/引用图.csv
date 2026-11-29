@@ -100,7 +100,7 @@ Error.ErrorCriterion,Error,20,5,4,真消费
 Error.ErrorCriterionImpliesBound,Error,32,2,1,真消费
 Error.ErrorCriterionUnified,Error,41,4,2,真消费
 Error.ErrorDimUnified,Error,13,2,1,真消费
-Error.ErrorGraph,Error,17,2,0,假接线
+Error.ErrorGraph,Error,17,3,1,真消费
 Error.ErrorMagnitude,Error,33,4,3,真消费
 Error.ErrorQuadruple,Error,36,1,1,真消费
 Error.ErrProfile,Error,0,1,0,假接线
@@ -208,6 +208,7 @@ Integration.SCMEndToEndCapstone,Integration,3,0,0,孤立
 Integration.SCMResidualCapstone,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
+Integration.SepGateCapstone,Integration,5,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
@@ -717,7 +718,7 @@ Predict.PathWitnessDep,Predict,16,0,0,孤立
 Predict.PearlChain,Predict,17,8,4,真消费
 Predict.PearlCondIndepBridge,Predict,23,15,11,真消费
 Predict.PearlFork,Predict,20,4,2,真消费
-Predict.PearlGlobalMarkov,Predict,23,2,0,假接线
+Predict.PearlGlobalMarkov,Predict,23,3,1,真消费
 Predict.PearlJointLaw,Predict,17,0,0,孤立
 Predict.PearlLawRuleBridge,Predict,28,5,5,真消费
 Predict.PearlLawRuleBridgeConsumer,Predict,6,0,0,孤立
