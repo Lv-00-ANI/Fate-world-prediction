@@ -1,66 +1,74 @@
-集成：Data.Ingest 进入证明链（第 41 个 capstone，一次通过）
+集成：Modeling.Construction 进入证明链（第 42 个 capstone）
 
 ## 选择
 
-修正检测器后重跑筛选器，候选名单完全变了。
-Data.Ingest 有 **47 条真实定理**（全库第三多），此前按定义数排序被埋没。
+Modeling.Construction 有 **37 条真实定理**（全库第四多），
+被 2 个模块 import 却无调用。它横跨三个子命名空间：
+    ConstructionRecord    构造记录（spec 与 result 两层）
+    ConstructionProfile   剖面（粒度、sigma 曲线、Sound）
+    ConstructionProfile.SigmaSplit  sigma 的方差分解
 
 ## 新增
 
-FateWorld/FateV2/Integration/DataIngestCapstone.lean
+FateWorld/FateV2/Integration/ConstructionCapstone.lean
 
-消费六条，按摄入链顺序组织：
-    eqI_isEq                等价关系（IsEq）
-    parse_full              良构 ⟹ 每列长度一致
-    wf_witness              demoData 的具体良构见证
-    discLawFromColumn_valid 非空列 ⟹ 合法分布
-    modelFromData_isSome_iff  成功 ⟺ vars ≠ []
-    dataToPrediction_eq_predict  成功时预测 = predict 输出
+消费五条：
+    two_layers_separate        规格与产物两层独立存在
+    combine_no_faith           组合后 faithClaim = none
+    sound_witness              存在合格记录的具体见证
+    sigma_of_split             sigma = sqrt(scale * (B+V))
+    record_sigma_unidentifiable  某条件下 sigma 不可识别
 
-## 五条组合定理
+## 三条组合定理
 
-  equivalence_and_parse       关系代数 + 数据几何
-  demo_is_wellformed          良构性的具体见证
-  discLaw_valid_with_premise  分布合法性（前提不可省）
-  model_success_iff_vars_nonempty  成败分水岭
-  prediction_equals_predict   链路出口
+  two_layers_and_no_faith    两层分离 + 组合拒绝忠实性主张
+  sound_is_attainable        合格性可达到（具体见证）
+  sigma_identifiability_two_sides  给定分解则唯一 / 仅有误差曲线则不可识别
 
-## 几个要点
+## 三条的实质
 
-1. 「一般定理 + 具体见证」模式：
-   parse_full 是「WF spec ⟹ 列长一致」的条件性结论。
-   若库里没有任何数据被证明良构，那条定理就是空洞的 ——
-   形式上正确但永远无法使用。
-   wf_witness 提供 demoData 的具体证明，使 parse_full 可被实例化。
-   这与前几轮的「定理 + 反例」是同一种模式的正面版本。
+第一条（架构声明）：
+  第 1 项说规格与产物没有跨层承诺（记录不强制 spec 决定 result）；
+  第 2 项说组合更进一步，显式**拒绝**忠实性主张。
+  合起来才是精确立场：**构造记录是「账目」而非「合约」** ——
+  它记录做了什么，不保证结果忠实。只有显式通过 Sound 检查的才被承认。
+  这是「诚实登记」的架构化：库不假装组合是忠实的。
 
-2. 前提不可省有负结果佐证：
-   discLawFromColumn_valid 带 col ≠ [] 前提，
-   源文件另有一条 nolaw_empty_ne 专门说明「空列上 1 ≠ 0」。
-   所以保留这个前提不是形式主义 —— 去掉它结论就是假的。
+第二条（否定 + 正例的配对）：
+  上一条说组合不自动继承忠实性。若故事到此为止，
+  结论就是「没有任何记录合格」—— Sound 会变成空概念。
+  sound_witness 表明单条记录**可以**合格，于是 Sound 是有内容的约束。
+  「组合不继承」（否定自动性）+「但存在合格记录」（肯定实在性），
+  两者缺一，Sound 的地位就不清楚。
 
-3. 链路出口揭示架构决策：
-   prediction_equals_predict 把「从原始表算预测」完全归约到
-   抽象的 predict M (dataEval M) … intPushFamily。
-   即：摄入层**没有自己的预测语义**，只是翻译数据后调用 Predict 层。
-   这正是「数据层不重复实现预测」的形式化。
+第三条（本轮最有价值）：
+  第 1 项：**如果**观测到 (B, V) 方差分解，sigma 就是它们的函数，唯一可算；
+  第 2 项：**如果**只观测到 err 曲线（不满足边界条件），sigma 无法识别。
+  **所以「sigma 可识别吗」没有绝对答案** —— 取决于**观测到什么**。
+  这是统计「参数可识别性」概念在库内的精确落点。
 
-## 一次通过
+## 过程中的三次迭代
 
-读签名前置 + 照抄 open（Modeling / Predict / DataIngest）。
+1. 命名空间层级搞错：SigmaSplit 不是 FateV2.Modeling.SigmaSplit，
+   而是 FateV2.Modeling.ConstructionProfile.SigmaSplit（嵌套）
+2. 误把 SigmaSplit（结构名）当作 namespace 去 open
+3. 大量全限定名写错 → 改为 open + 裸名
+
+教训：**结构名与命名空间同名时，必须查清哪个是 namespace**。
+查看源文件的 namespace/end 层级最可靠。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     olean = True
 
-## 引用图变化（修正后基线）
+## 引用图变化
 
-    真消费  519 -> 520
-    假接线  151 -> 150
-    孤立    345 -> 346
-    模块数  1015 -> 1016
+    真消费  520 -> 521
+    假接线  150 -> 149
+    孤立    346 -> 347
+    模块数  1016 -> 1017
 
 ## 累积
 
-集成模块 41 个，覆盖 52 个源模块。
+集成模块 42 个，覆盖 53 个源模块。

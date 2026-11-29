@@ -182,6 +182,7 @@ Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
+Integration.ConstructionCapstone,Integration,3,0,0,孤立
 Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
 Integration.DataIngestCapstone,Integration,5,0,0,孤立
 Integration.DecompositionCapstone,Integration,3,0,0,孤立
@@ -409,7 +410,7 @@ Modeling.CondIndepIntersection,Modeling,25,0,0,孤立
 Modeling.CondIndepN,Modeling,40,5,3,真消费
 Modeling.CondIndepSemigraphoid,Modeling,58,4,2,真消费
 Modeling.Construct,Modeling,24,7,4,真消费
-Modeling.Construction,Modeling,57,2,0,假接线
+Modeling.Construction,Modeling,57,3,1,真消费
 Modeling.CoreBasics,Modeling,5,2,1,真消费
 Modeling.Dissolve,Modeling,10,1,0,假接线
 Modeling.EquivalenceLevels,Modeling,22,1,1,真消费
