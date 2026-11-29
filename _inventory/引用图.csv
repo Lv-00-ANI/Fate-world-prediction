@@ -12,7 +12,7 @@ Core.Cache,Core,13,2,0,假接线
 Core.Cardinality,Core,16,6,2,真消费
 Core.Closure,Core,22,5,2,真消费
 Core.ClosureAll,Core,33,3,2,真消费
-Core.ClosureFirstPos,Core,25,2,0,假接线
+Core.ClosureFirstPos,Core,25,3,1,真消费
 Core.ClosureFix,Core,25,3,2,真消费
 Core.ClosureMono,Core,11,3,2,真消费
 Core.ClosureStable,Core,7,1,0,假接线
@@ -192,6 +192,7 @@ Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
+Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
@@ -307,7 +308,7 @@ Loop.SCMEndToEnd,Loop,23,6,6,真消费
 Loop.SCMEndToEndConsumer,Loop,10,0,0,孤立
 Loop.SCMEndToEndGeneral,Loop,6,2,2,真消费
 Loop.SCMEndToEndGeneralQ,Loop,8,0,0,孤立
-Loop.SCMIdentifiability,Loop,29,2,0,假接线
+Loop.SCMIdentifiability,Loop,29,3,1,真消费
 Loop.SCMResidual,Loop,50,4,3,真消费
 Loop.SCMWorldModel,Loop,29,4,4,真消费
 Loop.SCMWorldModelEval,Loop,31,1,1,真消费
