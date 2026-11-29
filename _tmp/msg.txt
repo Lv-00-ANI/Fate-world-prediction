@@ -1,74 +1,71 @@
-集成：SupportBridge + Core.Cache 进入证明链（第 52 个 capstone，覆盖 2 个源模块，一次通过）
+集成：DSeparation + LawRuleBridge 进入证明链（第 53 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SupportCacheCapstone.lean
+FateWorld/FateV2/Integration/DSepLawRuleCapstone.lean
 
 一次覆盖两个假接线模块：
-    Bridge.SupportBridge（5 条真定理）—— 支撑与外壳的双向对应
-    Core.Cache（4 条真定理）—— 缓存等价判定与键的依赖无关性
+    Predict.DSeparation（4 条真定理）—— d-分离的路径刻画与反单调性
+    Bridge.LawRuleBridge（3 条真定理）—— 解释器的语义/账本分离
 
-## 三条组合定理
+## 四条组合定理
 
-  support_shapes                构造性两级皆空 / 经典两级皆非空
-  shell_coverage_complementary  构造性被 pure 覆盖 / 经典被 classical 覆盖
-  reusable_is_exactly_not_dirty 可复用 iff 不脏
-  cachekey_ignores_deps_and_body_determined  依赖无关 + 同体同键（零公理）
+  dsep_walk_criterion_and_trivial_block  路径刻画 + 空真阻断
+  dsep_anti_monotone_with_mechanism      反单调性 + 底层机制
+  interp_preserves_semantics_not_ledger  保语义结构 + 不动账本
+  compose_grows_ledger                   复合只扩大支撑
 
-## 主题 A：补上了第 166 轮缺失的正向
+## 主题 A：方向容易搞反，必须强调
 
-第 166 轮 PolarSupportCapstone 只给了：
-  「实数依赖 / 有理数不依赖」（账本对比）
-  「pure **不**覆盖实数声明」（单向否定）
+dseparated_anti_mono：Z ⊆ Z' 且 a ⟂ b | Z' ⟹ a ⟂ b | Z。
 
-本轮补上两条正向：
-  pure **覆盖**构造性条目
-  classical 覆盖经典条目
+**这是「反」单调而非常规单调**：
+  条件集更大（Z'）时**更容易**分离（更多顶点能阻断）；
+  条件集更小（Z）时**更难**分离。
 
-合起来才形成完整对应表：
-    条目类型   uses      被哪个外壳覆盖
-    构造性     []        pure
-    经典       ≠ []      classical
+所以正确方向是「Z'-分离 ⟹ Z-分离」—— DSeparated 对条件集是**反变**的。
+这个方向在文献与代码中经常被写反（写成「Z-分离 ⟹ Z'-分离」，
+那在 Z' 更大时是**假的**）。源文件用 anti_mono 命名正是为了提醒。
 
-**这解释了一个关键设计**：pure 与 classical 不是在竞争哪条更好 ——
-它们覆盖**不同**的条目集合，且**恰好互补**。
-只看到第 166 轮的不覆盖会以为 pure 太弱；
-只看到本轮的覆盖会以为它万能。两者合起来才看到分工。
+底层机制：blockedBy_mono 说「Z ⊆ Z' 且被 Z 阻断 ⟹ 被 Z' 阻断」——
+这是**常规单调**（阻断性随条件集增大而增大）。
+**「阻断单调 + 分离反单调」是一对**，缺一就说不清方向。
 
-## 主题 B：iff 是「判定条件完备」的精确形式
+## 「空真阻断」不 trivial
 
-reusable_iff_not_dirty：reusable = true iff isDirty = false。
-若只有单向，会留下两种疑问：
-  「不脏 ⟹ 可复用」：可复用可能还有别的条件（如版本匹配）；
-  「可复用 ⟹ 不脏」：不脏可能不够以保证可复用。
-iff 排除这两种可能：**缓存逻辑只有这一个判定条件，没有隐藏要求**。
-对缓存这种正确性敏感的基础设施，"还有没有别的条件"是核心疑问，
-iff 直接回答了它。
+blockedBy_of_no_inner：若 walk 的支撑只含端点，则 BlockedBy w Z 对任意 Z 成立。
+BlockedBy 的形式是「存在中间顶点 v ∈ Z 且 v ≠ a,b」——
+若无中间顶点，存在性断言的分支条件永不满足，于是**空真**。
 
-## 「什么不影响结果」比「什么影响结果」更有信息量
+它给了「短路径不破坏分离」的形式依据：
+单边路径总被任何条件集阻断，永远不会成为反例。
+加上路径刻画，就得到「只需检查长路径」这一实用推论。
 
-    SupportBridge: 外壳覆盖**只**看 uses（不看其他）
-    Cache:         缓存键**不**看依赖（deps_irrelevant）
+## 主题 B：看似矛盾却不矛盾（本轮最重要的辨析）
 
-cacheKey_deps_irrelevant 的形式里出现了 e1 e2 c1 c2 却**不出现在等式两侧** ——
-这正是「键不包含依赖信息」的语法证据。
-在增量构建中这是关键正确性要求：若依赖影响键，
-则「只改依赖不改体」会导致不必要的重编译。
+interp_compose：解释器作用在**结构**上（复合 → 复合）；
+interp_support_unchanged：解释器**不**作用在**支撑**上。
 
-## 零公理纪律的一个具体实例
+**它们是不同的「不动」**：
+  interp 是语义取值（Judgment → LawRule），作用于语义内容，
+         因此复合关系被保留；
+  support 是账本字段，interp 根本不读它，因此不变。
 
-源文件对 cacheKey_eq_of_body_eq 明确说：
-  > ⚠ 不用 Body.mk.injEq（deriving 生成，带 propext）。
-  > 改为对两个字段的等式做 cases，再 rfl —— 实测零公理。
+**这正是「语义」与「账本」的分离**：
+解释器只关心语义，账本由构建过程维护 ——
+账本是元数据，不该被语义解释器修改。
+这是第 166、167 轮「账本化」架构的延伸。
 
-即：即使有一条更短的证明路径，也选择更长的**零公理**路径。
-这与第 166 轮 AnalysisBridge 的「账本化」是同一工程价值的两个侧面：
-  账本化：让经典依赖**可见**；
-  零公理：让构造性证明**不引入**额外公理。
+compose_grows_ledger 补充：
+  compose（组合判定）：支撑**单调扩大**（组合了两者的假设）；
+  interp（语义取值）：支撑**完全不变**（不读该字段）。
+精确陈述：支撑只在**构造**（compose）时增长，在**解释**（interp）时冻结。
 
-## 一次通过
+## 过程中的一次失败
 
-读签名前置 + 照抄 open（Core / Classical / Bridge）。
+interp_support_unchanged 的 sem 参数是显式的，我漏传了。
+修法：传 (fun _ => 0) —— 该定理与 sem 无关（支撑是账本字段）。
+**这个细节本身印证了本轮的论点**：支撑不依赖语义。
 
 ## 验收
 
@@ -77,11 +74,11 @@ cacheKey_deps_irrelevant 的形式里出现了 e1 e2 c1 c2 却**不出现在等�
 
 ## 引用图变化
 
-    真消费  538 -> 540  (+2)
-    假接线  132 -> 130  (-2)
-    孤立    356 -> 357
-    模块数  1026 -> 1027
+    真消费  540 -> 542  (+2)
+    假接线  130 -> 128  (-2)
+    孤立    357 -> 358
+    模块数  1027 -> 1028
 
 ## 累积
 
-集成模块 52 个，覆盖 72 个源模块。
+集成模块 53 个，覆盖 74 个源模块。

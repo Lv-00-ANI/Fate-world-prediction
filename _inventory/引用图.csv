@@ -2,7 +2,7 @@
 GroupA,GroupA,0,0,0,孤立
 GroupD,GroupD,0,0,0,孤立
 Bridge.AnalysisBridge,Bridge,10,3,1,真消费
-Bridge.LawRuleBridge,Bridge,6,2,0,假接线
+Bridge.LawRuleBridge,Bridge,6,3,1,真消费
 Bridge.SupportBridge,Bridge,10,3,1,真消费
 Classical.Analysis,Classical,13,1,0,假接线
 Classical.Assumptions,Classical,15,4,3,真消费
@@ -188,6 +188,7 @@ Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
 Integration.DataIngestCapstone,Integration,5,0,0,孤立
 Integration.DecompositionCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
+Integration.DSepLawRuleCapstone,Integration,4,0,0,孤立
 Integration.DSepQuoteCapstone,Integration,4,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
@@ -604,7 +605,7 @@ Predict.DoCalculusRules,Predict,13,5,2,真消费
 Predict.DoLawFin2,Predict,10,1,1,真消费
 Predict.DoLawGen,Predict,11,0,0,孤立
 Predict.DoSemanticsBridge,Predict,9,0,0,孤立
-Predict.DSeparation,Predict,8,2,0,假接线
+Predict.DSeparation,Predict,8,3,1,真消费
 Predict.DSepCondNonMonotone,Predict,8,0,0,孤立
 Predict.DSepMarkov,Predict,8,4,1,真消费
 Predict.DSepTopoPeel,Predict,11,0,0,孤立
