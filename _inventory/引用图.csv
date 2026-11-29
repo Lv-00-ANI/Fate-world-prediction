@@ -6,7 +6,7 @@ Bridge.LawRuleBridge,Bridge,6,2,0,假接线
 Bridge.SupportBridge,Bridge,10,2,0,假接线
 Classical.Analysis,Classical,13,1,0,假接线
 Classical.Assumptions,Classical,15,4,3,真消费
-Classical.Shell,Classical,16,2,0,假接线
+Classical.Shell,Classical,16,3,1,真消费
 Core.Binder,Core,9,1,0,假接线
 Core.Cache,Core,13,2,0,假接线
 Core.Cardinality,Core,16,6,2,真消费
@@ -123,7 +123,7 @@ Error.FitBoundaryLowerBoundConsumer,Error,15,1,0,假接线
 Error.FitBoundaryN,Error,11,11,9,真消费
 Error.GaussMarkovScalar,Error,11,14,13,真消费
 Error.GaussMarkovScalarSymm,Error,5,0,0,孤立
-Error.GaussMarkovVector,Error,15,2,0,假接线
+Error.GaussMarkovVector,Error,15,3,1,真消费
 Error.GridGeometry,Error,8,1,0,假接线
 Error.H3LowerBound,Error,14,0,0,孤立
 Error.H5AdjudicationK,Error,15,1,1,真消费
@@ -209,6 +209,7 @@ Integration.SCMResidualCapstone,Integration,3,0,0,孤立
 Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SepGateCapstone,Integration,5,0,0,孤立
+Integration.ShellGaussCapstone,Integration,5,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立

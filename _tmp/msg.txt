@@ -1,68 +1,58 @@
-集成：PearlGlobalMarkov + ErrorGraph 进入证明链（第 45 个 capstone，覆盖 2 个源模块）
+集成：Classical.Shell + Error.GaussMarkovVector 进入证明链（第 46 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SepGateCapstone.lean
+FateWorld/FateV2/Integration/ShellGaussCapstone.lean
 
 一次覆盖两个假接线模块：
-    Predict.PearlGlobalMarkov（21 条真定理）
-        dsep_set_iff_pairwise / dsep_set_iff_all_walks_blocked
-        dsep_set_reduced_to_paths
-    Error.ErrorGraph（18 条真定理）
-        E2E.gateOK_iff / not_gateOK_of_undershoot / not_gateOK_of_overshoot
-        criterion_pair / ErrorGraph.ok_iff
+    Classical.Shell（14 条真定理）
+        le_antisymm / classical_covers_axioms / pure_not_covers_propext
+        union_covers_union / covers_mono
+    Error.GaussMarkovVector（12 条真定理）
+        gauss_markov_vector_lower_bound / _iff
 
-## 五条组合定理
+## 四条组合定理
 
-  dsep_set_is_pairwise     集合层 = 逐元素层（Iff.rfl，无内容）
-  dsep_reduced_to_walks    存在性否定 -> 全称可验证（有内容）
-  gate_iff_and_two_negations  充要条件 + 两个方向的否定
-  two_criteria_same_loss   两个判定共用同一损失函数，只是尺度不同
-  graph_ok_decomposes      局部合格与整体合格完全等价
+  shell_antisymm_is_extensional   外壳偏序反对称 = 假设集相同
+  coverage_two_extremes           classical 全覆盖 / pure 不覆盖
+  coverage_monotone_and_closed    覆盖的单调性 + 并集封闭
+  gauss_markov_vector_complete    下界 + 充要取等条件
+  uniform_weights_attain          均匀权重确实达到下界
 
 ## 要点
 
-1. 「诚实登记无内容的部分」本身有价值：
-   dsep_set_iff_pairwise 是 Iff.rfl，源文件明确说这层**完全没有内容**。
-   本文件把它单列，正是为了不让读者误以为这里有数学内容。
-   若把定义展开与实质定理混在一起陈述，读者会高估这一层的分量。
+1. 覆盖能力的两个极端（本轮最重要的架构陈述）：
+   只给 classical 覆盖 ⟹ 以为外壳总能覆盖经典公理（那 pure 就没意义）；
+   只给 pure 不覆盖 ⟹ 以为外壳不能表达经典性（那 classical 就没意义）。
+   合起来：覆盖能力取决于外壳的假设集，pure 与 classical 是两个极端。
+   源文件用意：**pure 不覆盖经典公理不是缺陷，是设计目标** ——
+   它使「构造性核不依赖经典」在外壳层可被检查。
 
-2. 实质归约在下一层：
-   「不存在 d-连接路径」（存在性否定）
-   -> 「所有 walk 都不 open」（全称可验证）
-   两者经典等价，但**在使用中不同**：后者给出逐条验证方法。
-   这与第 42 轮 sigma_of_split（分解存在 -> 开方公式）是同一类型。
+2. shell_antisymm_is_extensional 揭示 le 的「纯粹性」：
+   反对称性直接就是集合外延相等 —— 说明 Shell.le 没有附加结构。
+   若 le 带有额外条件，反对称性会需要更多论证；这里是恰好等价，
+   说明外壳的设计是「薄」的。
 
-3. 两个否定都要：
-   只给下界 ⟹ 以为「只有太小才不合格」；
-   只给上界 ⟹ 以为「只有太大才不合格」。
-   两条并置才是「带外必不合格」的完整陈述。
+3. gauss_markov_vector_complete 与第 151 轮 ConvergenceOptimal 是同一模式：
+   那里是「速率最小 + 取等条件（eta=1）」，
+   这里是「均匀权重的方差最小 + 取等条件（a_i = 1/n）」。
+   都是「偏序上的最优元 + 充要取等」。
 
-4. two_criteria_same_loss 解释了一个可能的困惑：
-   gateOK 与 gapOK 是两个不同判定，但**不冲突** ——
-   它们用同一个 bandLoss，只是代入不同的尺度（sigma2 / sigma1）。
-   只看「两个判定并存」会以为它们矛盾或需协调。
+4. 两个模块的层次对比本身有价值：
+   Shell.le 是离散的（集合包含），反对称性直接等于集合相等；
+   trCovEst 是数值的（实数 ≤），取等需要 0 < trCov 才能从乘积等式推到权重相等。
+   说明「偏序上的最优」在离散与数值两种情形下**形式相同、技术难点不同**。
 
-5. graph_ok_decomposes 是 iff 而非单向：
-   单向只说明充分条件；反向说明整体合格不会遗漏任何一层。
-   合起来才是「整体合格 = 各部分合格之和」，
-   没有隐藏的、未被检查的合格性来源。
+## 过程中的四次迭代
 
-## 方法论：本项目证明风格的第六种表现
+1. Support 的 union 是命名空间函数（Support.union），不是 ∪ 运算符
+2. covers_mono 需要漏传的 s.covers sup 参数
+3. Gauss 侧缺 [MeasurableSpace E]
+4. 还缺 [BorelSpace E]（源文件的 TrCov section 声明的）
 
-**存在性否定 → 全称可验证**
-  d-分离：否存在 path -> 所有 walk 不 open（可逐条判）
-  误差图：gateOK 抽象谓词 -> 区间条件（可 linarith 判）
-
-前五种（见第 159 轮记录）：条件性定理+反例、定理+正例、
-否定自动性+肯定实在性、精确判据+充分条件、判据+双向实例。
-
-## 过程中的失败
-
-DSeparatedStd 未入作用域。查明源文件有
-    open FateV2.Predict.CausalDescendant FateV2.Predict.CausalPath
-而我只写了 open FateV2.Predict。
-**教训（失败模式 12 的重演）**：源文件的 open 行必须整段照抄，含选择器。
+第 3、4 条是失败模式 12/13 的重演：
+**测度论模块的 variable 块必须整段照抄**，
+包括 [MeasurableSpace E] [BorelSpace E] 这类看似"背景"的实例。
 
 ## 验收
 
@@ -71,11 +61,11 @@ DSeparatedStd 未入作用域。查明源文件有
 
 ## 引用图变化
 
-    真消费  524 -> 526  (+2)
-    假接线  146 -> 144  (-2)
-    孤立    349 -> 350
-    模块数  1019 -> 1020
+    真消费  526 -> 528  (+2)
+    假接线  144 -> 142  (-2)
+    孤立    350 -> 351
+    模块数  1020 -> 1021
 
 ## 累积
 
-集成模块 45 个，覆盖 58 个源模块。
+集成模块 46 个，覆盖 60 个源模块。

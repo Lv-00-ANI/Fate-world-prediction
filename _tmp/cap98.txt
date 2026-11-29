@@ -1,0 +1,9 @@
+﻿⚠ [3/105] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3472/3472] Built FateWorld.FateV2.Integration.ShellGaussCapstone (19s)
+Build completed successfully (3472 jobs).
