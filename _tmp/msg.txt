@@ -1,73 +1,74 @@
-集成：T112FCAPolar + AnalysisBridge 进入证明链（第 51 个 capstone，覆盖 2 个源模块）
+集成：SupportBridge + Core.Cache 进入证明链（第 52 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/PolarSupportCapstone.lean
+FateWorld/FateV2/Integration/SupportCacheCapstone.lean
 
 一次覆盖两个假接线模块：
-    Rules.T112FCAPolar（6 条真定理）—— FCA 双极
-        subset_polarUp_of_subset_polarDown / polarUp_eq_iff_isIntent
-        isIntent_polarUp / upperPolar_univ_ne_univ
-    Bridge.AnalysisBridge（5 条真定理）—— 分析声明的支撑账本
-        claimToJudgment_support / real_support_has_choice
-        rational_support_empty / pure_not_covers_of_nonempty
+    Bridge.SupportBridge（5 条真定理）—— 支撑与外壳的双向对应
+    Core.Cache（4 条真定理）—— 缓存等价判定与键的依赖无关性
 
 ## 三条组合定理
 
-  polar_adjunction_and_intent   伴随性 + 闭内涵的完全刻画
-  polar_intent_but_not_univ     极总是闭内涵，但不保全集（反例）
-  support_ledger_contrast       实数依赖 / 有理数不依赖（账本对比）
-  pure_cannot_cover_real        账本 -> 判定的完整闭环
+  support_shapes                构造性两级皆空 / 经典两级皆非空
+  shell_coverage_complementary  构造性被 pure 覆盖 / 经典被 classical 覆盖
+  reusable_is_exactly_not_dirty 可复用 iff 不脏
+  cachekey_ignores_deps_and_body_determined  依赖无关 + 同体同键（零公理）
 
-## 主题 A：FCA 双极的「正定理 + 反例」
+## 主题 A：补上了第 166 轮缺失的正向
 
-polarUp_eq_iff_isIntent 是 iff 而非单向：
-  它说明「是某个 S 的极」与「是闭内涵」**不是两个性质，是同一个**。
-  若只有单向（极 ⟹ 闭内涵），读者会以为闭内涵是更大的一类，
-  于是「极」只是其中特殊的一些。iff 排除了这种可能。
+第 166 轮 PolarSupportCapstone 只给了：
+  「实数依赖 / 有理数不依赖」（账本对比）
+  「pure **不**覆盖实数声明」（单向否定）
 
-反例 upperPolar_univ_ne_univ 是本轮关键：
-  前三条都是「闭性」的正面陈述；若只有它们，
-  读者会以为极运算是良性的、保结构的。
-  但反例说明极运算**甚至不保全集** —— 它是反单调的收缩，
-  且在最简单的 Unit 上就失败。
-  提醒下游：「闭包」是 A -> A''（两次极），
-  而**单次**极运算不保留任何大集合性质。
+本轮补上两条正向：
+  pure **覆盖**构造性条目
+  classical 覆盖经典条目
 
-## 主题 B：把「经典性依赖」账本化
+合起来才形成完整对应表：
+    条目类型   uses      被哪个外壳覆盖
+    构造性     []        pure
+    经典       ≠ []      classical
 
-AnalysisBridge 做一件很具体的事：把「某声明依赖哪些经典公理」
-变成**可检查的列表**。
-  claimToJudgment_support：support 就是 uses（rfl）
-  real_support_has_choice：实数声明含 axChoice
-  rational_support_empty：有理数声明支撑为空
+**这解释了一个关键设计**：pure 与 classical 不是在竞争哪条更好 ——
+它们覆盖**不同**的条目集合，且**恰好互补**。
+只看到第 166 轮的不覆盖会以为 pure 太弱；
+只看到本轮的覆盖会以为它万能。两者合起来才看到分工。
 
-**这个对比把 D-016 的两级分层落到具体数学对象上**：
-  Q 在构造性核内，R 需要经典外壳。
-这不是抽象哲学声明，而是可机械检查的列表差异 ——
-一个有 axChoice，一个是空列表。
+## 主题 B：iff 是「判定条件完备」的精确形式
 
-纯外壳不覆盖的推理链：
-  1. 实数 uses 含 axChoice
-  2. claimToJudgment 把 uses 变成 support（rfl）
-  3. pure 外壳只覆盖空支撑
-  4. 因此 pure 不覆盖实数声明
-**账本不是装饰，它决定了外壳能否覆盖。**
+reusable_iff_not_dirty：reusable = true iff isDirty = false。
+若只有单向，会留下两种疑问：
+  「不脏 ⟹ 可复用」：可复用可能还有别的条件（如版本匹配）；
+  「可复用 ⟹ 不脏」：不脏可能不够以保证可复用。
+iff 排除这两种可能：**缓存逻辑只有这一个判定条件，没有隐藏要求**。
+对缓存这种正确性敏感的基础设施，"还有没有别的条件"是核心疑问，
+iff 直接回答了它。
 
-## 两个模块的深层联系
+## 「什么不影响结果」比「什么影响结果」更有信息量
 
-都在处理「闭/开」的边界：
-    T112FCAPolar   闭内涵（A'' = A）= 极运算的**不动点**
-    AnalysisBridge 构造性核 vs 经典外壳 = 支撑列表的空 vs 非空
+    SupportBridge: 外壳覆盖**只**看 uses（不看其他）
+    Cache:         缓存键**不**看依赖（deps_irrelevant）
 
-两者都是「什么被封闭住」的问题：
-  FCA：某对象集是否对极运算封闭；
-  账本：某数学对象是否对经典公理封闭（即不需要它们）。
-这层对应使两个看似无关的模块在方法论上同类。
+cacheKey_deps_irrelevant 的形式里出现了 e1 e2 c1 c2 却**不出现在等式两侧** ——
+这正是「键不包含依赖信息」的语法证据。
+在增量构建中这是关键正确性要求：若依赖影响键，
+则「只改依赖不改体」会导致不必要的重编译。
+
+## 零公理纪律的一个具体实例
+
+源文件对 cacheKey_eq_of_body_eq 明确说：
+  > ⚠ 不用 Body.mk.injEq（deriving 生成，带 propext）。
+  > 改为对两个字段的等式做 cases，再 rfl —— 实测零公理。
+
+即：即使有一条更短的证明路径，也选择更长的**零公理**路径。
+这与第 166 轮 AnalysisBridge 的「账本化」是同一工程价值的两个侧面：
+  账本化：让经典依赖**可见**；
+  零公理：让构造性证明**不引入**额外公理。
 
 ## 一次通过
 
-读签名前置 + 照抄 open（Set / Rules / FormalCtx / Core / Classical / Bridge）。
+读签名前置 + 照抄 open（Core / Classical / Bridge）。
 
 ## 验收
 
@@ -76,11 +77,11 @@ AnalysisBridge 做一件很具体的事：把「某声明依赖哪些经典公�
 
 ## 引用图变化
 
-    真消费  536 -> 538  (+2)
-    假接线  134 -> 132  (-2)
-    孤立    355 -> 356
-    模块数  1025 -> 1026
+    真消费  538 -> 540  (+2)
+    假接线  132 -> 130  (-2)
+    孤立    356 -> 357
+    模块数  1026 -> 1027
 
 ## 累积
 
-集成模块 51 个，覆盖 70 个源模块。
+集成模块 52 个，覆盖 72 个源模块。
