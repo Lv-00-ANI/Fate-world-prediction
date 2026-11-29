@@ -1,72 +1,73 @@
-集成：BridgeThreeNode + RebaseAbstract 进入证明链（第 64 个 capstone，覆盖 2 个源模块）
+集成：FitBoundaryLowerBoundConsumer + AlphaDataToPartition 进入证明链（第 65 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ThreeNodeRebaseCapstone.lean
+FateWorld/FateV2/Integration/FitBoundaryAlphaCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Predict.BridgeThreeNode（16 条真定理）—— 三点图 d-分离 -> CondMul
-    Rules.RebaseAbstract（16 条真定理）—— rebase/pushfwd 互逆对
+    Error.FitBoundaryLowerBoundConsumer（15 条真定理）—— 两条路线对照
+    Rules.AlphaDataToPartition（15 条真定理）—— alphaCell 的商结构
 
 ## 四条组合定理
 
-  dsep_gives_reads_and_condmul       dSep 强制读集 + 主定理
-  collider_is_exactly_what_the_premise_excludes  撞子被前件精确排除
-  invpair_two_sided_and_injective    双向互逆 + 单射推论
-  invpair_equiv_roundtrip            InvPair <-> Equiv 完全往返
+  boundary_components_and_convex_role  边界定义 + 严格凸的真实作用
+  two_routes_contrasted                IsMinOn 路线成功 vs 严格凸路线失败
+  alphacell_equivalence_and_kernel     对称 + 传递 + 核刻画
+  alphacell_gives_partition            像集是连通划分
 
-## 核心一：撞子反例比一般反例更精细
+## 核心一：「成败并置」比单条定理更有价值
 
-主定理：dSep {0} {2} {1} + Factorizes p G ⟹ CondMul (jointXZ p)。
+minOn_route_works_strictConvex_route_does_not 是一条合取：
+  1. IsMinOn 路线成立：IsWeakBoundary + IsMinOn ⟹ ∀ γ', σ ≤ W.err γ'
+  2. 严格凸路线**不**成立：即使 W.err γ = σ 且 σ 唯一取到，
+     也推不出 ∀ γ', σ ≤ W.err γ'
 
-撞子的三合一反例：
-  1. Factorizes colliderP colliderDAG  —— 撞子**满足**因子化
-  2. ¬ CondMul (jointXZ colliderP)     —— 但 CondMul **失败**
-  3. ¬ colliderDAG.dSep {0} {2} {1}    —— **前件确实不成立**
+**这消除了任何歧义**：
+  只给第 1 条 ⟹ 以为下界总可以这样得到
+  只给第 2 条否定 ⟹ 以为下界无法得到
 
-**即：dSep 前件正是排除撞子的那道门。**
+合起来才是精确结论：**下界必须走 IsMinOn 路线；
+严格凸只给唯一性，不给下界。**
 
-与第 178 轮 arbitrary_gamma_fails 相比，本轮的反例**更精细**：
-它不只说「存在反例」，而是**精确指出前件排除了哪个反例**，
-并验证该反例满足**其余**前件（Factorizes）。
-**这使「必要性」的论证无懈可击** —— 排除了
-「反例其实不满足别的前提」这一质疑。
+fitBoundary_iff_weak_and_isMinOn_consumed 揭示为什么：
+IsFitBoundary **恰好等于**「弱边界 ∧ IsMinOn」——
+即 IsMinOn 是**定义性**的一部分，而严格凸不是。
 
-## 核心二：双向互逆，单射是推论
+boundarySet_singleton_consumed 界定严格凸的真实作用：
+严格凸 + 边界 ⟹ 峰值集是**单点**。
+**即：严格凸给「在哪里」，IsMinOn 给「有多低」。**
 
-rebase_pushfwd：rebase (pushfwd s) = s（左逆）
-pushfwd_rebase：pushfwd (rebase t) = t（右逆）
+## 核心二：商结构的三段式
 
-只给左逆 ⟹ pushfwd 单射，但 rebase 未必满射；
-只给右逆 ⟹ rebase 满射，但 pushfwd 未必单射。
-**两条合起来才是互逆**（InvPair 的全名正是指此）。
+alphaCell: 自反/对称/传递（等价关系）
+           → alphaCell_eq_ker（是**哪个**等价关系：ker alpha）
+           → range 是 IsConnectedPartition（**合法划分**）
 
-rebase_injective 用的是 **pushfwd_rebase（右逆）**，不是左逆 ——
-因为要证 rebase 单射，需要「消去 rebase」的算子，
-即 pushfwd 作为 rebase 的**左逆**。
-**「单射对应左逆」这个一般原则在此具体化。**
+**三者缺一不可**：
+  只知是等价关系 ⟹ 不知道它是哪个
+  只知是 ker alpha ⟹ 不知道能否给出划分
+  只知是划分 ⟹ 不知道代数来源
 
-## 往返是否完全，需逐例检查
+**«等价关系 → 具体刻画 → 划分» 是商结构的标准三段式。**
 
-invpair_equiv_roundtrip：InvPair <-> Equiv 两个方向都恒等（**完全**往返）。
-第 171 轮 LawRuleIR 的往返只保 hyp/concl（PredId 丢失，**部分**往返）。
+与第 172 轮 LawRuleIR 的「往返保真」形成对照：
+那里问「编码是否无损」；这里问「块结构是否合法」。
+**两者都是表示层的核心性质，方向不同。**
 
-**「往返是否完全」不能一概而论** —— 必须逐例检查。
+## 两个模块的共同点：拒绝模糊表述
 
-## 过程中的五次迭代（本轮最难）
+    前者：成败对照（IsMinOn 成功 / 严格凸失败）
+    后者：层次对照（等价关系 / 核刻画 / 划分）
 
-1. N 是 abbrev（= Fin 3），不是变量 —— 需 open ThreeNodeFactorizes
-2. 声明 [Fintype N] [DecidableEq N] 为 variable 实例导致
-   「instance not definitionally equal」（与 Fin 3 的具体实例冲突）
-   —— **移除以 N 为参数的实例声明**
-3. CondMul 需 open FinCondIndep
-4. toEquiv_ofEquiv 在 InvPair 命名空间内
-5. 之前的替换未生效（docstring 不匹配），改用逐行插入
+**两者都不写「严格凸有助于确定下界」这类含糊话，
+而是精确到「它能给唯一性，不能给下界」。**
 
-**教训 1**：`abbrev` 定义的类型（如 N := Fin 3）**不要**为它声明实例变量 ——
-具体类型已有实例，再声明会冲突。
+**这是本项目证明工程最重要的品质：
+宁可给出带限定的精确陈述，也不给听起来更好但含糊的断言。**
 
-**教训 2**：先检查 open/variable 是否真的在文件里，再怀疑语义问题。
+## 一次通过
+
+读签名前置 + 照抄 open（Error / Core / Set / Model / Modeling / AlphaData）。
 
 ## 验收
 
@@ -76,12 +77,11 @@ invpair_equiv_roundtrip：InvPair <-> Equiv 两个方向都恒等（**完全**�
 
 ## 引用图变化
 
-    真消费  560 -> 562  (+2)
-    假接线  110 -> 108  (-2)
-    孤立    368 -> 369
-    模块数  1038 -> 1039
-    真消费占比 53% -> 54%
+    真消费  562 -> 564  (+2)
+    假接线  108 -> 106  (-2)
+    孤立    369 -> 370
+    模块数  1039 -> 1040
 
 ## 累积
 
-集成模块 64 个，覆盖 94 个源模块。
+集成模块 65 个，覆盖 96 个源模块。
