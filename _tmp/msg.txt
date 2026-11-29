@@ -1,53 +1,58 @@
-集成：DSepMarkov + Core.Quote 进入证明链（第 48 个 capstone，覆盖 2 个源模块，一次通过）
+集成：DetFunToStep + Model.Time 进入证明链（第 49 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/DSepQuoteCapstone.lean
+FateWorld/FateV2/Integration/TrajectoryPathCapstone.lean
 
-一次覆盖两个假接线模块：
-    Predict.DSepMarkov（7 条真定理）
-        dSep_of_isolated / head_adj_of_reachable
-    Core.Quote（5 条真定理）
-        decode_encode_core / encode_core_iff / encode_eq_imp_core
+一次覆盖两个主题相邻的假接线模块（都在讲「轨迹与迭代」）：
+    Model.DetFunToStep（4 条真定理）
+        lawDetToStep_isStep / trajOfLaw_eq_iterate_lawDetToStep
+    Model.Time（7 条真定理）
+        Trajectory.step_succ / Slice.iter_succ / Slice.iter_mech
 
-## 四条组合定理
+## 两条组合定理
 
-  isolated_gives_dsep        隔离顶点 ⟹ d-分离（结构性简化）
-  reachable_implies_edge     可达 ⟹ 必有出边（存在性保真）
-  quote_roundtrip_partial    往返保真 hyp/concl，但重置 Support/Status
-  quote_injective_on_core    编码在核心字段上单射（等价 + 单向）
+  step_legit_and_trajectory_is_iterate
+      lawDetToStep 确实是 Step，且轨迹 = 它的迭代
+  trajectory_recurrence_and_invariant
+      递推律（step/iter）+ 机制正交性
 
-## 两条对比主线：部分保真的两种形态
+## 核心：两条构造路径的同一性
 
-A. 图模块：保留**存在性**，丢弃**见证**
-   head_adj_of_reachable 只断言"X 中某顶点有出边"，
-   不给具体路径。这不是缺陷 —— 若只需「可达蕴含非平凡结构」，
-   存在性就够了。是有意的抽象层次选择。
+路径 A（DetFunToStep，自下而上）：
+  从 LawRule 出发构造 lawDetToStep（一个 Step），
+  再证明 trajOfLaw n = lawDetToStep^[n] x0。
+  lawDetToStep_isStep 是这条路径的**合法性前提** ——
+  它验证构造出来的函数确实属于 Step 类型（类型对齐不是显然的：
+  涉及 F.X.Carrier / F.U.Carrier / F.Ν / F.Θ / F.Act 多个参数）。
 
-B. 编码模块：保留**字段**，丢弃**其余字段**
-   decode_encode_core 表面上「可解码」听起来像完全往返，
-   但实际构造是 <j.hyp, j.concl, Support.empty, Status.proven> ——
-   Support 变空、Status 变 proven。
-   若不加说明，下游会以为 k = j，误用「解码后 Support 相同」这类假结论。
-   源文件在「尾项」里明确登记了这个丢失。
+路径 B（Time，自上而下）：
+  从 Trajectory / Slice 的定义出发证明递推律
+  （step_succ、iter_succ 都是 rfl 级）。
 
-**两者都诚实地界定了保真的范围，而不是声称完全保真。**
+两者的联系：
+  A 的「轨迹 = 迭代」与 B 的「迭代 = Trajectory.step」是同一个结构，
+  只是入口不同（A 从 LawRule 构造，B 从定义展开）。
+  并置后才确认：**两条路径在「按步迭代」这一层是统一的** ——
+  这正是「LawRule 层可以驱动 Trajectory 层」的技术基础。
 
-## 其余要点
+## 「机制正交」是最重要的结构事实
 
-1. isolated_gives_dsep 是「结构性简化」的典型：
-   一般 d-分离判定要检查所有 walk（见第 160 轮 dsep_reduced_to_walks）；
-   但顶点若隔离，就没有任何 walk 能离开它 ——
-   判定退化为只检查集合关系。三个前提（x ∉ Y, x ∉ Z, Y ⊥ Z）都不可省。
+Slice.iter_mech：连走 n 步，mech 不变。
+它使「演化」与「机制修改」成为**两条独立通道** ——
+源文件明确说下游（回写层）需要分开推理。
+若机制在迭代中会变，就无法把二者分离处理。
 
-2. quote_injective_on_core 是「部分保真」的对偶：
-   保真的部分（hyp/concl）上编码单射；
-   丢弃的部分（Support/Status）上编码不区分。
-   它**不**声称整体单射 —— 这正是精确性所在。
+## 「递推律抽出」的手法
+
+step_succ / iter_succ 都是定义上的 rfl 级递推，但源文件单列，
+理由是「使下游可以按一步而不是按递归式推理」。
+这是「把定义性事实提升为可用引理」的常见手法：
+定义是递归的，但下游需要一步的形态；单列一条 rfl 定理避免每次 cases n。
 
 ## 一次通过
 
-读签名前置 + 照抄 open，四条结论一次写对。
+读签名前置 + 照抄 open（Predict / Rules / Model）。
 
 ## 验收
 
@@ -56,11 +61,11 @@ B. 编码模块：保留**字段**，丢弃**其余字段**
 
 ## 引用图变化
 
-    真消费  530 -> 532  (+2)
-    假接线  140 -> 138  (-2)
-    孤立    352 -> 353
-    模块数  1022 -> 1023
+    真消费  532 -> 534  (+2)
+    假接线  138 -> 136  (-2)
+    孤立    353 -> 354
+    模块数  1023 -> 1024
 
 ## 累积
 
-集成模块 48 个，覆盖 64 个源模块。
+集成模块 49 个，覆盖 66 个源模块。

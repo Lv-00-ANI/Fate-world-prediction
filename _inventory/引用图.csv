@@ -219,6 +219,7 @@ Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.T1KernelCapstone,Integration,3,0,0,孤立
 Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
+Integration.TrajectoryPathCapstone,Integration,2,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Integration.WorldModelAssemblyCapstone,Integration,3,0,0,孤立
@@ -364,7 +365,7 @@ Meta.ThreeKinds,Meta,15,3,1,真消费
 Meta.UnifyVerification,Meta,1,0,0,孤立
 Model.ActInputDecomp,Model,13,0,0,孤立
 Model.CtxStructureSurvey,Model,7,0,0,孤立
-Model.DetFunToStep,Model,4,3,0,假接线
+Model.DetFunToStep,Model,4,4,1,真消费
 Model.DetTrajScan,Model,16,0,0,孤立
 Model.Dynamics,Model,5,5,2,真消费
 Model.Frame,Model,42,47,43,真消费
@@ -378,7 +379,7 @@ Model.State,Model,8,4,3,真消费
 Model.T51Trajectory,Model,6,0,0,孤立
 Model.ThetaExpressiveness,Model,27,1,1,真消费
 Model.ThetaStabilityMetric,Model,6,0,0,孤立
-Model.Time,Model,4,2,0,假接线
+Model.Time,Model,4,3,1,真消费
 Model.TopoAssembly,Model,30,2,1,真消费
 Model.TopoExists,Model,32,3,2,真消费
 Model.TopoFinal,Model,13,1,0,假接线
