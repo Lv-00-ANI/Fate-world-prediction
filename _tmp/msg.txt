@@ -1,68 +1,64 @@
-集成：OptimalStop + RevClosure 进入证明链（第 60 个 capstone，覆盖 2 个源模块）
-
-## 里程碑
-
-集成模块总数达 **60**，覆盖 **86 个源模块**。
-假接线从最初的 351 降至 **116**，真消费从 319 升至 **554**。
+集成：ErrDefinitions + ClosureStableFinal2 进入证明链（第 61 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/OptimalStopRevClosureCapstone.lean
+FateWorld/FateV2/Integration/ErrDefClosureCapstone.lean
 
 一次覆盖两个 0-stub 的实质模块：
-    Loop.OptimalStop（24 条真定理）—— 最优停止（双侧边界）
-    Core.RevClosure（21 条真定理）—— 反向闭包（依赖传播）
+    Error.ErrDefinitions（21 条真定理）—— 误差的定义性质
+    Core.ClosureStableFinal2（20 条真定理）—— 闭包增量计数
 
 ## 四条组合定理
 
-  band_is_two_sided                    判定是双侧区间，太大坏
-  optimal_stop_exists_with_initial_window  存在性 + 初始窗口前提
-  revdeps_semantics_and_upper_bound    语义刻画 + 上界（不多）
-  revclosure_lower_bound               下界（不漏）
+  error_ignores_plan_and_crosses_functorals  只依赖轨迹 + 不依赖 plan
+  band_criterion_both_functorals             带内 iff + 跨泛函损失相等
+  count_subadditive_and_unit                 次可加 + 单元素界
+  expandable_gives_witness                   从布尔判定提取见证
 
-## 核心一：「太小也坏」
+## 核心一：「不依赖」是误差定义的核心内容
 
-stop_too_early_bad：σ + ε < e ⟹ 不合格（误差太大）。
-判定是**区间**（σ-ε ≤ e ∧ e ≤ σ+ε），所以**过小同样不合格** ——
-源文件称之为「裁剪 K 区别于「越小越好」的全部内容」。
+trackErr_congr_traj：只依赖轨迹。
+trackErr_plan_irrel：plan 任意替换，误差不变（rfl）。
 
-即：**目标不是最小化误差，而是让误差落在指定带内**。
-只看到「太大坏」会以为这是最小化问题（一直训练总有好处）；
-加上「太小坏」才知道**过度训练同样失败**（过拟合的抽象形式）。
+**为什么「不依赖」值得专门证明**：
+  它们说的不是「等于某个值」，而是「与某个字段无关」。
+  **这类陈述界定接口**：
+    算误差只需轨迹（不是 Scenario 全体）；
+    缓存误差只需以轨迹为键（换 plan 不必重算）。
 
-存在性的关键前提：σ ≤ |e₀| ≤ σ + ε —— 要求初始误差**已在带内**，
-于是 n = 0 即合格，最优停止点必存在。
-「初始条件决定存在性」是这类停止问题的特征。
+  **「不依赖」比「依赖什么」更难验证** —— 它是**全称否定**
+  （对任意替换都成立）。
 
-## 核心二：「不漏也不多」
+## 核心二：次可加而非加性
 
-上界（revdeps_semantics_and_upper_bound 第 2 项）：
-失效集包含在反向闭包里，不会误伤无关条目 —— **不多报**。
-下界（revclosure_lower_bound）：
-两个依赖者都在闭包里 —— **不漏报**。
+cntNew_append_le：cntNew B (as ++ bs) ≤ cntNew B as + cntNew B bs。
 
-缺任一条，失效传播的正确性就不完整：
-  只给上界 ⟹ 可能漏报（少标脏，用过期产物）
-  只给下界 ⟹ 可能多报（多标脏，浪费重编译）
+若 as 与 bs 有**重复**元素，拼接后计数**小于**两者之和（重复只算一次）。
+所以正确关系是**不等式**。
+**若误以为相等，会在有重复时得出错误上界** ——
+而重复在增量构建中恰恰常见（同一文件被多处依赖）。
 
-**「不漏也不多」是增量构建系统的核心正确性要求。**
+## 核心三：从布尔判定提取见证
 
-revdeps_semantics_and_upper_bound 第 1 项是基石：
-depsOfBack g k = keysOf (dependents g k) ——
-把**递归定义**与**集合式**联系起来，于是「反向依赖」有了语义解释（谁指向我）。
+expandable_witness：若 expandable g B fr = true，
+则存在 r ∈ fr 使 inb r B = true 且 depsOf g r 非空。
 
-## 两个模块的共同点：双向正确性
+布尔值只告诉「可以扩展」，**不说怎么扩**；
+见证给出**具体哪个 r** 及其两个必要条件。
+**「从布尔判定提取见证」是把判定转化为可行动信息的关键一步。**
 
-    OptimalStop:  太小坏 | 太大坏
-    RevClosure:   不漏（下界） | 不多（上界）
+## 第三次自我修正（语义空洞已成本能检查项）
 
-**「双向正确性」比「单向充分」强得多**，也是本项目的一贯标准
-（第 35 轮 Decomposition 两向反例、第 165 轮 Sigma 的 iff 双向、
-第 173 轮 Completeness 的「完备 ⟉ 可重构」）。
+第一版给「不依赖 plan」写了 `(∀ plan, True = True)` ——
+这是第 149、170、174 轮同类错误的**第四次**。
 
-## 一次通过
+已改为使用真实的 trackErr_plan_irrel
+（`trackErr d trueTraj n {s with plan := plan'} = trackErr d trueTraj n s`），
+并把 `True = True` 加入验收模式检查（现无命中）。
 
-读签名前置 + 照抄 open（Convergence / ErrorN / DeclGraph / RevClosure）。
+**这个错误反复出现说明：写「不依赖」型陈述时最容易滑向空洞形式。**
+因为「与 X 无关」很容易被写成「对任意 X 是恒真的」。
+**正确写法必须是：对任意 X 替换，函数值不变** —— 即等式，而非恒真命题。
 
 ## 验收
 
@@ -72,11 +68,11 @@ depsOfBack g k = keysOf (dependents g k) ——
 
 ## 引用图变化
 
-    真消费  552 -> 554  (+2)
-    假接线  118 -> 116  (-2)
-    孤立    364 -> 365
-    模块数  1034 -> 1035
+    真消费  554 -> 556  (+2)
+    假接线  116 -> 114  (-2)
+    孤立    365 -> 366
+    模块数  1035 -> 1036
 
 ## 累积
 
-集成模块 60 个，覆盖 86 个源模块。
+集成模块 61 个，覆盖 88 个源模块。

@@ -17,7 +17,7 @@ Core.ClosureFix,Core,25,3,2,真消费
 Core.ClosureMono,Core,11,3,2,真消费
 Core.ClosureStable,Core,7,1,0,假接线
 Core.ClosureStableFinal,Core,34,2,1,真消费
-Core.ClosureStableFinal2,Core,22,1,0,假接线
+Core.ClosureStableFinal2,Core,22,2,1,真消费
 Core.Core,Core,34,0,0,孤立
 Core.Decl,Core,24,4,3,真消费
 Core.DeclGraph,Core,16,6,3,真消费
@@ -78,7 +78,7 @@ Error.Dimensions,Error,18,1,0,假接线
 Error.EndToEndError,Error,24,5,1,真消费
 Error.ErrBandLink,Error,35,3,2,真消费
 Error.ErrBandLinkConsumer,Error,15,1,0,假接线
-Error.ErrDefinitions,Error,27,1,0,假接线
+Error.ErrDefinitions,Error,27,2,1,真消费
 Error.ErrorBand,Error,5,2,1,真消费
 Error.ErrorBound,Error,35,6,3,真消费
 Error.ErrorBoundChain,Error,34,2,1,真消费
@@ -193,6 +193,7 @@ Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.DSepLawRuleCapstone,Integration,4,0,0,孤立
 Integration.DSepQuoteCapstone,Integration,4,0,0,孤立
 Integration.EdgeCasesCapstone,Integration,4,0,0,孤立
+Integration.ErrDefClosureCapstone,Integration,4,0,0,孤立
 Integration.ErrorBatch1,Integration,4,0,0,孤立
 Integration.ErrorCriterionCapstone,Integration,3,0,0,孤立
 Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
