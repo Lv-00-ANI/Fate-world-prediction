@@ -1,99 +1,100 @@
-集成：ParametricEquiv + Core.Binder 进入证明链（第 78 个 capstone，覆盖 2 个源模块，一次通过）
+集成：LipschitzTransfer + InvalidateClosureAll 进入证明链（第 79 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ParametricBinderCapstone.lean
+FateWorld/FateV2/Integration/LipschitzClosureCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Predict.ParametricEquiv（9 条真定理）—— 桥在商上良定义
-    Core.Binder（8 条真定理）—— 重名恒等性与数值项分派
+    Error.LipschitzTransfer（8 条真定理）—— 误差界传递 + 阶跃函数阻断
+    Core.InvalidateClosureAll（8 条真定理）—— 失效键可达原键
 
-## 四条组合定理
+## 三条组合定理
 
-  qdetermined_gives_welldefined     Q-确定 ⟹ 可下降（良定义充分条件）
-  univ_case_unifies                 Q = univ 时两种等价重合
-  rename_identity_at_all_levels     恒等重名 = 恒等（任意层级）
-  numeric_separates_constructors    数值项谓词真的区分构造子
+  lipschitz_transfer_sufficient       充分条件（档数必须足够）
+  step_blocks_transfer               阶跃函数阻断（两条不可能性）
+  invalidate_reaches_original_and_transfer  可达 + 替换
 
-## 核心一：良定义的条件 —— 等价的分辨率必须覆盖依赖的范围
+## 核心一：正定理 + 两条不可能性（本项目最强的论证形态）
 
-qDetermined_descends：若 bridge g 的成员关系只依赖 Qg ⊆ Q，
-则 b 在 ~_Q-类上良定义。
+cell_error_le_of_lipschitz 是**充分条件**：
+  0 ≤ L、|f x - f y| ≤ L|x-y|、w ≤ s/n、**L·(s/n) ≤ σ** ⟹ 误差 ≤ σ
+其中 L·(s/n) ≤ σ 等价于 **s/σ ≤ n**，即**档数必须足够大**。
 
-证明机制：s₁ ~_Q s₂（全 Q 上一致）⟹ q ∈ Qg ⊆ Q 上也一致
-⟹ 成员关系真值不变 ⟹ 类内取值相同。
+源文件明确：「这就是 §11.2 左端 s/σ ≤ n 的来历，
+也说明它**只在 Lipschitz 假设下**有意义。」
 
-**即：「只依赖 Q 的一部分」+「~_Q 是全 Q 上的一致」
-⟹ 「在类上不变」。**
+**而「只在 Lipschitz 下有意义」不是声称，是被证明的**：
+  step_not_lipschitz：对**任意 L**，存在 x y 使 L·|x-y| < |step diff|
+  no_uniform_decay：对**任意 v**，存在 x ∈ [0,1] 使 |step diff| ≥ 1/2
 
-⚠ **方向陷阱**：若依赖集**超出** Q（存在 q ∉ Q 被依赖），
-则 ~_Q 无法区分该 q 的差异 ⟹ 下降**失败**。
-正确方向是 Qg ⊆ Q，**不是**反向。
-**这是「良定义」类定理最常见的错误。**
+**两条合起来才是完整否定**：
+  局部：不存在 Lipschitz 常数 ⟹ 桥梁断
+  全局：细化无助于减小误差 ⟹ 即使放弃 Lipschitz，**近似也不行**
 
-## 核心二：退化情形有益 vs 空洞（与第 192 轮对照）
+这与第 65、179 轮的「前件必要性」同族，但**更强**：
+那里的反例只破坏一条结论，这里破坏**两条**。
 
-univ_case_unifies：fullBridgeSetoid = bridgeSetoidOn bridge Set.univ
-这说明 bridgeSetoidOn 是 fullBridgeSetoid 的**推广**，
-后者是前者在 Q = univ 的特例。
-**于是关于 bridgeSetoidOn 的定理自动适用于 fullBridgeSetoid。**
+## 核心二：WidthCell 是假设，不是定理
 
-**«把特殊情形识别为一般情形的实例» 是减少重复定理的标准手法。**
+源文件明确：「几何模块给出的是胞腔宽度 **≥** s/n 的下界；
+要把宽度变成误差界，需要的恰恰是**上界**，故此处单列。」
 
-这与第 192 轮 condRel_contraction_is_vacuous 的退化不同：
-  那里的退化是**空洞**（无内容）；
-  这里的退化是**有益的**（统一了两个定义）。
+**即：w ≤ s/n 是建模假设，不是从几何模块导出的。**
+这提醒读者不要把 WidthCell 当成既有结论。
 
-## 核心三：结构归纳的形状与项的形状一一对应
+## 核心三：「薄」与「空洞」的区分（判定标准需细化）
 
-rename_id_iter：∀ k e, rename (iterRen k) e = e
+mem_closureAll_transfer：aL = bL ⟹ (x ∈ closureAll g n aL → x ∈ ... bL)
+证明是 Eq.rec（即 hL ▸），**几乎没有数学内容**。
 
-**为什么需要「带层级」版本**：lam 与 let_ 会提升层级（bvar 索引 +1）。
-进入 lam b 时必须用 iterRen (k+1) 而非 iterRen k。
-**若只有 k = 0 的版本，无法在 lam 内部递归** ——
-这正是对 k 做归纳的原因。
+但它是**正确的替换引理**，下游要用它做 rw。
 
-证明分支与构造子对应：
-  .lift t => rfl（提升不涉及变量绑定）
-  .lam b => congrArg lam (rec (k+1) b)（层级 +1）
-  .app f a => 两处 congrArg + trans
+**区分「薄」与「空洞」很重要**：
+  空洞（True）：去掉后什么也不损失
+  薄（本定理）：内容少，但**不可省略**（可被引用）
 
-## 核心四：有区分力的谓词必须给出两侧例子
+**第 192/193 轮的判定标准在此需细化**：
+「去掉证明后是否还有信息」判**空洞**；
+而「薄」定理的信息**就是它本身可被引用**。
 
-numeric_bvar：bvar n **是**数值项
-not_numeric_lam：lam b **不是**数值项
+## 核心四：失效传播的方向正确性
 
-**若只有前者，无法排除「Numeric 恒真」；
-加上后者才确认它是有区分力的谓词。**
+invalidate_keys_in_closureAll：
+∀ d ∈ invalidate g k bk, k ∈ closureAll g 2 [d.key]
 
-这与第 189 轮 hsep_is_nonvacuous（前件有真有假）、
-第 190 轮「trivial 与 rfl 内容天差地别」是同一族纪律。
+每个被失效的声明，其键能在**深度 2** 内到达原键 k。
+invalidate 只传播**一层**，而 closureAll g 2 覆盖**两层** ——
+所以这条说明「原键仍在被失效者的可达范围内」。
+
+与第 167 轮 RevClosure（问「谁依赖我」）互补：
+那里关于**依赖图方向**，这里关于**传播后的可达性**。
 
 ## 两个模块的共同点
 
-    ParametricEquiv: 语义层的不变性（商上良定义），条件 = 依赖集 ⊆ Q
-    Core.Binder:     语法层的不变性（重名不改变项），条件 = 层级随 lam 递增
+    LipschitzTransfer:     传递**误差界**，桥梁 = Lipschitz 常数
+    InvalidateClosureAll:  传递**闭包成员**，桥梁 = 依赖边
 
-**«不变性总是有条件的» 是本项目反复出现的主题。**
+**«传递通常需要桥，而桥不一定存在» 是本项目反复出现的洞察**
+（前者明确证明桥可断，后者证明桥一定通）。
 
-## 一次通过
+## 过程中的一次注意
 
-读签名前置 + 照抄 open（Predict / ParametricEquiv / Core）。
+cell_error_le_of_lipschitz 的 n 是 **autoImplicit**（源文件未声明），
+我的定理需显式声明 (n : ℕ) 才能传入。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=78 / olean=78（本轮文件 29296 字节）
+    集成模块 lean=79 / olean=79（本轮文件 44248 字节）
 
 ## 引用图变化
 
-    真消费  588 -> 590  (+2)
-    假接线  82 -> 80    (-2)
-    孤立    382 -> 383
-    模块数  1052 -> 1053
-    真消费占比 55% -> 56%
+    真消费  590 -> 592  (+2)
+    假接线  80 -> 78    (-2)
+    孤立    383 -> 384
+    模块数  1053 -> 1054
 
 ## 累积
 
-集成模块 78 个，覆盖 122 个源模块。
+集成模块 79 个，覆盖 124 个源模块。

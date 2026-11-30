@@ -22,7 +22,7 @@ Core.Core,Core,34,0,0,孤立
 Core.Decl,Core,24,4,3,真消费
 Core.DeclGraph,Core,16,6,3,真消费
 Core.InvalidateClosure,Core,17,5,2,真消费
-Core.InvalidateClosureAll,Core,8,1,0,假接线
+Core.InvalidateClosureAll,Core,8,2,1,真消费
 Core.InvalidateDirectionCounterexample,Core,9,1,0,假接线
 Core.InvalidateMixed,Core,55,2,1,真消费
 Core.Judgment,Core,25,11,9,真消费
@@ -130,7 +130,7 @@ Error.H5AdjudicationK,Error,15,1,1,真消费
 Error.InfoCompleteness,Error,17,2,1,真消费
 Error.Layer1NoisyChain,Error,21,2,1,真消费
 Error.LipschitzFromFinite,Error,6,2,1,真消费
-Error.LipschitzTransfer,Error,11,1,0,假接线
+Error.LipschitzTransfer,Error,11,2,1,真消费
 Error.LoopBound,Error,7,1,0,假接线
 Error.LoopBoundReal,Error,19,1,1,真消费
 Error.Loss,Error,5,5,2,真消费
@@ -211,6 +211,7 @@ Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
 Integration.Layer1FourOpsCapstone,Integration,5,0,0,孤立
+Integration.LipschitzClosureCapstone,Integration,3,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
