@@ -244,6 +244,7 @@ Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
+Integration.SumMulFiberCapstone,Integration,4,0,0,孤立
 Integration.SupportCacheCapstone,Integration,4,0,0,孤立
 Integration.SupportInvarianceCapstone,Integration,4,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
@@ -509,7 +510,7 @@ Modeling.SCMKernel,Modeling,24,0,0,孤立
 Modeling.SCMSemantics,Modeling,6,21,12,真消费
 Modeling.Sigma,Modeling,11,3,1,真消费
 Modeling.SumMulSep,Modeling,6,1,0,假接线
-Modeling.SumMulSepFull,Modeling,10,1,0,假接线
+Modeling.SumMulSepFull,Modeling,10,2,1,真消费
 Modeling.SumSeparation,Modeling,2,1,0,假接线
 Modeling.T43CounterfactualAbduction,Modeling,24,0,0,孤立
 Modeling.T61MapKernel,Modeling,13,0,0,孤立
@@ -565,7 +566,7 @@ Predict.BridgeMinZPrimeConsumer,Predict,12,0,0,孤立
 Predict.BridgeQuotient,Predict,8,2,1,真消费
 Predict.BridgeStrategy1TopoPeel,Predict,15,0,0,孤立
 Predict.BridgeStrategy4CoordSlice,Predict,16,0,0,孤立
-Predict.BridgeStrategy5FiberBijection,Predict,10,1,0,假接线
+Predict.BridgeStrategy5FiberBijection,Predict,10,2,1,真消费
 Predict.BridgeThreeNode,Predict,15,2,1,真消费
 Predict.BridgeView2Elimination,Predict,17,2,1,真消费
 Predict.BridgeView3AtomStratification,Predict,15,0,0,孤立

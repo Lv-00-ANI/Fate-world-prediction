@@ -1,99 +1,89 @@
-集成：CounterfactualAlgebra + OperatorInstance 进入证明链（第 81 个 capstone，覆盖 2 个源模块）
+集成：SumMulSepFull + BridgeStrategy5FiberBijection 进入证明链（第 82 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/CounterfactualOperatorCapstone.lean
+FateWorld/FateV2/Integration/SumMulFiberCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Predict.CounterfactualAlgebra（8 条真定理）—— do 算子的三层缺陷
-    Rules.OperatorInstance（8 条真定理）—— 支撑单调的传递
+    Modeling.SumMulSepFull（7 条真定理）—— X/Y 分裂的双射与求和分离
+    Predict.BridgeStrategy5FiberBijection（7 条真定理）—— mass 纤维化与局部性
 
-## 三条组合定理
+## 四条组合定理
 
-  cfe_equiv_and_do_disrespects_it   等价关系成立，但 do 不尊重它
-  do_idempotent_but_not_injective   幂等但不单射（不矛盾）
-  support_mono_transfers            支撑单调沿流水线传递（两级）
-  alpha_is_trivially_monotone       α 的空支撑自动单调
+  splitting_bijection_both_directions   左逆 + 右逆（前提不同）
+  sum_factorizes_over_splitting         求和分离成两个乘积
+  mass_fiber_expansion_and_gluez        纤维展开 + gluez 左侧一致
+  mass_is_local                         局部性（只需 S ∩ A 上一致）
 
-## 核心一：do 算子的三层缺陷（完整反面画像）
+## 核心一：双射的两个方向，前提不同
 
-    do_not_compatible_with_cf   商层面失效（不尊重 CFEquiv）
-    do_not_injective            信息层面失效（丢信息）
-    do_degeneration             结构层面失效（结果过于简单）
+fromV_toV（左逆）：需要 hdisj + hY
+toV_fromV（右逆）：**只**需要 hY，**不需要** hdisj
 
-**只给任一条都会得出片面评估**：
-  只知「不单射」⟹ 以为 do 只是有损，但至少良定义
-  只知「不兼容」⟹ 不知道它是否单射
+**它们证的是不同的事**：
+  左逆：fromV **满射**到 X → α × Y → α（覆盖全部对）
+  右逆：fromV **单射**（信息不丢）
+只有左逆 ⟹ 不知是否丢信息；只有右逆 ⟹ 不知是否覆盖全对。
 
-**三条合起来才是完整的反面画像。**
+**为什么右逆不需要不交性**：toV 在 v ∈ X 取 a v、否则取 b v；
+fromV 分别取 X 与 Y 部分。只要能覆盖（hY），往返就成立；
+而左逆需要 (a,b) 分量类型正确，故需 X ∩ Y = ∅。
 
-**与第 193 轮 qdetermined_gives_welldefined 正反对照**：
-  那里给出「何时可以在商上良定义」的**充分条件**；
-  这里给出「do 不满足该条件」的**具体反例**。
-**正反两条合起来，才是「良定义性」的完整讨论。**
+**«两个方向的前提可以不同» 是本轮值得记录的细节。**
 
-## 核心二：幂等不蕴含单射
+## 核心二：求和分离依赖「各自的读集」
 
-do_idempotent：doY (doY M) = doY M
-do_not_injective：∃ M ≠ M', doY M = doY M'
+sum_mul_sep_final：f 只读 X、g 只读 Y ⟹ ∑ f·g 分离成两个乘积。
 
-**两者完全相容**（常函数既幂等又不单射）。
+右侧用 Classical.arbitrary（另一分量取任意值）——
+因为 f **不读** Y，取什么值都不影响 f。
+**这正是「只读」前提的用途。**
 
-**«幂等不蕴含单射» 必须被明确指出**，否则读者可能误以为
-「do 幂等 ⟹ do 可逆」（那会得出错误结论）。
+## 核心三：mass 的局部性 —— 约束取交集
 
-与第 178 轮 DoLawWorldModel 的 doWorld_idempotent 对照：
-  那里 do 在**世界模型层**幂等且行为良好；
-  这里 do 在**反事实层**幂等但**不单射、不兼容**。
-**即：同一个「幂等」性质在两个层次上的上下文完全不同。**
+mass_eq_fiber_sum：mass S f x = ∑_{w : agreeOn S w x} f w
+**把加权求和化成纤维求和，是让 mass 可计算的关键一步**（可用 sum_bij）。
 
-## 核心三：单调性的传递（逐点 → 列表）
+mass_local_of_reads：Reads f A 且 x y 在 **S ∩ A** 上一致 ⟹ mass S f x = mass S f y
 
-runPipeline_support_mono：若每个 op ∈ p 单调，则支撑只增。
-证明是结构归纳：nil 用自反；cons 用 hd 单调 + 归纳假设传递。
-**即：逐点性质沿列表结构累积。**
+**为什么「S ∩ A」就够**：
+  mass 对所有在 **S** 上一致的 w 求和；
+  但 f w 只依赖 w 在 **A** 上的值。
+  ⟹ 只需 x y 在 **S ∩ A** 上一致（交集同时满足两个约束）。
 
-两级（单条判定 / 整个规则集）逻辑相同，只是容器从 Judgment 换成 RuleSet，
-后者需要额外的 flatMap 处理。
+**«约束的交集» 是局部性定理的标准形式**（与第 178 轮 DSpeparation 的
+「两集合共享 1」结构相似）—— **两个限制叠加成交集，不是并集**。
 
-alphaOfData_support_empty：α 的支撑为空（rfl）。
-**空支撑自动满足单调（空集是任何集合的子集）** ——
-所以 α **无条件**是单调算子，不需任何验证即可进入流水线。
+## 两个模块的共同点：分解总需要覆盖条件
 
-**«空支撑 ⟹ 自动单调» 说明 SupportMonotone 并非处处费力。**
+    SumMulSepFull:  V = X ⊔ Y 的结构分解，需 hY（覆盖）
+    BridgeStrategy5: 求和 = 纤维求和的计算分解，需 Reads f A
 
-## 两个模块的共同点
-
-    CounterfactualAlgebra: 一个算子可以做错什么（完整画像）
-    OperatorInstance:      一组算子如何正确组合（传递律）
-
-**前者是单算子的性质，后者是复合的传递 —— 合起来才是算子理论的两面。**
-
-这与第 173 轮 OpsAlgebra（复合是否结合）互补：
-那里问复合的**结合律**，这里问复合是否**保持单调**。
+**«分解总是需要覆盖条件» 是本项目的反复主题**
+（第 187 轮 Compactness 的覆盖、第 189 轮 TopoFinal 的覆盖）。
 
 ## 过程中的一次失败
 
-FateV2.Rules.OperatorInstance 不是命名空间 ——
-该文件的定理直接在 FateV2.Rules 下（无子命名空间），
-故 open FateV2.Rules 已足够，多余的那行导致「unknown namespace」。
+gluez_agree_left 的 A 是**隐式参数**，我用位置参数传入导致类型错位。
+修法：用**具名参数** gluez_agree_left (A := A) a y。
 
-**教训**：文件名带 OperatorInstance **不代表**有同名命名空间。
-必须以文件中实际的 namespace 行为准，而非文件名。
+**教训**：源文件里 {A : Finset V}（花括号）意味着 A 隐式；
+显式传入时必须用具名形式 (A := A)，否则会整体错位一个参数位。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=81 / olean=81（本轮文件 32000 字节）
+    集成模块 lean=82 / olean=82（本轮文件 48928 字节）
 
 ## 引用图变化
 
-    真消费  594 -> 596  (+2)
-    假接线  76 -> 74    (-2)
-    孤立    385 -> 386
-    模块数  1055 -> 1056
+    真消费  596 -> 598  (+2)
+    假接线  74 -> 72    (-2)
+    孤立    386 -> 387
+    模块数  1056 -> 1057
+    假接线占比 7% -> 6%
 
 ## 累积
 
-集成模块 81 个，覆盖 128 个源模块。
+集成模块 82 个，覆盖 130 个源模块。
