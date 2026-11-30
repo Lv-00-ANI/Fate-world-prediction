@@ -189,6 +189,7 @@ Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
 Integration.CondMassAcceptsCapstone,Integration,4,0,0,孤立
 Integration.ConstructionCapstone,Integration,3,0,0,孤立
+Integration.ContractionObservationCapstone,Integration,4,0,0,孤立
 Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
 Integration.CouplingMonoConvCapstone,Integration,4,0,0,孤立
 Integration.DataIngestCapstone,Integration,5,0,0,孤立
@@ -437,7 +438,7 @@ Modeling.CausDAG,Modeling,45,29,20,真消费
 Modeling.CausSeparation,Modeling,14,61,43,真消费
 Modeling.CFMap,Modeling,11,3,2,真消费
 Modeling.CondIndepCondMulBridge,Modeling,19,1,1,真消费
-Modeling.CondIndepContraction,Modeling,9,1,0,假接线
+Modeling.CondIndepContraction,Modeling,9,2,1,真消费
 Modeling.CondIndepEmptyZ,Modeling,19,2,2,真消费
 Modeling.CondIndepGeneralNZ,Modeling,21,12,6,真消费
 Modeling.CondIndepIntersection,Modeling,25,0,0,孤立
@@ -491,7 +492,7 @@ Modeling.NaryRealSum,Modeling,1,2,1,真消费
 Modeling.NaryTrim,Modeling,3,1,0,假接线
 Modeling.NKernelValue,Modeling,23,0,0,孤立
 Modeling.Noise,Modeling,13,1,0,假接线
-Modeling.Observation,Modeling,17,1,0,假接线
+Modeling.Observation,Modeling,17,2,1,真消费
 Modeling.ObsEstimationStrong,Modeling,28,14,11,真消费
 Modeling.ObsEstimationWeak,Modeling,28,3,2,真消费
 Modeling.PearlHierarchy,Modeling,27,16,8,真消费

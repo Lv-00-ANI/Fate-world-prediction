@@ -1,93 +1,96 @@
-集成：Dimensions + Meta.Domain 进入证明链（第 76 个 capstone，覆盖 2 个源模块）
+集成：CondIndepContraction + Observation 进入证明链（第 77 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/DimensionsDomainCapstone.lean
+FateWorld/FateV2/Integration/ContractionObservationCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.Dimensions（9 条真定理）—— 量纲一致作为前置条件
-    Meta.Domain（9 条真定理）—— 七条判据与两道检查
+    Modeling.CondIndepContraction（9 条真定理）—— 收缩律的空洞性与守卫
+    Modeling.Observation（9 条真定理）—— 观测两分支的不相容
 
 ## 四条组合定理
 
-  dim_is_precondition_not_consequence   精确分解 + 量纲不一致则无边界
-  domain_pass_does_not_imply_acceptance 入域 ≠ 验收
-  criteria_counted_and_classified       判据总数 7
+  set_level_contraction_is_vacuous   集合层面收缩律空洞
+  algebra_level_needs_guard          代数层面无守卫则假
+  lossless_is_fully_determined       无损分支完全确定（h 是恒等）
+  branches_are_incompatible          两分支设计性不相容
 
-## 核心一：量纲等式是判据的一部分，不是后验性质
+## 核心一：一对相反的陷阱（本轮最重要的观察）
 
-isFitBoundaryDim_iff 的真实形态：
-  IsFitBoundaryDim P sigma gamma
-    ↔ (sigma.d = P.errDim ∧ Core.IsFitBoundary P.W sigma.v gamma)
+**集合层面**：condRel_contraction_is_vacuous
+  F (A ∪ D ∪ (B ∪ C)) ↔ F (A ∪ (B ∪ D) ∪ C)
+  两边并集**相等**，只差括号与顺序 ⟹ 对**任意 F** 成立 ⟹ **空洞**
 
-**即：新判据精确地等于「原判据 + 一条显式的量纲等式」，
-二者只差这一条，不多不少。**
+**代数层面**：contraction_algebra_needs_guard
+  ¬ ∀ Q P R S U V, Q*S = R*P → U*P = Q*V → U*S = R*V
+  （取 Q=0,P=0,R=1,S=0,U=0,V=1 即失败）⟹ **过强则假**
 
-若只说「边界 ⟹ 量纲一致」，那是**后验性质**（先有边界再推量纲对）；
-iff 说明量纲等式与主判据**并列** —— 量纲不对就**根本没有边界**。
+**«空洞 ⟹ 无内容» 与 «过强 ⟹ 假» 是一对陷阱，
+本模块把两个陷阱都标出来了。**
 
-no_boundary_of_dim_mismatch 推到极端：
-sigma.d ≠ P.errDim ⟹ 对任何 gamma 都没有边界 —— **调 gamma 也救不了**。
+**标的自我警告**：写着「收缩律」的定理，若只看集合层面，什么也没说。
+正确的收缩律必须在概率层面表达（projMass_blockRel_iff 的乘法等式）
+且带守卫条件。
 
-**即：参数调整不能弥补结构性错误。**
-  数值不对 ⟹ 调 gamma 可能有用
-  **量纲不对 ⟹ 调什么都没用**
+这与第 165 轮 sigmaBridge_not_trivially_true、
+第 186 轮 InvarianceContentful 的假变体是同一族：
+**证明「某表述太弱」与「某表述太强」同样重要。**
 
-**«结构性错误与参数错误要分开处理» 是一条重要的工程洞察。**
+## 核心二：设计立场 ≠ 数学定理
 
-⚠ 源文件诚实登记「§4 未做：改造 FitBoundary.lean 本身」——
-该量纲判据**尚未**接入主链，是明确的待办。
+lossless_no_information : LosslessGivesNoInformation := trivial
 
-## 核心二：两道检查独立，且分类必须完备
+源文件紧跟注释明确说：
+  > 要获得信息必须走估计分支：这条**不是定理而是设计立场**，
+  > 故用 Prop 定义而非证明。
 
-domain_does_not_imply_acceptance：
-PassesAcceptance 是**合取**，本定理取用其第二项。
-所以第二项失败 ⟹ 整体失败，**与第一项（域）是否成立无关**。
-**即：即使域检查通过，验收仍可能失败。**
+**作者明确区分了「定理」与「设计立场」。**
 
-seven_criteria：allCriteria.length = 7（rfl）
-criteria_split：[3 个 A 类] + [4 个 B 类] = 七（decide 枚举验证）
+若把设计立场伪装成定理（用 trivial 糊过去），读者会以为它有数学内容；
+而作者明说它是立场 —— 于是读者知道**不能用它做推理**。
 
-**为什么「三 + 四 = 七」要单独证**：
-前者只给总数，后者验证**分组与总数一致** —— 防止分组遗漏或重复。
-**即：不只数总数，还验证分类完备。**
-元层枚举一旦有遗漏，下游的覆盖论证会整体失效。
+**«把设计立场与数学定理分开登记» 是本项目元层的纪律。**
 
-## 两个模块的共同点：前置条件不可被主判定参数掩盖
+lossless_is_fully_determined 则相反：两条 rfl **有内容**，
+它们刻画出 lossless 构造子的确切形态（h 是恒等、eta = none）。
+与第 191 轮「同样是 rfl，内容可以天差地别」相呼应。
 
-    Dimensions:   量纲不一致 ⟹ 调 gamma 无用
-    Meta.Domain:  入域失败 ⟹ 验收无意义
+## 又一次自我约束（第六次同类，已内化为流程）
 
-这与第 187 轮 Compactness 的「去掉 [Finite] 即失败」、
-第 188 轮 OptimalFit 的「sigma 被下确界决定」是同一族洞察：
-**有些东西不是可调参数，而是前提。**
+初版我给「设计立场」也写了一条定理
+`lossless_no_information_is_stance : (LosslessGivesNoInformation) := ...`
+—— 这与我在同一文件里写的「本文件不把这条并入任何合取式定理」
+**自相矛盾**：它虽不在合取里，但**本身就是一条空洞定理**。
 
-## 又一次自我约束
+**发现后整条删除**，只在注释里讨论。
 
-初版我给「量纲是前置条件」写了
-`(sigma.d = P.errDim ∧ gamma ∈ Set.univ ∧ True → True)` 并用
-`fun _ => trivial` —— 这是**语义空洞**（第 149/170/174/176 轮同类错误）。
+**规则升级**：空洞命题（True 值 / trivial 可证）**不应以任何形式
+进入集成层的定理列表**，包括「单独立条」。
+**注释可以讨论它们，定理列表不该包含它们。**
 
-发现后**先读真实签名**（isFitBoundaryDim_iff 的完整形态），
-再按真实签名重写。验收脚本已加入 `True → True` 模式检查。
+## 过程中的两次修复
 
-**教训**：写「精确分解」这类陈述时，**必须先把源 iff 的右端完整读出来**，
-否则会用 `True` 占位填补不确定的部分 —— 而占位符正是空洞的来源。
+1. 删除空洞定理后，其 /-- 文档注释**失去挂载对象**，
+   Lean 报「unexpected token 'end'; expected 'lemma'」
+   —— 改为段落注释 /-!
+2. 逐行删除时需精确匹配定理体末行，否则会残留半截
+
+**教训**：/-- 文档注释**必须紧跟一个声明**；
+只讨论而不声明的段落应用 /-!。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞（含 True → True 检查）
-    集成模块 lean=76 / olean=76（本轮文件 24800 字节）
+    集成模块 lean=77 / olean=77（本轮文件 29840 字节）
 
 ## 引用图变化
 
-    真消费  584 -> 586  (+2)
-    假接线  86 -> 84    (-2)
-    孤立    380 -> 381
-    模块数  1050 -> 1051
-    假接线占比 8% -> 7%
+    真消费  586 -> 588  (+2)
+    假接线  84 -> 82    (-2)
+    孤立    381 -> 382
+    模块数  1051 -> 1052
 
 ## 累积
 
-集成模块 76 个，覆盖 118 个源模块。
+集成模块 77 个，覆盖 120 个源模块。
