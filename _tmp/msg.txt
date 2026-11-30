@@ -1,92 +1,80 @@
-集成：TrajGenScan + T112FCATheorems 进入证明链（第 69 个 capstone，覆盖 2 个源模块）
+集成：Core.Pointwise + Error.AudUnivLayer2 进入证明链（第 70 个 capstone，覆盖 2 个源模块）
+
+## 里程碑
+
+集成模块总数达 **70**，覆盖 **106 个源模块**。
+假接线从最初的 351 降至 **96**，真消费从 319 升至 **574**。
 
 ## 新增
 
-FateWorld/FateV2/Integration/TrajScanFCACapstone.lean
+FateWorld/FateV2/Integration/PointwiseUnivCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Model.TrajGenScan（12 条真定理）—— 扫描轨迹的规范性质
-    Rules.T112FCATheorems（12 条真定理）—— 单对象 FCA 的退化与不可逆
+    Core.Pointwise（11 条真定理）—— 全称命题的逐点化
+    Error.AudUnivLayer2（11 条真定理）—— 审计层的 ∀-形式补强
 
-## 四条组合定理
+## 五条组合定理
 
-  fold_double_spec                    折叠的双重规范（末值 + 历史完整）
-  scan_is_map                         递归 → 映射 + 末元素对齐
-  upperpolar_antitone                 上极反单调（与下极单调成对）
-  single_object_degenerates_and_attrs_not_invertible  退化上界 + 不可逆反例
+  traj_solution_unique        递推方程的解唯一（逐点形式）
+  alter_comm_and_congr        干预可交换（逐点形式）
+  predict_congr_at_point      逐点相等可复合
+  scaling_sharp_for_all       缩放锐性对所有 k > 0（∀-形式）
+  epsilon_eq_m_is_critical    ε = m 恰在临界点（∀-形式）
+  no_convex_no_uniqueness     无凸性 ⟹ 边界不唯一（∃-形式）
 
-## 核心一：折叠的两个分量都要规范
+## 核心观察：两个模块的方向**恰好相反**
 
-trajFold_spec 是合取：
-  1. 末值：(trajFold ... n).1 = trajGen ... n
-  2. 历史：(trajFold ... n).2.reverse = range (n+1) |>.map trajGen
+    Core.Pointwise:      全称 → 具体（在具体点实例化）
+    Error.AudUnivLayer2: 具体 → 全称（从存在升到 ∀）
 
-折叠同时携带「当前值」与「历史列表」。
-只规范末值 ⟹ 不知历史是否完整；只规范历史 ⟹ 不知当前值是否正确。
-**两条合起来才是「折叠 = 扫描」的完整证明。**
+**这是同一个项目里两条相反方向的工程需求：**
+  需要**可操作性** ⟹ 逐点化（省掉下游的 funext）；
+  需要**强结论**   ⟹ ∀-形式（排除「只在特例成立」）。
 
-注意第 2 项是 reverse 后的等式 ——
-因为折叠向后累积（新值加在头部），所以要反转才对上正序。
+**两个模块的存在本身说明作者意识到了这个张力，
+并为两侧各提供了一套接口 —— 这是把「工程可用性」与
+「数学强度」同时考虑的证据。**
 
-## 核心二：递归 → 映射
+## 形式的选择由命题性质决定
 
-trajScan_eq_map：trajScan ... T = (range (T+1)).map trajGen
+AudUnivLayer2 里前几条是 ∀-形式（更强），
+而 no_convex_no_uniqueness 是 ∃-形式 —— 因为它证的是**否定**：
 
-它把 trajScan（**递归定义**）化成**列表映射** ——
-于是关于 trajScan 的所有问题都可以用 List 的既有引理处理。
+  要证「总是成立」⟹ ∀-形式（越强越好）
+  要证「不总是成立」⟹ ∃-形式（一个反例足够）
 
-**«递归 → 映射» 是函数式编程中最重要的等式之一：**
-递归适合证明，映射适合复用既有引理。两者等价才有两种证明途径。
+**形式不是随意选的，而由命题的性质决定。**
 
-trajScan_last 补充端点：列表末元素恰是第 T 步（映射保持次序的具体化）。
+epsilon_eq_m_is_critical 的内容：m + (-m) = 0 故 sgn 为 0，
+而 sgn m = 1 —— 两者不同，即 **ε = m 恰在临界点，符号判定翻转**。
+「对所有 m > 0」说明这是结构性临界行为，不是特殊值的巧合。
 
-## 核心三：不可逆性的第三个实例
+## 过程中的四次迭代（本轮最难）
 
-fca_object_not_determined_by_attrs：
-存在 g ≠ g' 使 polarUp {g} = polarUp {g'}。
-**即：从属性无法反推对象（FCA 的「对象 → 属性」映射非单射）。**
+1. Pointwise 的子命名空间（Traj / Alter / Predict）需逐个 open
+2. trajGen 在 Model.TrajGenDeterministic
+3. Plan / alter 在 Predict.InterventionSelection
+4. **宇宙参数错位**：ι 与 A 的 `Type u` 在声明前就被使用
+   —— 需把合并定理**拆成两个独立定理**，各自显式声明宇宙
 
-这正是本项目的「不可逆性」主题的第三个方向：
-  第 171 轮 Quote：编码**不**保 Support（部分保真）
-  第 183 轮 Sigma：来源**不**可统一（四类量）
-  **本轮**：对象**不**由属性决定（映射非单射）
-
-三者方向互补，共同刻画「哪些方向真的可逆」。
-
-single_object_at_most_two 是**量的退化**：
-单对象 ⟹ 每个概念的 extent 只能是 ∅ 或 univ
-⟹ 三个概念中至少两个 extent 相同 ⟹ 概念相等（extent_injective）。
-
-**即：退化的小宇宙只能产生退化的概念格。**
-
-两者层次不同：前者关于**规模**（至多 2 元），后者关于**可逆性**（非单射）。
-
-## 两个模块的共同点
-
-    TrajGenScan:      构造性等价（递归 = 映射）的完整规范
-    T112FCATheorems:  不可逆性的精确边界
-
-**证明「能做什么」与「不能做什么」同等重要。**
-
-## 过程中的两次迭代
-
-single_object_at_most_two 在 FateV2.Rules.ThmA；
-KNoAttr 与 fca_object_not_determined_by_attrs 在 FateV2.Rules.ThmD。
-同一文件内的定理分散在多个子命名空间（ThmA/B/C/D/E），需逐个 open。
+**教训 1**：一个文件内的定理可能分散在 5+ 个子命名空间，必须逐个 open。
+**教训 2**：跨模块合并定理时，**宇宙参数顺序**可能导致类型不匹配；
+把「不同宇宙的参数」放进同一定理容易失败，
+**拆成两个定理反而更稳**。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=69 / olean=69（全部编译，本轮文件 38744 字节）
+    集成模块 lean=70 / olean=70（全部编译，本轮文件 44936 字节）
 
 ## 引用图变化
 
-    真消费  570 -> 572  (+2)
-    假接线  100 -> 98   (-2)
-    孤立    373 -> 374
-    模块数  1043 -> 1044
+    真消费  572 -> 574  (+2)
+    假接线  98 -> 96    (-2)
+    孤立    374 -> 375
+    模块数  1044 -> 1045
 
 ## 累积
 
-集成模块 69 个，覆盖 104 个源模块。
+集成模块 70 个，覆盖 106 个源模块。

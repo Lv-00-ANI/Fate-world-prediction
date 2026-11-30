@@ -31,7 +31,7 @@ Core.MonoConv,Core,32,2,1,真消费
 Core.NodupLemmas,Core,6,1,0,假接线
 Core.Ops,Core,22,6,3,真消费
 Core.OpsAlgebra,Core,26,2,1,真消费
-Core.Pointwise,Core,13,1,0,假接线
+Core.Pointwise,Core,13,2,1,真消费
 Core.Quote,Core,8,4,1,真消费
 Core.Rec,Core,3,2,1,真消费
 Core.Registry,Core,13,2,1,真消费
@@ -59,7 +59,7 @@ Error.AcceptsGeneral,Error,27,2,1,真消费
 Error.AdjudicationKUnified,Error,17,0,0,孤立
 Error.AICDataPath,Error,24,2,1,真消费
 Error.AttrAcceptable,Error,18,2,1,真消费
-Error.AudUnivLayer2,Error,11,1,0,假接线
+Error.AudUnivLayer2,Error,11,2,1,真消费
 Error.AudUnivLayer2b,Error,3,0,0,孤立
 Error.BlockLayerLowerBound,Error,7,0,0,孤立
 Error.BridgeNW,Error,39,2,1,真消费
@@ -216,6 +216,7 @@ Integration.OptimalityChainCapstone,Integration,4,0,0,孤立
 Integration.OptimalStopRevClosureCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PearlSigmaCapstone,Integration,4,0,0,孤立
+Integration.PointwiseUnivCapstone,Integration,6,0,0,孤立
 Integration.PolarSupportCapstone,Integration,4,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
 Integration.PredictChainCapstone,Integration,4,0,0,孤立
