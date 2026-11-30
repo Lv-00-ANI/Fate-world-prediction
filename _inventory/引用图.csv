@@ -15,7 +15,7 @@ Core.ClosureAll,Core,33,3,2,真消费
 Core.ClosureFirstPos,Core,25,3,1,真消费
 Core.ClosureFix,Core,25,3,2,真消费
 Core.ClosureMono,Core,11,3,2,真消费
-Core.ClosureStable,Core,7,1,0,假接线
+Core.ClosureStable,Core,7,2,1,真消费
 Core.ClosureStableFinal,Core,34,2,1,真消费
 Core.ClosureStableFinal2,Core,22,2,1,真消费
 Core.Core,Core,34,0,0,孤立
@@ -39,7 +39,7 @@ Core.RevClosure,Core,30,2,1,真消费
 Core.SampleBounds,Core,15,2,1,真消费
 Core.SetLemmas,Core,2,0,0,孤立
 Core.Subst,Core,7,3,2,真消费
-Core.SubstCorrect,Core,6,1,0,假接线
+Core.SubstCorrect,Core,6,2,1,真消费
 Core.Syntax,Core,9,9,5,真消费
 Core.Unified,Core,34,3,1,真消费
 Core.VerdictAlgebra,Core,76,2,1,真消费
@@ -124,7 +124,7 @@ Error.FitBoundaryN,Error,11,11,9,真消费
 Error.GaussMarkovScalar,Error,11,14,13,真消费
 Error.GaussMarkovScalarSymm,Error,5,0,0,孤立
 Error.GaussMarkovVector,Error,15,3,1,真消费
-Error.GridGeometry,Error,8,1,0,假接线
+Error.GridGeometry,Error,8,2,1,真消费
 Error.H3LowerBound,Error,14,0,0,孤立
 Error.H5AdjudicationK,Error,15,1,1,真消费
 Error.InfoCompleteness,Error,17,2,1,真消费
@@ -225,6 +225,7 @@ Integration.ParametricBinderCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PearlSigmaCapstone,Integration,4,0,0,孤立
 Integration.PeelCompactnessCapstone,Integration,4,0,0,孤立
+Integration.PlumbingLayerCapstone,Integration,3,0,0,孤立
 Integration.PointwiseUnivCapstone,Integration,6,0,0,孤立
 Integration.PolarSupportCapstone,Integration,4,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
