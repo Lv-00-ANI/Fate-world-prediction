@@ -239,6 +239,7 @@ Integration.T1KernelCapstone,Integration,3,0,0,孤立
 Integration.ThreeNodeRebaseCapstone,Integration,4,0,0,孤立
 Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
 Integration.TrajectoryPathCapstone,Integration,2,0,0,孤立
+Integration.TrajScanFCACapstone,Integration,4,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Integration.WorldModelAssemblyCapstone,Integration,3,0,0,孤立
@@ -407,7 +408,7 @@ Model.TrajGenArbitrary,Model,11,0,0,孤立
 Model.TrajGenDeterministic,Model,19,20,14,真消费
 Model.TrajGenMeasurable,Model,5,1,0,假接线
 Model.TrajGenMeasurableFull,Model,3,0,0,孤立
-Model.TrajGenScan,Model,15,1,0,假接线
+Model.TrajGenScan,Model,15,2,1,真消费
 Model.TrajGenStochastic,Model,18,2,2,真消费
 Model.TrajLawIsProb,Model,2,0,0,孤立
 Modeling.ArrowEquivA,Modeling,3,1,1,真消费
@@ -1019,7 +1020,7 @@ Rules.T112FCAConnection,Rules,12,1,1,真消费
 Rules.T112FCAPolar,Rules,7,3,1,真消费
 Rules.T112FCASpecific,Rules,112,1,1,真消费
 Rules.T112FCASpecific2,Rules,15,0,0,孤立
-Rules.T112FCATheorems,Rules,14,1,0,假接线
+Rules.T112FCATheorems,Rules,14,2,1,真消费
 Rules.T112PairProbe,Rules,8,1,0,假接线
 Rules.T112SecondQuotient,Rules,66,2,1,真消费
 Rules.T112UnaryClosure,Rules,9,2,2,真消费

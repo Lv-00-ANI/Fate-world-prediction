@@ -1,95 +1,92 @@
-集成：SigmaUnified + TopoFinal 进入证明链（第 68 个 capstone，覆盖 2 个源模块）
+集成：TrajGenScan + T112FCATheorems 进入证明链（第 69 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SigmaTopoCapstone.lean
+FateWorld/FateV2/Integration/TrajScanFCACapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.SigmaUnified（13 条真定理）—— sigma 的四来源与不可统合
-    Model.TopoFinal（12 条真定理）—— 无环 ⟹ 拓扑序存在
+    Model.TrajGenScan（12 条真定理）—— 扫描轨迹的规范性质
+    Rules.T112FCATheorems（12 条真定理）—— 单对象 FCA 的退化与不可逆
 
 ## 四条组合定理
 
-  sigma_four_sources_not_unifiable  四来源不能统一为单一判据
-  resolve_not_surjective            非负 + 映射不是满的
-  acyclic_gives_free_vertex         无环 ⟹ 存在自由顶点
-  acyclic_gives_topo_order          无环 ⟹ 存在拓扑序
+  fold_double_spec                    折叠的双重规范（末值 + 历史完整）
+  scan_is_map                         递归 → 映射 + 末元素对齐
+  upperpolar_antitone                 上极反单调（与下极单调成对）
+  single_object_degenerates_and_attrs_not_invertible  退化上界 + 不可逆反例
 
-## 核心一：四个 capstone 不能合并 —— 反例说了算
+## 核心一：折叠的两个分量都要规范
 
-模块里有四个 capstone（数据 / 域 / AIC / 信息增益），
-看起来像「同一个 sigma 的四种算法」。
+trajFold_spec 是合取：
+  1. 末值：(trajFold ... n).1 = trajGen ... n
+  2. 历史：(trajFold ... n).2.reverse = range (n+1) |>.map trajGen
 
-no_sigmaCriterion_eq_sigmaAIC_pointwise 否定这种看法：
-  存在剖面 W 使不存在 f 满足 ∀ γ, sigmaCriterion f = sigmaAIC W γ。
+折叠同时携带「当前值」与「历史列表」。
+只规范末值 ⟹ 不知历史是否完整；只规范历史 ⟹ 不知当前值是否正确。
+**两条合起来才是「折叠 = 扫描」的完整证明。**
 
-**即：sigma 的「来源」不是同一个量的不同算法，而是四类不同的量。**
-它们的**值**在边界处可能相同，但**函数形式不可统一**。
+注意第 2 项是 reverse 后的等式 ——
+因为折叠向后累积（新值加在头部），所以要反转才对上正序。
 
-这与第 65 轮 FitBoundaryLowerBoundConsumer 的「成败对照」是同一模式：
-正面的多个构造 + 一个**否定统合**的反例。
+## 核心二：递归 → 映射
 
-只看到四个 capstone ⟹ 以为可以合并成一个判据；
-加上反例 ⟹ 才知道必须按来源分别处理。
+trajScan_eq_map：trajScan ... T = (range (T+1)).map trajGen
 
-## 核心二：映射不是满的 —— 部分函数的诚实标记
+它把 trajScan（**递归定义**）化成**列表映射** ——
+于是关于 trajScan 的所有问题都可以用 List 的既有引理处理。
 
-sourceOfAIC_zero_is_unknown_route：在误差为零处，
-resolveSigma **无法**给出 estimated 分支，必须退回 unknown。
+**«递归 → 映射» 是函数式编程中最重要的等式之一：**
+递归适合证明，映射适合复用既有引理。两者等价才有两种证明途径。
 
-若映射是满的，下游不必处理 unknown；而本定理说明**必须处理** ——
-否则会**静默出错**。
+trajScan_last 补充端点：列表末元素恰是第 T 步（映射保持次序的具体化）。
 
-这与第 172 轮 Quote 的「部分保真」、第 176 轮 EdgeCases 的「口径陷阱」
-是同一类：**诚实地标出「这里可能失败」，而不是让失败静默发生。**
+## 核心三：不可逆性的第三个实例
 
-## 核心三：局部归纳步 + 全局结论
+fca_object_not_determined_by_attrs：
+存在 g ≠ g' 使 polarUp {g} = polarUp {g'}。
+**即：从属性无法反推对象（FCA 的「对象 → 属性」映射非单射）。**
 
-exists_free_in_of_acyclic（局部）：无环 + 非空 ⟹ 存在**一个**自由顶点
-exists_topo_order_of_cover（全局）：无环 + 覆盖 ⟹ 存在**完整**拓扑序
+这正是本项目的「不可逆性」主题的第三个方向：
+  第 171 轮 Quote：编码**不**保 Support（部分保真）
+  第 183 轮 Sigma：来源**不**可统一（四类量）
+  **本轮**：对象**不**由属性决定（映射非单射）
 
-前者是拓扑序算法的**归纳步合法性**：只要还无环且非空，总有自由顶点可取 ——
-否则算法会卡住。
+三者方向互补，共同刻画「哪些方向真的可逆」。
 
-证明技巧：用 decFather（可判定的「有父亲」）做 cases：
-  所有顶点都有父亲 ⟹ 与无环矛盾（not_all_parent_in）
-  否则某个顶点没有父亲 ⟹ 自由顶点（flip_not_forall）
+single_object_at_most_two 是**量的退化**：
+单对象 ⟹ 每个概念的 extent 只能是 ∅ 或 univ
+⟹ 三个概念中至少两个 extent 相同 ⟹ 概念相等（extent_injective）。
 
-**decFather 的存在使「存在自由顶点」这个存在性命题可被 cases 处理** ——
-这是把存在性化为可判定的标准技巧。
+**即：退化的小宇宙只能产生退化的概念格。**
 
-两者缺一不可：只有局部 ⟹ 不知算法能否走完；
-只有全局 ⟹ 不知为何存在。**给出两者才是构造性存在证明。**
+两者层次不同：前者关于**规模**（至多 2 元），后者关于**可逆性**（非单射）。
 
 ## 两个模块的共同点
 
-    SigmaUnified:  四个来源能否统一？  **不能**（反例）
-    TopoFinal:     拓扑序是否存在？    **存在**（构造）
+    TrajGenScan:      构造性等价（递归 = 映射）的完整规范
+    T112FCATheorems:  不可逆性的精确边界
 
-**«反例证不能 + 构造证能» 是本项目的双向论证标准。**
+**证明「能做什么」与「不能做什么」同等重要。**
 
-## 过程中的三次迭代
+## 过程中的两次迭代
 
-1. SigmaUnified 命名空间未 open
-2. resolveSigma 在 FateV2.Error.SigmaFromDomain（不是 SigmaUnified）
-3. 源定理的前提分散（hpos 等），需逐条读签名
-
-**教训**：同一逻辑主题的定理可能分散在多个命名空间（SigmaUnified 与
-SigmaFromDomain），必须逐个 open。
+single_object_at_most_two 在 FateV2.Rules.ThmA；
+KNoAttr 与 fca_object_not_determined_by_attrs 在 FateV2.Rules.ThmD。
+同一文件内的定理分散在多个子命名空间（ThmA/B/C/D/E），需逐个 open。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=68 / olean=68（全部编译）
+    集成模块 lean=69 / olean=69（全部编译，本轮文件 38744 字节）
 
 ## 引用图变化
 
-    真消费  568 -> 570  (+2)
-    假接线  102 -> 100  (-2)   ← **突破 100 大关**
-    孤立    372 -> 373
-    模块数  1042 -> 1043
+    真消费  570 -> 572  (+2)
+    假接线  100 -> 98   (-2)
+    孤立    373 -> 374
+    模块数  1043 -> 1044
 
 ## 累积
 
-集成模块 68 个，覆盖 102 个源模块。
+集成模块 69 个，覆盖 104 个源模块。
