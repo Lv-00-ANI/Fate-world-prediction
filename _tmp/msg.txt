@@ -1,89 +1,88 @@
-集成：SumMulSepFull + BridgeStrategy5FiberBijection 进入证明链（第 82 个 capstone，覆盖 2 个源模块）
+集成：NLegAssembly + T1A1 + ViewThreeCounterfactual（第 83 个 capstone，覆盖 3 个源模块）
 
-## 新增
+## 第 200 轮 / 三模块
 
-FateWorld/FateV2/Integration/SumMulFiberCapstone.lean
+一次覆盖三个 0-stub 模块：
+    Predict.NLegAssembly（7 条真定理）—— 联合核与三分法
+    Predict.T1A1（7 条真定理）—— dSep 的边界（含重要发现）
+    Predict.ViewThreeCounterfactual（7 条真定理）—— 反事实下降的充要条件
 
-一次覆盖两个 0-stub 模块：
-    Modeling.SumMulSepFull（7 条真定理）—— X/Y 分裂的双射与求和分离
-    Predict.BridgeStrategy5FiberBijection（7 条真定理）—— mass 纤维化与局部性
+## 本轮最重要的发现：源文件自己登记了一个「名不副实」的定理
 
-## 四条组合定理
+T1A1 的 dSep_markov_implies_condMul 在**源文件注释里被作者自己否定**，
+并给出两处硬伤：
 
-  splitting_bijection_both_directions   左逆 + 右逆（前提不同）
-  sum_factorizes_over_splitting         求和分离成两个乘积
-  mass_fiber_expansion_and_gluez        纤维展开 + gluez 左侧一致
-  mass_is_local                         局部性（只需 S ∩ A 上一致）
+1. `_hSep` 是**哑参数** —— 名字带下划线，证明体从未提及它（真空前件）
+2. 它**连前件都不是** —— `chainDAG.dSep {0} {2} {1}` 是**闭命题**
+   （不含自由变量），闭的真命题**不作为参数也存在**，可被就地构造
 
-## 核心一：双射的两个方向，前提不同
+**即：那个参数「既没被使用、又不可能为假」，纯粹是签名装饰。**
 
-fromV_toV（左逆）：需要 hdisj + hY
-toV_fromV（右逆）：**只**需要 hY，**不需要** hdisj
+我的 capstone 用**真实反例**给出决定性证据：
+dsep_does_not_imply_markov：∃ G p, G.dSep {0} {2} {1} ∧ ¬ CondMul p
+⟹ **dSep 绝不蕴含 CondMul。**
 
-**它们证的是不同的事**：
-  左逆：fromV **满射**到 X → α × Y → α（覆盖全部对）
-  右逆：fromV **单射**（信息不丢）
-只有左逆 ⟹ 不知是否丢信息；只有右逆 ⟹ 不知是否覆盖全对。
+**«签名里出现的假设未必被使用» 是形式化代码审读的关键眼力。**
 
-**为什么右逆不需要不交性**：toV 在 v ∈ X 取 a v、否则取 b v；
-fromV 分别取 X 与 Y 部分。只要能覆盖（hY），往返就成立；
-而左逆需要 (a,b) 分量类型正确，故需 X ∩ Y = ∅。
+这与第 172 轮 LawRuleIR「部分保真」、第 186 轮 InvarianceContentful「内容化」
+同属本项目的诚实登记传统：**作者主动指出旧定理的缺陷，而不是等人发现。**
 
-**«两个方向的前提可以不同» 是本轮值得记录的细节。**
+## 其余三条组合定理
 
-## 核心二：求和分离依赖「各自的读集」
+joint_kernel_and_injectivity   联合核 = 各腿核的交（交 ⟹ 腿越多分辨力越强）
+joint_three_cases             三分法：恒定 / 内射 / **中间**恰有一个成立
+dsep_antitone_in_edges        子图保持 dSep（边越少越容易分离）
+cf_descent_criterion_and_failure  反事实下降的**充要**条件
+augbridge_always_supports      augBridge 必然支撑（把约束编码进桥）
 
-sum_mul_sep_final：f 只读 X、g 只读 Y ⟹ ∑ f·g 分离成两个乘积。
+## 核心二：三分法 —— 不要以为只有两个极端
 
-右侧用 Classical.arbitrary（另一分量取任意值）——
-因为 f **不读** Y，取什么值都不影响 f。
-**这正是「只读」前提的用途。**
+通常想问「joint 是否内射」（二分）。但实际有三种：恒定、内射、**中间**。
+**«中间情形存在» 说明「内射」不是「非恒定」。**
 
-## 核心三：mass 的局部性 —— 约束取交集
+这与第 195 轮 equiv1_not_mono 的教训同类。
 
-mass_eq_fiber_sum：mass S f x = ∑_{w : agreeOn S w x} f w
-**把加权求和化成纤维求和，是让 mass 可计算的关键一步**（可用 sum_bij）。
+## 核心三：充要条件 vs 充分条件
 
-mass_local_of_reads：Reads f A 且 x y 在 **S ∩ A** 上一致 ⟹ mass S f x = mass S f y
+supports_cf_iff 给的是**充要**条件（下降 ⟺ 类内相等）。
+第 193 轮 qdetermined_gives_welldefined 只给**充分**条件（依赖集 ⊆ Q）。
 
-**为什么「S ∩ A」就够**：
-  mass 对所有在 **S** 上一致的 w 求和；
-  但 f w 只依赖 w 在 **A** 上的值。
-  ⟹ 只需 x y 在 **S ∩ A** 上一致（交集同时满足两个约束）。
+**«充分条件便于使用，充要条件便于判断»** ——
+后者**解释了前者为何成立**（类内相等才是本质）。
 
-**«约束的交集» 是局部性定理的标准形式**（与第 178 轮 DSpeparation 的
-「两集合共享 1」结构相似）—— **两个限制叠加成交集，不是并集**。
+## 核心四：把约束编码进结构
 
-## 两个模块的共同点：分解总需要覆盖条件
+augBridge **显式包含 Obs**（写进桥的定义）⟹ 类内相等自动成立 ⟹ 下降必然可行。
+而归一化的 induceBridge **不**支撑（反例：桥太粗则无法分辨任何东西）。
 
-    SumMulSepFull:  V = X ⊔ Y 的结构分解，需 hY（覆盖）
-    BridgeStrategy5: 求和 = 纤维求和的计算分解，需 Reads f A
+**«把约束编码进结构» 是强力的构造手法，
+但也说明该结果是构造出来的，不是自动的。**
 
-**«分解总是需要覆盖条件» 是本项目的反复主题**
-（第 187 轮 Compactness 的覆盖、第 189 轮 TopoFinal 的覆盖）。
+## 六次自我约束（本轮两次）
 
-## 过程中的一次失败
+初版我给 T1A1 部分写了
+`dSepMarkov → True` 与 `h : G.dSep ... : True := trivial` —— **两处语义空洞**。
 
-gluez_agree_left 的 A 是**隐式参数**，我用位置参数传入导致类型错位。
-修法：用**具名参数** gluez_agree_left (A := A) a y。
+发现后**先读源文件真实签名**（并因此发现上述「名不副实」的重要事实），
+再按真实签名重写为 dsep_does_not_imply_markov 与 dsep_antitone_in_edges。
 
-**教训**：源文件里 {A : Finset V}（花括号）意味着 A 隐式；
-显式传入时必须用具名形式 (A := A)，否则会整体错位一个参数位。
+**这次空洞反而促成了一个真实发现** ——
+因为要读真实签名，才注意到源注释里的自我否定。
+**«占位符不仅制造空洞，还会让人错过真正的内容»。**
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=82 / olean=82（本轮文件 48928 字节）
+    集成模块 lean=83 / olean=83（本轮文件 47408 字节）
 
 ## 引用图变化
 
-    真消费  596 -> 598  (+2)
-    假接线  74 -> 72    (-2)
-    孤立    386 -> 387
-    模块数  1056 -> 1057
-    假接线占比 7% -> 6%
+    真消费  598 -> 601  (+3)
+    假接线  72 -> 69    (-3)
+    孤立    387 -> 388
+    模块数  1057 -> 1058
 
 ## 累积
 
-集成模块 82 个，覆盖 130 个源模块。
+集成模块 83 个，覆盖 133 个源模块。

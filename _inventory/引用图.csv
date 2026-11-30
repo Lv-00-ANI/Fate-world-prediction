@@ -253,6 +253,7 @@ Integration.ThreeNodeRebaseCapstone,Integration,4,0,0,孤立
 Integration.ThreeViewsCapstone,Integration,3,0,0,孤立
 Integration.TrajectoryPathCapstone,Integration,2,0,0,孤立
 Integration.TrajScanFCACapstone,Integration,4,0,0,孤立
+Integration.TriplePredictCapstone,Integration,6,0,0,孤立
 Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Integration.WorldModelAssemblyCapstone,Integration,3,0,0,孤立
@@ -734,7 +735,7 @@ Predict.MassSdiffConst,Predict,2,4,0,假接线
 Predict.MiddleZoneDichotomy,Predict,13,4,2,真消费
 Predict.MinimalLegSet,Predict,6,0,0,孤立
 Predict.MinimalSufficient,Predict,16,3,1,真消费
-Predict.NLegAssembly,Predict,8,1,0,假接线
+Predict.NLegAssembly,Predict,8,2,1,真消费
 Predict.NoCoverCondIndepPlan,Predict,0,1,0,假接线
 Predict.NoDescendantWitness,Predict,4,3,1,真消费
 Predict.NonDescendantsMem,Predict,3,2,1,真消费
@@ -827,7 +828,7 @@ Predict.Strategy9TopoLayerTruncation,Predict,18,0,0,孤立
 Predict.SubFibCard,Predict,2,1,1,真消费
 Predict.SubMassFoundations,Predict,2,1,0,假接线
 Predict.SubMassPlan,Predict,0,1,0,假接线
-Predict.T1A1,Predict,12,1,0,假接线
+Predict.T1A1,Predict,12,2,1,真消费
 Predict.T1A1Graphs,Predict,30,1,1,真消费
 Predict.T1A2,Predict,18,12,11,真消费
 Predict.T1A2Bridge,Predict,7,0,0,孤立
@@ -908,7 +909,7 @@ Predict.View6FactorSupportConsumer,Predict,10,0,0,孤立
 Predict.View6ZoneCut,Predict,19,0,0,孤立
 Predict.ViewOneCounterfactual,Predict,12,1,0,假接线
 Predict.ViewTenThreeBlock,Predict,14,0,0,孤立
-Predict.ViewThreeCounterfactual,Predict,11,1,0,假接线
+Predict.ViewThreeCounterfactual,Predict,11,2,1,真消费
 Predict.WiringBackdoor,Predict,48,1,1,真消费
 Predict.WiringBackdoorConsumer,Predict,15,0,0,孤立
 Predict.WiringBackdoorFixed,Predict,40,6,4,真消费
