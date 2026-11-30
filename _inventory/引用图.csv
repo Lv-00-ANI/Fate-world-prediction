@@ -161,7 +161,7 @@ Error.SigmaGammaFromData,Error,13,2,1,真消费
 Error.SigmaLandscape,Error,27,4,3,真消费
 Error.SigmaProvider,Error,1,2,0,假接线
 Error.SigmaToVerdict,Error,19,4,1,真消费
-Error.SigmaUnified,Error,17,1,0,假接线
+Error.SigmaUnified,Error,17,2,1,真消费
 Error.SteadyErrEstimate,Error,16,5,4,真消费
 Error.SupportBound,Error,18,2,1,真消费
 Error.TightCells,Error,17,2,1,真消费
@@ -230,6 +230,7 @@ Integration.SepGateCapstone,Integration,5,0,0,孤立
 Integration.ShellGaussCapstone,Integration,5,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
+Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.SupportCacheCapstone,Integration,4,0,0,孤立
@@ -400,7 +401,7 @@ Model.ThetaStabilityMetric,Model,6,0,0,孤立
 Model.Time,Model,4,3,1,真消费
 Model.TopoAssembly,Model,30,2,1,真消费
 Model.TopoExists,Model,32,3,2,真消费
-Model.TopoFinal,Model,13,1,0,假接线
+Model.TopoFinal,Model,13,2,1,真消费
 Model.TopoGeneral,Model,38,3,1,真消费
 Model.TrajGenArbitrary,Model,11,0,0,孤立
 Model.TrajGenDeterministic,Model,19,20,14,真消费

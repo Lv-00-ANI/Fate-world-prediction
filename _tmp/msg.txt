@@ -1,78 +1,95 @@
-集成：ErrBandLinkConsumer + PredictZero 进入证明链（第 67 个 capstone，覆盖 2 个源模块）
+集成：SigmaUnified + TopoFinal 进入证明链（第 68 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/BandLinkAxiomCapstone.lean
+FateWorld/FateV2/Integration/SigmaTopoCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.ErrBandLinkConsumer（13 条真定理）—— 得分/损失/对数三重等价
-    Predict.PredictZero（14 条真定理）—— 公理审计层
+    Error.SigmaUnified（13 条真定理）—— sigma 的四来源与不可统合
+    Model.TopoFinal（12 条真定理）—— 无环 ⟹ 拓扑序存在
 
-## 五条组合定理
+## 四条组合定理
 
-  score_zero_iff_canonical     得分零 ⟺ 判据合格（得分层 <-> 判据层）
-  bandloss_zero_iff_log        带损失零 ⟺ 对数判据（可微层 <-> 无量纲层）
-  center_is_valid              中心合格 + 损失零 + 几何中心（带非空的确认）
-  axiom_layers_audited         公理依赖的分层审计（R 层 / Fin 层）
-  intervention_prefix_irrelevant  干预在时间前缀上不影响结果
+  sigma_four_sources_not_unifiable  四来源不能统一为单一判据
+  resolve_not_surjective            非负 + 映射不是满的
+  acyclic_gives_free_vertex         无环 ⟹ 存在自由顶点
+  acyclic_gives_topo_order          无环 ⟹ 存在拓扑序
 
-## 核心一：判定的三种面孔
+## 核心一：四个 capstone 不能合并 —— 反例说了算
 
-得分（scoreOfTrack）：面向**选择**（比较哪个场景更好）
-带损失（bandLoss）：面向**优化**（可微、可 linarith）
-对数判据（|log(ε/σ)| ≤ log 2）：面向**无量纲比较**
+模块里有四个 capstone（数据 / 域 / AIC / 信息增益），
+看起来像「同一个 sigma 的四种算法」。
 
-score_zero_iff_canonical 把「选择」与「合格」接起来：
-**得分为零恰好等价于合格**，于是「选得分最低的」与「选合格的」
-是同一件事 —— 这是得分被设计成这样的理由。
+no_sigmaCriterion_eq_sigmaAIC_pointwise 否定这种看法：
+  存在剖面 W 使不存在 f 满足 ∀ γ, sigmaCriterion f = sigmaAIC W γ。
 
-center_is_valid 看似平凡但重要：**若中心不合格，带就是空的**，
-判定系统失效。它确认了判定系统非退化。
+**即：sigma 的「来源」不是同一个量的不同算法，而是四类不同的量。**
+它们的**值**在边界处可能相同，但**函数形式不可统一**。
 
-## 核心二：公理审计的价值在「测量方法」而非定理内容
+这与第 65 轮 FitBoundaryLowerBoundConsumer 的「成败对照」是同一模式：
+正面的多个构造 + 一个**否定统合**的反例。
 
-real_layer_mul_one / real_layer_zero_add / real_layer_half_add：
-c * 1 = c、0 + c = c、1/2 + 1/2 = 1 —— 看起来极其平凡。
+只看到四个 capstone ⟹ 以为可以合并成一个判据；
+加上反例 ⟹ 才知道必须按来源分别处理。
 
-源文件注释：
-  > 1/2 + 1/2 = 1（只 norm_num，不碰任何 Finset）：实测**三公理**。
-  > ⟹ norm_num 不是可选的坑，**R 的数值运算本身就是根因**。
+## 核心二：映射不是满的 —— 部分函数的诚实标记
 
-即：这些定理被用来**定位**经典公理依赖的来源。
-通过逐层审计（R 层、Finset 层、Fin 层），确定哪些层引入了三公理。
+sourceOfAIC_zero_is_unknown_route：在误差为零处，
+resolveSigma **无法**给出 estimated 分支，必须退回 unknown。
 
-**这不是笼统声称「我们不用经典公理」，而是逐层测量，
-找到确实需要的层 —— 是「最小化公理依赖」的实证方法。**
+若映射是满的，下游不必处理 unknown；而本定理说明**必须处理** ——
+否则会**静默出错**。
 
-这个对比在模块内部也成立：
-intervention_prefix_irrelevant（结构性定理）**只在一般类型上进行**，
-不需要 R 的运算 —— 与同一模块的数值验算对公理的依赖**完全不同**。
+这与第 172 轮 Quote 的「部分保真」、第 176 轮 EdgeCases 的「口径陷阱」
+是同一类：**诚实地标出「这里可能失败」，而不是让失败静默发生。**
 
-只看到「整个模块用了三公理」会过度悲观；分层后才知道哪部分真的需要。
+## 核心三：局部归纳步 + 全局结论
 
-## 过程中的两次迭代
+exists_free_in_of_acyclic（局部）：无环 + 非空 ⟹ 存在**一个**自由顶点
+exists_topo_order_of_cover（全局）：无环 + 覆盖 ⟹ 存在**完整**拓扑序
 
-ex_bandLoss_zero_iff_log_criterion / center_is_accepted_and_zero_loss
-在嵌套命名空间 FateV2.Error.ErrBandLinkConsumer.R49 内，
-需要单独 open。
+前者是拓扑序算法的**归纳步合法性**：只要还无环且非空，总有自由顶点可取 ——
+否则算法会卡住。
 
-**另注**：一条 olean 检查出现假阴性（Test-Path 报 False 但文件存在且
-大小为 40568 字节）。复核后确认 Integration 目录 67 个 lean / 67 个 olean
-全部编译。**这说明验收脚本的 Test-Path 需要配合文件大小复核**。
+证明技巧：用 decFather（可判定的「有父亲」）做 cases：
+  所有顶点都有父亲 ⟹ 与无环矛盾（not_all_parent_in）
+  否则某个顶点没有父亲 ⟹ 自由顶点（flip_not_forall）
+
+**decFather 的存在使「存在自由顶点」这个存在性命题可被 cases 处理** ——
+这是把存在性化为可判定的标准技巧。
+
+两者缺一不可：只有局部 ⟹ 不知算法能否走完；
+只有全局 ⟹ 不知为何存在。**给出两者才是构造性存在证明。**
+
+## 两个模块的共同点
+
+    SigmaUnified:  四个来源能否统一？  **不能**（反例）
+    TopoFinal:     拓扑序是否存在？    **存在**（构造）
+
+**«反例证不能 + 构造证能» 是本项目的双向论证标准。**
+
+## 过程中的三次迭代
+
+1. SigmaUnified 命名空间未 open
+2. resolveSigma 在 FateV2.Error.SigmaFromDomain（不是 SigmaUnified）
+3. 源定理的前提分散（hpos 等），需逐条读签名
+
+**教训**：同一逻辑主题的定理可能分散在多个命名空间（SigmaUnified 与
+SigmaFromDomain），必须逐个 open。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    olean = True（复核：67/67；Build completed successfully, 8695 jobs）
+    集成模块 lean=68 / olean=68（全部编译）
 
 ## 引用图变化
 
-    真消费  566 -> 568  (+2)
-    假接线  104 -> 102  (-2)
-    孤立    371 -> 372
-    模块数  1041 -> 1042
+    真消费  568 -> 570  (+2)
+    假接线  102 -> 100  (-2)   ← **突破 100 大关**
+    孤立    372 -> 373
+    模块数  1042 -> 1043
 
 ## 累积
 
-集成模块 67 个，覆盖 100 个源模块。
+集成模块 68 个，覆盖 102 个源模块。
