@@ -1,100 +1,100 @@
-集成：LipschitzTransfer + InvalidateClosureAll 进入证明链（第 79 个 capstone，覆盖 2 个源模块）
+集成：SigmaFeasible + ConcreteBridgeQuant 进入证明链（第 80 个 capstone，覆盖 2 个源模块）
+
+## 里程碑
+
+集成模块总数达 **80**，覆盖 **126 个源模块**。
+假接线从最初的 351 降至 **76**，真消费从 319 升至 **594**。
 
 ## 新增
 
-FateWorld/FateV2/Integration/LipschitzClosureCapstone.lean
+FateWorld/FateV2/Integration/SigmaFeasibleBridgeCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.LipschitzTransfer（8 条真定理）—— 误差界传递 + 阶跃函数阻断
-    Core.InvalidateClosureAll（8 条真定理）—— 失效键可达原键
+    Error.SigmaFeasible（8 条真定理）—— sigma 可行集恰为非负
+    Predict.ConcreteBridgeQuant（8 条真定理）—— 签名单调但等价类不单调
 
-## 三条组合定理
+## 四条组合定理
 
-  lipschitz_transfer_sufficient       充分条件（档数必须足够）
-  step_blocks_transfer               阶跃函数阻断（两条不可能性）
-  invalidate_reaches_original_and_transfer  可达 + 替换
+  feasible_set_is_exactly_nonneg   可行集 = Set.Ici 0（集相等）
+  uniqueness_and_surjectivity      唯一性 + 满性
+  signatures_monotone_but_equiv_not  观测单调但 Equiv1 不单调
+  quotient_card_fixed_bound        等价类数的固定上界
 
-## 核心一：正定理 + 两条不可能性（本项目最强的论证形态）
+## 核心一：「范围 + 唯一性 + 满性」= 概念被完全刻画
 
-cell_error_le_of_lipschitz 是**充分条件**：
-  0 ≤ L、|f x - f y| ≤ L|x-y|、w ≤ s/n、**L·(s/n) ≤ σ** ⟹ 误差 ≤ σ
-其中 L·(s/n) ≤ σ 等价于 **s/σ ≤ n**，即**档数必须足够大**。
+feasible_set_eq_nonneg：{σ | ∃ W, HasFitBoundary W σ} = Set.Ici 0
 
-源文件明确：「这就是 §11.2 左端 s/σ ≤ n 的来历，
-也说明它**只在 Lipschitz 假设下**有意义。」
+**注意这是集相等（=），不是单向包含**：
+  方向一：有边界 ⟹ σ ≥ 0
+  方向二：任何 σ > 0 都可实现（用 profConst 常数剖面**构造**）
 
-**而「只在 Lipschitz 下有意义」不是声称，是被证明的**：
-  step_not_lipschitz：对**任意 L**，存在 x y 使 L·|x-y| < |step diff|
-  no_uniform_decay：对**任意 v**，存在 x ∈ [0,1] 使 |step diff| ≥ 1/2
+若只有「可行 ⟹ 非负」，读者会以为可行集是 [0,∞) 的**子集**。
+= 说明恰好是整个非负半轴 —— **没有遗漏任何非负值**。
 
-**两条合起来才是完整否定**：
-  局部：不存在 Lipschitz 常数 ⟹ 桥梁断
-  全局：细化无助于减小误差 ⟹ 即使放弃 Lipschitz，**近似也不行**
+三者合起来是完整刻画：
+  范围（可行 ⟺ 非负）+ 唯一性（同剖面 σ 唯一）+ 满性（每个正的都可达）
 
-这与第 65、179 轮的「前件必要性」同族，但**更强**：
-那里的反例只破坏一条结论，这里破坏**两条**。
+**演进链**：
+  第 165 轮问唯一性 → 第 188 轮问是否等于可计算量 → **第 195 轮问可行集范围**
 
-## 核心二：WidthCell 是假设，不是定理
+## 核心二：观测变大 ⟹ 等价类变**细**（方向陷阱）
 
-源文件明确：「几何模块给出的是胞腔宽度 **≥** s/n 的下界；
-要把宽度变成误差界，需要的恰恰是**上界**，故此处单列。」
+signature_mono_of_step_subset：step ⊆ step' ⟹ ObsInt 单调
+equiv1_not_mono：存在 step ⊆ step' 与 s t 使
+  Equiv1 step' s t 成立 **但** Equiv1 step s t **不**成立
 
-**即：w ≤ s/n 是建模假设，不是从几何模块导出的。**
-这提醒读者不要把 WidthCell 当成既有结论。
+**初看很自然：「step 变大，Equiv1 也该变大」（观测更多了）。
+但事实相反**：
 
-## 核心三：「薄」与「空洞」的区分（判定标准需细化）
+Equiv1 基于**观测等价**定义，观测**变大**意味着**更容易区分** ——
+于是原本等价的 s t 可能**变得不等价**。
 
-mem_closureAll_transfer：aL = bL ⟹ (x ∈ closureAll g n aL → x ∈ ... bL)
-证明是 Eq.rec（即 hL ▸），**几乎没有数学内容**。
+**即：Equiv1 对 step 至多是反单调的。**
 
-但它是**正确的替换引理**，下游要用它做 rw。
+这正是第 168 轮 DSeparation「阻断单调 + 分离反单调」的同类现象：
+**底层关系单调，导出的等价/分离关系反单调。**
 
-**区分「薄」与「空洞」很重要**：
-  空洞（True）：去掉后什么也不损失
-  薄（本定理）：内容少，但**不可省略**（可被引用）
+⚠ 若只看第一条，会得出**相反**结论。
+**«观测变大 ⟹ 区分更细 ⟹ 等价类变细» 必须被显式指出。**
 
-**第 192/193 轮的判定标准在此需细化**：
-「去掉证明后是否还有信息」判**空洞**；
-而「薄」定理的信息**就是它本身可被引用**。
+## 核心三：界固定而划分可变
 
-## 核心四：失效传播的方向正确性
+equiv1_quot_card_le_pow：类数 ≤ |Action → Set Resp|
 
-invalidate_keys_in_closureAll：
-∀ d ∈ invalidate g k bk, k ∈ closureAll g 2 [d.key]
+Equiv1 由 fullSignature 的核定义，故类数 ≤ 签名的可能取值数。
+**即：等价类计数由签名的类型界定，与 step 的具体内容无关。**
 
-每个被失效的声明，其键能在**深度 2** 内到达原键 k。
-invalidate 只传播**一层**，而 closureAll g 2 覆盖**两层** ——
-所以这条说明「原键仍在被失效者的可达范围内」。
-
-与第 167 轮 RevClosure（问「谁依赖我」）互补：
-那里关于**依赖图方向**，这里关于**传播后的可达性**。
+随 equiv1_not_mono 一起看：**界固定，但具体划分可随 step 变化**。
+两者不矛盾 —— 这是「定量上界」与「定性行为」分离的标准例子。
 
 ## 两个模块的共同点
 
-    LipschitzTransfer:     传递**误差界**，桥梁 = Lipschitz 常数
-    InvalidateClosureAll:  传递**闭包成员**，桥梁 = 依赖边
+    SigmaFeasible:        能给出等式的给等式（集相等）
+    ConcreteBridgeQuant:  只能给方向的必须配反例
 
-**«传递通常需要桥，而桥不一定存在» 是本项目反复出现的洞察**
-（前者明确证明桥可断，后者证明桥一定通）。
+**«能给出等式的给等式，只能给方向的必须配反例» 是本项目的标准。**
 
-## 过程中的一次注意
+## 过程中的一次失败
 
-cell_error_le_of_lipschitz 的 n 是 **autoImplicit**（源文件未声明），
-我的定理需显式声明 (n : ℕ) 才能传入。
+SCM / Action / Resp 是**变量**（源文件 variable 声明），
+我在定理里当成**类型名**用，需补 variable {SCM : Type u} 等声明。
+
+**教训**：源文件顶部的 `variable {SCM : Type u}` 意味着 SCM 是**类型变量**
+而非具体类型，集成层的定理必须同样声明它。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=79 / olean=79（本轮文件 44248 字节）
+    集成模块 lean=80 / olean=80（本轮文件 36904 字节）
 
 ## 引用图变化
 
-    真消费  590 -> 592  (+2)
-    假接线  80 -> 78    (-2)
-    孤立    383 -> 384
-    模块数  1053 -> 1054
+    真消费  592 -> 594  (+2)
+    假接线  78 -> 76    (-2)
+    孤立    384 -> 385
+    模块数  1054 -> 1055
 
 ## 累积
 
-集成模块 79 个，覆盖 124 个源模块。
+集成模块 80 个，覆盖 126 个源模块。

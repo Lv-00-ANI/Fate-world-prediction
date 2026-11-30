@@ -153,7 +153,7 @@ Error.ScoreK,Error,7,9,8,真消费
 Error.ShellEscrow,Error,14,0,0,孤立
 Error.SigmaDataDependence,Error,6,1,0,假接线
 Error.SigmaEstimation,Error,16,9,8,真消费
-Error.SigmaFeasible,Error,9,1,0,假接线
+Error.SigmaFeasible,Error,9,2,1,真消费
 Error.SigmaFromAIC,Error,32,5,4,真消费
 Error.SigmaFromDomain,Error,16,7,5,真消费
 Error.SigmaFromInfoGain,Error,19,2,1,真消费
@@ -237,6 +237,7 @@ Integration.ScoreKBatch1,Integration,3,0,0,孤立
 Integration.SemigraphoidCapstone,Integration,3,0,0,孤立
 Integration.SepGateCapstone,Integration,5,0,0,孤立
 Integration.ShellGaussCapstone,Integration,5,0,0,孤立
+Integration.SigmaFeasibleBridgeCapstone,Integration,4,0,0,孤立
 Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
@@ -607,7 +608,7 @@ Predict.CliqueSideSeparable,Predict,16,6,2,真消费
 Predict.ColliderDAGValues,Predict,1,1,0,假接线
 Predict.ColliderPValues,Predict,3,1,1,真消费
 Predict.ConcreteBridge,Predict,14,1,1,真消费
-Predict.ConcreteBridgeQuant,Predict,9,1,0,假接线
+Predict.ConcreteBridgeQuant,Predict,9,2,1,真消费
 Predict.CondIndep2,Predict,46,1,1,真消费
 Predict.CondMassTower,Predict,29,2,1,真消费
 Predict.CondMI,Predict,20,0,0,孤立
