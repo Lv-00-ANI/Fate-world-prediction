@@ -1,94 +1,91 @@
-集成：BackdoorPremisesCheck + Intervene 进入证明链（第 74 个 capstone，覆盖 2 个源模块）
+集成：T112Candidates + Classical.Analysis 进入证明链（第 75 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/BackdoorInterveneCapstone.lean
+FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Loop.BackdoorPremisesCheck（10 条真定理）—— 后门前件的可达性
-    Predict.Intervene（10 条真定理）—— doModel 的代数律与反例
+    Rules.T112Candidates（10 条真定理）—— 双极幂等与闭包格
+    Classical.Analysis（9 条真定理）—— 公理代价登记与未完成项
 
 ## 四条组合定理
 
-  hsep_is_nonvacuous           hsep 有真有假（非空洞）
-  unconditional_interface      端到端无条件接口（前件已被实例化）
-  do_algebra                   无视父节点 + 幂等
-  do_differs_from_observe_concretely  do ≠ 观测（反例）
-  nonvacuity_discipline        两类空洞排除的并列总结
+  bipolar_idempotence_any_relation      双极幂等（对任意关系）
+  bipolar_idem_fca_version              同一证明项的 FCA 命名
+  closure_fixpoint_and_lattice          闭集成格 + Extent 刻画
+  carrier_cost_is_exactly_three         代价长度恰为 3 + ⊆ 经典外壳
+  constructive_real_status_is_contentful 构造性实数当前不可用
 
-## 核心一：前件非空洞的最强证据是「有真也有假」
+## 核心一：同一证明项，两个命名
 
-很多定理带前件（如 hsep），但从不验证前件可满足 ——
-那样的定理在逻辑上**空洞**（前件永假则命题平凡真）。
+bipolar_idem_any_relation：upperPolar r (lowerPolar r (upperPolar r s)) = upperPolar r s
+（对**任意**二元关系 r）。
 
-给出**满足的例子**已排除「恒假」；
-但同时给出**不满足的例子**，才排除「**恒真**」——
-而「前件恒真」同样会使定理**无内容**（结论永远被前提覆盖）。
+源文件明确说它与 FCA 命名版是「同一证明项（rfl 级替换）」。
 
-**«前件有真也有假» 是「非空洞」的最强证据。**
+**这说明这条双极幂等不依赖 FCA 的任何特殊结构 ——
+它是纯粹的 Galois 连接代数。**
 
-这与第 186 轮 InvarianceContentful 的「内容化 + 假变体」是同一模式。
+**把同一条用两个命名各录一遍，是「可发现性」上的投入**：
+搜 polarUp 的人与搜 upperPolar 的人都能找到它。
+**«同一证明项，多个命名» 是一种低成本的 API 友好性投资。**
 
-## 核心二：把前件实例化即得无条件结论
+逻辑链：双极幂等 ⟹ 闭包幂等 ⟹ Extent 就是不动点 ⟹ 不动点集构成格。
+**FCA 的「概念格」之所以是格，根源在 Galois 连接的双极性质。**
 
-backdoor_interface_consistent_unconditional 的「unconditional」是关键：
-源文件还有**带前件**的版本，本定理把前件**替换为具体证明**
-（hsep_holds、hpos_holds 作为实参），于是结论**无条件**成立。
+## 核心二：同样是 rfl/trivial，内容天差地别（本轮最重要的辨析）
 
-**两条定理互相支撑**：一条证明前件非空，另一条用该前件得无条件结论。
+    core_discipline_placeholder : CoreMustNotImportAnalysis := trivial
+      命名带 _placeholder，该命题恒真、无信息
+    constructive_real_not_yet : ConstructiveRealAvailable = false := rfl
+      断言构造性实数当前不可用 —— 事实状态，将来可能改变
 
-## 核心三：代数律 + 反例，缺一不可
+**判定标准不是证明多短，而是「去掉证明后还剩什么信息」**：
+  CoreMustNotImportAnalysis 无论何时都为 True ⟹ **无信息**
+  ConstructiveRealAvailable = false 当前为真、将来可能变 ⟹ **记录状态**
 
-do_algebra 说明「do 是良行为的」（幂等、无视父节点）。
-但这两条**在观测下也成立**（观测不改变 F）——
-若不给出反例，读者可能以为 doModel 与观测**没有区别**。
+源文件还给了 RealCostIfConstructive 作检查点 ——
+说明作者把这条当「当前状态」而非「永久真理」。
 
-do_differs_from_observe 证明**干预确实改变模型**（把值从 0 强制成 1）。
+这与第 189 轮 hsep_is_nonvacuous（前件有真有假）是同一主题的另一形态：
+那里用「假例」证明前件非恒真；这里用「可能改变的状态」证明 rfl 非空洞。
 
-**只给代数律 ⟹ 可能被误读为「do 什么也没做」。**
+**«同样是 trivial/rfl，内容可以天差地别» 是审读形式化代码的关键眼力。**
 
-## 本项目的「排除空洞」纪律（贯穿记录）
+## 自我约束的一次执行
 
-  第 149 轮：我自己误写 True := trivial（反省起点）
-  第 165 轮：sigmaBridge_not_trivially_true（否定平凡性）
-  第 186 轮：InvarianceContentful 的假变体
-  本轮：前件有真有假 + do ≠ 观测
+初版我给这条辨析写了一个合取式定理，其中包含
+`∧ CoreMustNotImportAnalysis` —— 这正是「True 值合取项」的语义空洞，
+是我从第 149 轮起一直警惕的东西。
 
-**「证明某东西不是空的」已成贯穿全项目的标准动作。**
+**发现后立即删除该合取，改为只陈述有内容的部分
+（constructive_real_status_is_contentful），
+把对照关系留在注释里。**
+**注释可以引用空洞定理，但集成层的定理不该携带空洞合取项。**
 
-## 过程中的四次迭代（本轮最难：一个隐蔽的作用域错误）
+## 过程中的三次迭代
 
-1. hsep_not_vacuous 报未知标识符
-2. 写探针文件 #check 确认真实存在且签名正确（探针**编译成功**）
-   —— 证明名字与签名都对，问题在作用域
-3. 逐步排查：发现 nonvacuity_discipline 被放在 **DoNS** 而非 BackdoorNS，
-   而 DoNS 缺少 R277 / BackdoorPremisesCheck 的 open
-4. **字符串替换未生效**（\r\n 与 \n 行尾不符），
-   改用**逐行插入**才成功
+1. FCA 版参数类型不同（s : Set α vs Set K.GFCA）—— 拆成两条独立定理
+2. uClosure 需 open FateV2.Rules.T112Unary
+3. 删除空洞合取后定理体残缺，需重写
 
-**教训 1**：报「未知标识符」时，先用 #check 探针区分
-「名字不存在」与「作用域不对」—— 这是本轮节省最多时间的做法。
-
-**教训 2**：用 [System.IO.File]::ReadAllText + String.Replace 时，
-搜索串的**行尾符**必须与文件一致（Windows 下是 \r\n）。
-**逐行处理（ReadAllLines + 逐行判断）更可靠。**
-
-**教训 3**：探针文件编译后必须在 .lake 中**清理残留 olean**，
-否则 lean/olean 计数不一致（本轮 lean=74 / olean=75，清理后 74/74）。
+**教训**：把「任意关系版」与「FCA 命名版」放进同一条定理容易失败，
+因为两者的作用对象类型可能不同（Set α vs Set K.GFCA）。
+**各自独立成条更稳。**
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞
-    集成模块 lean=74 / olean=74（清理探针残留后一致；本轮文件 40880 字节）
+    无语义空洞（含 ∧ True / True = True 检查）
+    集成模块 lean=75 / olean=75（本轮文件 35976 字节）
 
 ## 引用图变化
 
-    真消费  580 -> 582  (+2)
-    假接线  90 -> 88    (-2)
-    孤立    378 -> 379
-    模块数  1048 -> 1049
+    真消费  582 -> 584  (+2)
+    假接线  88 -> 86    (-2)
+    孤立    379 -> 380
+    模块数  1049 -> 1050
 
 ## 累积
 
-集成模块 74 个，覆盖 114 个源模块。
+集成模块 75 个，覆盖 116 个源模块。

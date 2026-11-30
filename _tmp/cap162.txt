@@ -1,0 +1,59 @@
+﻿⚠ [1728/1733] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3052/3053] Replayed FateWorld.FateV2.Classical.Analysis
+warning: FateWorld/FateV2/Classical/Analysis.lean:107:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [3053/3053] Building FateWorld.FateV2.Integration.CandidatesClassicalCapstone (10s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\CandidatesClassicalCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\CandidatesClassicalCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\CandidatesClassicalCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\CandidatesClassicalCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\CandidatesClassicalCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean:172:62: Application type mismatch: The argument
+  s
+has type
+  Set α
+but is expected to have type
+  Set K.GFCA
+in the application
+  K.polarUp s
+error: FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean:172:78: Application type mismatch: The argument
+  s
+has type
+  Set α
+but is expected to have type
+  Set K.GFCA
+in the application
+  K.polarUp s
+error: FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean:174:37: Application type mismatch: The argument
+  s
+has type
+  Set.{u_1} α
+of sort `Type u_1` but is expected to have type
+  Set.{u_3} K.GFCA
+of sort `Type u_3` in the application
+  bipolar_idem_fca_named K s
+error: FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean:193:30: Function expected at
+  uClosure
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `uClosure` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.CandidatesClassicalCapstone
+lake.exe : error: build failed
+所在位置 行:20 字符: 1
++ & lake build FateWorld.FateV2.Integration.CandidatesClassicalCapstone ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

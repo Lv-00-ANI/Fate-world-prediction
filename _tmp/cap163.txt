@@ -1,0 +1,16 @@
+﻿⚠ [1728/1783] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3052/3053] Replayed FateWorld.FateV2.Classical.Analysis
+warning: FateWorld/FateV2/Classical/Analysis.lean:107:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3053/3053] Built FateWorld.FateV2.Integration.CandidatesClassicalCapstone (10s)
+Build completed successfully (3053 jobs).

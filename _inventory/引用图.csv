@@ -4,7 +4,7 @@ GroupD,GroupD,0,0,0,孤立
 Bridge.AnalysisBridge,Bridge,10,3,1,真消费
 Bridge.LawRuleBridge,Bridge,6,3,1,真消费
 Bridge.SupportBridge,Bridge,10,3,1,真消费
-Classical.Analysis,Classical,13,1,0,假接线
+Classical.Analysis,Classical,13,2,1,真消费
 Classical.Assumptions,Classical,15,4,3,真消费
 Classical.Shell,Classical,16,3,1,真消费
 Core.Binder,Core,9,1,0,假接线
@@ -181,6 +181,7 @@ Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.BridgeFinalCapstone,Integration,3,0,0,孤立
 Integration.BridgeZipACapstone,Integration,3,0,0,孤立
 Integration.BVTradeoffDoWorldCapstone,Integration,4,0,0,孤立
+Integration.CandidatesClassicalCapstone,Integration,5,0,0,孤立
 Integration.CarrierCapstone,Integration,3,0,0,孤立
 Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.CfNecessityCapstone,Integration,3,0,0,孤立
@@ -1019,7 +1020,7 @@ Rules.StrongSignature,Rules,8,0,0,孤立
 Rules.SynClosureBounded,Rules,10,0,0,孤立
 Rules.SynClosureSemiNaive,Rules,11,0,0,孤立
 Rules.T111QuotientPred,Rules,4,0,0,孤立
-Rules.T112Candidates,Rules,10,1,0,假接线
+Rules.T112Candidates,Rules,10,2,1,真消费
 Rules.T112Exactly,Rules,17,0,0,孤立
 Rules.T112FCAConnection,Rules,12,1,1,真消费
 Rules.T112FCAPolar,Rules,7,3,1,真消费
