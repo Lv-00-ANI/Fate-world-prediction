@@ -141,7 +141,7 @@ Error.ObsErrorRandom,Error,5,2,1,真消费
 Error.ObsEstimationStrongG4Link,Error,2,0,0,孤立
 Error.ObsEstimationWeakConsumer,Error,5,0,0,孤立
 Error.ObsEstSharp,Error,10,1,1,真消费
-Error.OptimalFit,Error,12,1,0,假接线
+Error.OptimalFit,Error,12,2,1,真消费
 Error.OptimalityGapTheory,Error,14,3,2,真消费
 Error.OptimalityPattern,Error,23,3,1,真消费
 Error.OptimalityThirdInstance,Error,18,1,1,真消费
@@ -203,6 +203,7 @@ Integration.ErrProfileCellsCapstone,Integration,4,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.FitBoundaryAlphaCapstone,Integration,4,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
+Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
 Integration.Layer1FourOpsCapstone,Integration,5,0,0,孤立
@@ -950,7 +951,7 @@ Rules.FCA,Rules,19,28,24,真消费
 Rules.FCAcl,Rules,4,0,0,孤立
 Rules.FCAGenuine,Rules,16,0,0,孤立
 Rules.FcaToRuleTerm,Rules,24,1,1,真消费
-Rules.FormalContext,Rules,17,1,0,假接线
+Rules.FormalContext,Rules,17,2,1,真消费
 Rules.FourOperators,Rules,23,0,0,孤立
 Rules.Fusion,Rules,10,1,1,真消费
 Rules.FusionConvergence,Rules,9,0,0,孤立

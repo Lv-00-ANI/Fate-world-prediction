@@ -1,93 +1,90 @@
-集成：BridgeView2Elimination + Compactness 进入证明链（第 72 个 capstone，覆盖 2 个源模块）
+集成：FormalContext + OptimalFit 进入证明链（第 73 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/PeelCompactnessCapstone.lean
+FateWorld/FateV2/Integration/FormalContextOptimalCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Predict.BridgeView2Elimination（11 条真定理）—— 汇点消元（peeling）
-    Rules.Compactness（11 条真定理）—— 有限背景下的紧致性
+    Rules.FormalContext（11 条真定理）—— FCA 的双重锁定与 Galois 连接
+    Error.OptimalFit（10 条真定理）—— 最优拟合 = 边界 = 下确界
 
 ## 四条组合定理
 
-  peel_one_factor               剥皮：把一个因子从乘积拆出来
-  sink_elimination_with_witness  汇点消元 + 具体实例
-  finite_reduction              任意属性集可降到有限子集
-  compactness_and_its_failure   紧致性 + 去掉有限性前提即失效
+  double_lock_with_opposite_directions  组合界单增 + 几何界反单调
+  galois_connection                     Galois 连接（一条 iff）
+  boundary_sigma_is_infimum             sigma 恰是剖面下确界
+  optimal_iff_boundary_and_existence    最优 ⟺ 边界 + 存在性等价
 
-## 核心一：剥皮是消元的标准一步
+## 核心一：「双重锁定」的含义是两个界方向相反
 
-peel：mass (univ \ {v}) (∏ u, φ u y) x
-      = (∑ a, φ v (unpin v x a)) * ∏ u ∈ (univ \ {v}), φ u x
+double_lock：胞腔数 ≤ 2^(d·n)（组合上界）
+double_lock_directions 是合取：
+  1. 组合侧单增：2^(d·n) ≤ 2^(d·(n+1))
+  2. 几何侧反单调：s/(n+1) ≤ s/n
 
-它把「对 v 求和的边缘化」与「其余因子的乘积」**分离** ——
-右端是「一个求和」×「一个乘积」，不再嵌套。
+n（离散化粒度）越大：
+  组合侧：可能胞腔数**指数增长**（更难搜索）
+  几何侧：数值精度**线性提升**（更接近连续）
 
-**这是因子图上 variable elimination 的核心操作**：
-一旦拆开，v 就可以被「消掉」（其影响吸收进那个求和）。
+**两个界一个变大一个变小 ⟹ n 的最优值被锁在中间**：
+太小则精度不够，太大则组合爆炸。
 
-⚠ 前提 hread 不可省：要求其余因子不依赖 v 的取值，
-否则 v 的求和无法独立出来。
+**「双重锁定」的命名不是因为有俩界，而是因为方向相反。**
+这个结构在第 178 轮 AICDataPath（偏差-方差权衡）也出现过 ——
+**«两个方向相反的边际» 是「权衡」类问题的标准形态。**
 
-sink_elim_law 升级为存在性定理：汇点（无出边）⟹ 其他因子不依赖 v
-⟹ 求和可独立。**若 v 不是汇点（是某处的父节点），分解失效。**
-**即：图结构（汇点）正是分解可行性的来源。**
+## 核心二：sigma 不是参数，是被决定的量
 
-demo_factorizes 提供可运行的见证 ——
-若库里没有任何满足 FactorizesC 的实例，那条定理就是空洞的。
+sInf_range_err_eq_of_isFitBoundary：任何边界值都**必然等于** sInf (range err)。
 
-## 核心二：紧致性 + 无反例不可省
+**即：「边界」这个概念的唯一自由度是 gamma，sigma 被锁定。**
 
-exists_finite_subset_same_polarDown：坏对象集有限（因对象背景有限），
-给每个坏对象配「反例属性」，收集即可 ——
-**只需有限多条属性就能挡住所有不在 polarDown A 里的对象。**
+这与第 165 轮 Sigma 的 sigma_locked（两边界 sigma 相等）是同一主题的强化：
+那里说「唯一」，这里说「唯一**且等于一个可计算的量**」。
 
-compact_models 是推论：Models A B ⟹ 存在有限 A₀ ⊆ A 也 Models。
+**«参数不是自由变量» 是本项目的核心洞察之一**：
+把「看起来可调的东西」证明为「被结构决定的东西」，
+是数学建模的一项核心工作。
 
-**反例 compact_models_fails_without_finite_G 是本轮最重要的**：
-对象背景非有限时，存在 A, B 使 Models A B 成立
-但没有有限子集 A₀ 满足 Models A₀ B。
+## 核心三：两个"最优"问题的存在性来源完全不同
 
-反例是**具体见证式**的：给出 Kce, Ace, Bce 并**分别验证**：
-  Kce.Models Ace Bce 为真
-  对任意有限子集 Models 为假
+第 175 轮 OptimalStop：最优停止**需要初始条件**才存在
+（σ ≤ |e₀| ≤ σ + ε 的初始窗口）。
 
-**这与第 179 轮 BridgeThreeNode 的撞子反例是同一模式**：
-不只说「存在反例」，而是验证反例满足其余前提 ——
-使「必要性」的论证无懈可击。
+本轮 OptimalFit：最优拟合的**存在性由边界的存在性等价刻画**，
+不需要额外初始条件。
 
-## 两个模块的共同点：局部化
+**即：存在性问题不能一概而论** —— 必须逐个检查其来源。
 
-    BridgeView2Elimination:  把一个变量从全局乘积中独立出来
-    Compactness:             把无限属性集缩到一个有限子集
+optimal_iff_boundary_and_existence 的两个合取项缺一不可：
+  存在最优 γ（优化问题有解）
+  σ 恰好等于下确界（边界值对齐）
+只给前者 ⟹ 不知 σ 是否对齐；只给后者 ⟹ 不知是否有解。
 
-**两者都需要精确的条件**（汇点 / 对象背景有限），
-**且各带一个反例/边界**证明条件不可省。
+## 两个模块的共同点
 
-**«局部化 + 条件精确 + 反例验证» 是本项目证明工程的标准三段。**
+    FormalContext:  n 的最优值被两个相反的界夹住
+    OptimalFit:     sigma 被剖面的下确界决定
 
-## 过程中的两次迭代
+**两者都说明：某些「自由参数」其实不是自由的。**
 
-1. demo_factorizes 在 FateV2.Predict.BridgeView2.Demo 子命名空间
-2. compact_models 的 K 是**显式变量**（variable (K : FormalCtx)），
-   须写 K.compact_models h 而非 compact_models h
+## 一次通过
 
-**教训**：`variable (K : ...)`（圆括号 = 显式）与 `variable {K : ...}`
-（花括号 = 隐式）决定调用形式，必须看清源文件用的是哪种。
+读签名前置 + 照抄 open（Rules / FormalContext / Error / Modeling / Set / Core）。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=72 / olean=72（全部编译，本轮文件 46192 字节）
+    集成模块 lean=73 / olean=73（全部编译，本轮文件 39152 字节）
 
 ## 引用图变化
 
-    真消费  576 -> 578  (+2)
-    假接线  94 -> 92    (-2)
-    孤立    376 -> 377
-    模块数  1046 -> 1047
+    真消费  578 -> 580  (+2)
+    假接线  92 -> 90    (-2)
+    孤立    377 -> 378
+    模块数  1047 -> 1048
 
 ## 累积
 
-集成模块 72 个，覆盖 110 个源模块。
+集成模块 73 个，覆盖 112 个源模块。
