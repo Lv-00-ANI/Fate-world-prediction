@@ -131,7 +131,7 @@ Error.InfoCompleteness,Error,17,2,1,真消费
 Error.Layer1NoisyChain,Error,21,2,1,真消费
 Error.LipschitzFromFinite,Error,6,2,1,真消费
 Error.LipschitzTransfer,Error,11,2,1,真消费
-Error.LoopBound,Error,7,1,0,假接线
+Error.LoopBound,Error,7,2,1,真消费
 Error.LoopBoundReal,Error,19,1,1,真消费
 Error.Loss,Error,5,5,2,真消费
 Error.MainLoopSupportBridge,Error,12,2,1,真消费
@@ -151,7 +151,7 @@ Error.Resolution,Error,11,1,0,假接线
 Error.ScoreBound,Error,4,2,1,真消费
 Error.ScoreK,Error,7,9,8,真消费
 Error.ShellEscrow,Error,14,0,0,孤立
-Error.SigmaDataDependence,Error,6,1,0,假接线
+Error.SigmaDataDependence,Error,6,2,1,真消费
 Error.SigmaEstimation,Error,16,9,8,真消费
 Error.SigmaFeasible,Error,9,2,1,真消费
 Error.SigmaFromAIC,Error,32,5,4,真消费
@@ -214,6 +214,7 @@ Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
 Integration.Layer1FourOpsCapstone,Integration,5,0,0,孤立
 Integration.LipschitzClosureCapstone,Integration,3,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
+Integration.LoopSigmaDissolveCapstone,Integration,4,0,0,孤立
 Integration.MarkovEquivCapstone,Integration,3,0,0,孤立
 Integration.ModelingBatch1,Integration,5,0,0,孤立
 Integration.MonoBackdoorCapstone,Integration,4,0,0,孤立
@@ -454,7 +455,7 @@ Modeling.CondIndepSemigraphoid,Modeling,58,4,2,真消费
 Modeling.Construct,Modeling,24,7,4,真消费
 Modeling.Construction,Modeling,57,3,1,真消费
 Modeling.CoreBasics,Modeling,5,2,1,真消费
-Modeling.Dissolve,Modeling,10,1,0,假接线
+Modeling.Dissolve,Modeling,10,2,1,真消费
 Modeling.EquivalenceLevels,Modeling,22,1,1,真消费
 Modeling.FinCondIndepMeasure,Modeling,7,2,1,真消费
 Modeling.FinFactorization,Modeling,14,0,0,孤立
