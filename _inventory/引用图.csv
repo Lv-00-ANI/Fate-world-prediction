@@ -28,7 +28,7 @@ Core.InvalidateMixed,Core,55,2,1,真消费
 Core.Judgment,Core,25,11,9,真消费
 Core.LawRuleIR,Core,66,2,1,真消费
 Core.MonoConv,Core,32,2,1,真消费
-Core.NodupLemmas,Core,6,1,0,假接线
+Core.NodupLemmas,Core,6,2,1,真消费
 Core.Ops,Core,22,6,3,真消费
 Core.OpsAlgebra,Core,26,2,1,真消费
 Core.Pointwise,Core,13,2,1,真消费
@@ -91,7 +91,7 @@ Error.ErrorBoundE2cFull,Error,10,0,0,孤立
 Error.ErrorBoundE2d,Error,3,0,0,孤立
 Error.ErrorBoundE2f,Error,3,0,0,孤立
 Error.ErrorBoundE3,Error,4,1,1,真消费
-Error.ErrorBoundE4,Error,4,1,0,假接线
+Error.ErrorBoundE4,Error,4,2,1,真消费
 Error.ErrorBoundE4Full,Error,5,0,0,孤立
 Error.ErrorBoundE5,Error,3,1,1,真消费
 Error.ErrorBoundE6,Error,24,0,0,孤立
@@ -113,7 +113,7 @@ Error.FirstLayerBound,Error,24,4,2,真消费
 Error.FirstLayerCapstone,Error,27,2,1,真消费
 Error.FirstLayerExpectation,Error,9,2,2,真消费
 Error.FirstLayerExpected,Error,14,0,0,孤立
-Error.FirstLayerExpectedFinal,Error,3,1,0,假接线
+Error.FirstLayerExpectedFinal,Error,3,2,1,真消费
 Error.FirstLayerExpectedFinalRedundant,Error,3,0,0,孤立
 Error.FirstLayerExpectedGeneral,Error,3,2,2,真消费
 Error.FirstLayerUnified,Error,4,0,0,孤立
@@ -208,6 +208,7 @@ Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.ErrProfileCellsCapstone,Integration,4,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.FitBoundaryAlphaCapstone,Integration,4,0,0,孤立
+Integration.FiveModules2Capstone,Integration,7,0,0,孤立
 Integration.FiveModulesCapstone,Integration,4,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
@@ -425,7 +426,7 @@ Model.TopoFinal,Model,13,2,1,真消费
 Model.TopoGeneral,Model,38,3,1,真消费
 Model.TrajGenArbitrary,Model,11,0,0,孤立
 Model.TrajGenDeterministic,Model,19,20,14,真消费
-Model.TrajGenMeasurable,Model,5,1,0,假接线
+Model.TrajGenMeasurable,Model,5,2,1,真消费
 Model.TrajGenMeasurableFull,Model,3,0,0,孤立
 Model.TrajGenScan,Model,15,2,1,真消费
 Model.TrajGenStochastic,Model,18,2,2,真消费
@@ -826,7 +827,7 @@ Predict.Strategy13FactorHoist,Predict,15,0,0,孤立
 Predict.Strategy13FiberFubini,Predict,19,0,0,孤立
 Predict.Strategy13Filler,Predict,12,0,0,孤立
 Predict.Strategy13Fixed,Predict,4,0,0,孤立
-Predict.Strategy13TypedSplit,Predict,6,1,0,假接线
+Predict.Strategy13TypedSplit,Predict,6,2,1,真消费
 Predict.Strategy9SinkPeelNorm,Predict,14,0,0,孤立
 Predict.Strategy9SinkPeelVerdict,Predict,16,0,0,孤立
 Predict.Strategy9TopoLayerTruncation,Predict,18,0,0,孤立

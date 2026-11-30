@@ -1,101 +1,126 @@
-集成：五模块（Resolution / CapstoneWitness / TauParametric / Noise / InvalidateDirectionCE）
-      —— 第 88 个 capstone，覆盖 5 个源模块
+集成：五模块二（NodupLemmas / ErrorBoundE4 / TrajGenMeasurable /
+             Strategy13TypedSplit / FirstLayerExpectedFinal）
+      —— 第 89 个 capstone，覆盖 5 个源模块
 
 ## 新增
 
-FateWorld/FateV2/Integration/FiveModulesCapstone.lean
+FateWorld/FateV2/Integration/FiveModules2Capstone.lean
 
-一次覆盖五个 0-stub 模块：
-    Error.Resolution（5 条）—— 网格下界中 sigma 的作用
-    Loop.CapstoneWitness（5 条）—— 前件非空洞的见证
-    Loop.TauParametric（5 条）—— tauOf 对 alpha 惰性 vs 修正版敏感
-    Modeling.Noise（5 条）—— DiracNoise 良构性
-    Core.InvalidateDirectionCounterexample（4 条）—— 方向不可逆
+一次覆盖五个 0-stub 模块（4/4/4/4/3 条定理）：
+    Core.NodupLemmas            —— Nodup 的位置计数
+    Error.ErrorBoundE4          —— 结构误差三条性质
+    Model.TrajGenMeasurable     —— 可测性沿递归传递
+    Predict.Strategy13TypedSplit —— 分块乘积三段分解
+    Error.FirstLayerExpectedFinal —— 端到端界
 
-## 四条组合定理
+## 五条组合定理
 
-  sigma_role_in_grid_bound           越大越松 + 零则不可行 + 非空洞
-  tau_inert_then_sensitive           惰性 → 敏感 → 兼容（三步修复）
-  dirac_noise_is_prob                拼装恰好等于定义
-  dependency_direction_is_irreversible  方向不可逆
+  nodup_positions              同值两位置不可能 + 不同值可各占一位
+  error_zero_and_bound_mono    零处为零 + 界单调
+  traj_measurable_of_step_measurable  步进可测 ⟹ 轨迹可测
+  const_measurable             常值可测（基态）
+  typed_split_three_parts      块内 / 块外 / 分解式
+  disjoinable_gives_disjoint   分块前提
+  e2e_bound_and_eta_one        端到端界 + eta = 1 精确零点
 
-## 核心一：sigma 的作用被三面刻画
+## 核心一：反例式定理排除误解
 
-larger_sigma_easier：sigma 越大越容易满足下界（单调放宽）
-zero_sigma_infeasible：sigma = 0 时无解（任意 n）
-bound_necessary_not_sufficient：存在具体实例成立（非空洞）
+nodup_two_positions：同一值不能在两个位置
+counterexample：[x,y] 有 x ∈ l、y ∈ l、x ≠ y、Nodup
 
-**与第 195 轮 SigmaFeasible（可行集 = [0,∞)）合起来才完整：
-sigma 可以是任意非负值，但满足网格下界需要 sigma > 0。**
-**«sigma = 0 是边界但不属于可行域» —— 两轮合起来才完整。**
+**两者合起来才排除「Nodup 意味着列表最多一个元素」的误解。**
 
-## 核心二：惰性参数 → 敏感参数 → 向后兼容（三步修复）
+**«反例式定理（给出满足某性质的具体实例）非空洞» 是第 189 轮的纪律。**
 
-    tauOf alpha1 n sigx tCrit = tauOf alpha2 n sigx tCrit   （惰性，rfl）
-    tauOf' tCritOf alpha1 n sigx != tauOf' tCritOf alpha2 n sigx（敏感）
-    tauOf alpha n sigx (tCritOf alpha n) = tauOf' tCritOf alpha n sigx（兼容）
+## 核心二：误差在零点必为零是**约束**而非平凡等式
 
-**原版：alpha 惰性（参数存在但不生效）= 设计缺陷**
-**修正版：通过 tCritOf 真正读 alpha = 缺陷被修复**
-**等价性：填对 tCritOf 时两者相等 = 修复是保守的**
+structural_error_at_zero：界在 d = 0 处给出 |err 0| ≤ 0 ⟹ err 0 = 0。
 
-这与第 200 轮 dSep_markov_implies_condMul 的「哑参数」是同一现象，
-**但处理方式相反**：
-  那里：作者**承认**哑参数存在，指出定理名不副实（如实登记）
-  这里：作者**构造替代品**（tauOf'），让参数真正生效（修复）
+**这是本模块唯一实质的结论 —— 它是约束，不是平凡等式。**
 
-**«发现哑参数后，是登记还是修复» —— 本项目的两种响应，两种都被记录。**
+structural_error_mono 是纯序论（le_trans 一步），**薄但不可省**
+（下游要把界 d1 换成 d2 时直接用它）。
 
-## 核心三：拼装是否正当，取决于是否超出定义
+## 核心三：可测性沿积结构下降
 
-isProb_toFin 的证明是 `⟨wellFormed_toFin, total_toFin⟩` —— 直接拼装。
+trajGen_measurable 的第一步是 measurable_pi_iff ——
+把「函数到积空间可测」化为「每个分量可测」。
 
-第 202 轮 stabilize_step_bound 被降级为「平凡拼装」，因为它的**解读**
-（「稳定步数有界」）超出了内容。
-但 isProb_toFin **没有超出**：IsProb 的定义就是那两条的合取，
-所以拼装恰好等于该谓词的完整证明。
+**即：可测性沿**积结构**下降 —— 逐分量成立后合回整体。**
+与第 185 轮「全称 ⟹ 逐点」结构相似。
 
-**这是对第 202 轮教训的精确化：
-不是「拼装一律不好」，而是「拼装超出定义就不好」。**
+const_jointMeasurable 是**基态**（常值可测）。
+**基态 + 归纳合起来才是「可测性沿递归传递」的完整论证。**
 
-## 核心四：依赖边方向与闭包方向相反
+## 核心四：无流入 ⟹ 父节点不跨边界
 
-vald = [0]（1 依赖 0，正向可达）
-1 ∉ val2 = closureAll gtest 2 [0]（反向不可达）
+typed_split 三段：
+  1. 块内（A）：x y 在 A ∪ Z 上一致 ⟹ ∏_{v∈A} 相等
+  2. 块外（univ \ A）：x y 在 A 外一致 ⟹ ∏_{v∉A} 相等
+  3. 分解：∏_v = (∏_{v∈A}) · (∏_{v∉A})
 
-    | 被失效者 → 原键（反向） | **可**达（第 194 轮） |
-    | 原键 → 被失效者（正向） | **不可**达（本轮） |
+**第 2 条的关键细节**：
+  rcases hu with rfl | hu
+  · exact hxy u hvA                    -- u = v 且 v ∉ A
+  · exact hxy u (... (hA v hvA hu)).2  -- u 是 v 的父节点，NoInflow 保证 v ∉ A
 
-**两轮合起来才是完整的方向性陈述。**
+**NoInflow G A 保证「A 内元素的父节点（若不在 A）也在 A 外」——
+于是 hxy 在「A 外一致」的前提就覆盖了这些父节点。**
 
-不可达的证明用 mem_cons_cases（**零公理**）而非 List.mem_cons.mp（带 propext）
-—— 源文件明确登记了这个选择。**零公理纪律的又一处落点。**
+**«无流入 ⟹ 父节点不跨边界» 是分块可行的关键前提。**
 
-## 过程中的四次迭代（本轮最难：三个同名歧义）
+与第 197 轮 SumMulSepFull 的「求和分离」同族：
+**那里是求和的分离（依赖各自读集），这里是乘积的分块。**
 
-1. tauOf'_alpha_sensitive 的前件我猜错（实为 hσ : σx ≠ 0、hn : 0 < n）
-2. DiracNoise 在 FateV2.Modeling（不是 FinNoise 下）
-3. tauOf 有歧义（Modeling.tauOf 与 Rules.tauOf）
-4. 替换 FateV2.Loop.TauParametric.tauOf → FateV2.Modeling.tauOf 时
-   误伤 tauOf'（变成 FateV2.Modeling.tauOf'），需回退
+## 核心五：端到端误差 = 衰减 × 噪声
 
-**教训 1**：`tauOf` 与 `tauOf'` 只差一个撇号 ——
-全局字符串替换必须避免前缀误匹配（应替换更长的完整模式）。
-**教训 2**：报「Ambiguous term」时，`#check` 探针或命名空间扫描能立刻定位。
+主界：∫ |e2eResidual| ≤ |1-η|^n * sigmaEst P n
+
+两个因子：
+  |1-η|^n     几何衰减（每步乘 |1-η|）
+  sigmaEst P n 噪声尺度（第 194 轮 LipschitzTransfer 同一个量）
+
+eta = 1 时 |1-η| = 0，故界为 0 —— **不是「近似为零」，而是精确为零**。
+**退化情形给出精确值，从而确认定义的正确性**
+（与第 179 轮幂等、第 188 轮 sigma = 下确界同族）。
+
+## 五个模块的共同点：局部化
+
+    NodupLemmas:            元素位置（头部 vs 尾部）
+    ErrorBoundE4:           误差界（d 的值）
+    TrajGenMeasurable:      可测性（分量可测性）
+    Strategy13TypedSplit:   块乘积（各自的变量集）
+    FirstLayerExpectedFinal: 端到端误差（衰减 × 噪声）
+
+**«局部化：把全局量分解成若干只依赖局部信息的因子» 是本轮的统一主题。**
+
+## 过程中的六次迭代（同名歧义再次成为主要障碍）
+
+1. MeasNS 参数顺序错（hf 引用后声明的 f）
+2. Frame 解析到 _root_.Frame（非 FateV2.Model.Frame）
+3. Step 同样歧义
+4. trajGen_measurable / const_jointMeasurable 的 F 是**显式**参数
+5. 需传 F
+6. typed_split 的 f 参数
+
+**教训汇总**：
+- **`Frame`/`Step`/`Tree`/`tauOf` 这类简名在 Mathlib 与本库都存在时，
+  必须全限定**（本轮 4 个歧义中有 3 个属此类）。
+- **`variable (F : Frame)`（圆括号）= 显式参数**，调用时必须传入 F。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=88 / olean=88
+    集成模块 lean=89 / olean=89
 
 ## 引用图变化
 
-    真消费  613 -> 617  (+5，本轮 5 模块)
-    假接线  57 -> 53    (-5)
-    孤立    391 -> 393
-    模块数  1062 -> 1063
-    假接线占比 5% -> 4%
+    真消费  617 -> 622  (+5)
+    假接线  53 -> 48    (-5)
+    孤立    393 -> 394
+    模块数  1063 -> 1064
+    假接线占比 4%
 
 ## 累积
 
-集成模块 88 个，覆盖 150 个源模块。
+集成模块 89 个，覆盖 155 个源模块。
