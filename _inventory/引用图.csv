@@ -23,7 +23,7 @@ Core.Decl,Core,24,4,3,真消费
 Core.DeclGraph,Core,16,6,3,真消费
 Core.InvalidateClosure,Core,17,5,2,真消费
 Core.InvalidateClosureAll,Core,8,2,1,真消费
-Core.InvalidateDirectionCounterexample,Core,9,1,0,假接线
+Core.InvalidateDirectionCounterexample,Core,9,2,1,真消费
 Core.InvalidateMixed,Core,55,2,1,真消费
 Core.Judgment,Core,25,11,9,真消费
 Core.LawRuleIR,Core,66,2,1,真消费
@@ -147,7 +147,7 @@ Error.OptimalityPattern,Error,23,3,1,真消费
 Error.OptimalityThirdInstance,Error,18,1,1,真消费
 Error.PipelineLipschitz,Error,9,1,1,真消费
 Error.R44SigmaAssembly,Error,6,0,0,孤立
-Error.Resolution,Error,11,1,0,假接线
+Error.Resolution,Error,11,2,1,真消费
 Error.ScoreBound,Error,4,2,1,真消费
 Error.ScoreK,Error,7,9,8,真消费
 Error.ShellEscrow,Error,14,0,0,孤立
@@ -208,6 +208,7 @@ Integration.ErrorCriterionUnifiedCapstone,Integration,3,0,0,孤立
 Integration.ErrProfileCellsCapstone,Integration,4,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.FitBoundaryAlphaCapstone,Integration,4,0,0,孤立
+Integration.FiveModulesCapstone,Integration,4,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
@@ -267,7 +268,7 @@ Loop.BanachFixedPoint,Loop,6,1,1,真消费
 Loop.BoundWriteBack,Loop,46,17,15,真消费
 Loop.CapstoneDriftFromObs,Loop,9,2,1,真消费
 Loop.CapstoneLipschitzLink,Loop,8,0,0,孤立
-Loop.CapstoneWitness,Loop,5,1,0,假接线
+Loop.CapstoneWitness,Loop,5,2,0,假接线
 Loop.CausalDrivesGazeV2,Loop,8,0,0,孤立
 Loop.CfUnconditionalVertex,Loop,11,0,0,孤立
 Loop.ClosedLoopGeneral,Loop,39,2,2,真消费
@@ -362,7 +363,7 @@ Loop.SharedThetaChain,Loop,21,1,1,真消费
 Loop.SimEndToEndLink,Loop,9,0,0,孤立
 Loop.T1Verify,Loop,5,6,5,真消费
 Loop.T1VerifyStrong,Loop,4,0,0,孤立
-Loop.TauParametric,Loop,7,1,0,假接线
+Loop.TauParametric,Loop,7,2,1,真消费
 Loop.ThetaConvergence,Loop,33,25,20,真消费
 Loop.ThetaLearningParam,Loop,22,6,5,真消费
 Loop.ThetaMatters,Loop,47,0,0,孤立
@@ -501,7 +502,7 @@ Modeling.NaryProduct,Modeling,1,4,1,真消费
 Modeling.NaryRealSum,Modeling,1,2,1,真消费
 Modeling.NaryTrim,Modeling,3,1,0,假接线
 Modeling.NKernelValue,Modeling,23,0,0,孤立
-Modeling.Noise,Modeling,13,1,0,假接线
+Modeling.Noise,Modeling,13,2,1,真消费
 Modeling.Observation,Modeling,17,2,1,真消费
 Modeling.ObsEstimationStrong,Modeling,28,14,11,真消费
 Modeling.ObsEstimationWeak,Modeling,28,3,2,真消费
