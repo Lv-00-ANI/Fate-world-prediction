@@ -212,6 +212,7 @@ Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
 Integration.IdentifiabilityFirstPosCapstone,Integration,5,0,0,孤立
 Integration.LawRuleIRCapstone,Integration,4,0,0,孤立
 Integration.Layer1FourOpsCapstone,Integration,5,0,0,孤立
+Integration.LegQuantScenarioCapstone,Integration,6,0,0,孤立
 Integration.LipschitzClosureCapstone,Integration,3,0,0,孤立
 Integration.LoopCapstone1,Integration,3,0,0,孤立
 Integration.LoopSigmaDissolveCapstone,Integration,4,0,0,孤立
@@ -702,7 +703,7 @@ Predict.LawRuleCondMulConsumer,Predict,10,0,0,孤立
 Predict.LawRulePointDecidabilityConsumer,Predict,12,1,1,真消费
 Predict.LawRuleSatisfiabilityConsumer,Predict,13,2,2,真消费
 Predict.Layer1NoisyExpected,Predict,1,0,0,孤立
-Predict.LegContribution,Predict,7,1,0,假接线
+Predict.LegContribution,Predict,7,2,1,真消费
 Predict.LMGcCondIndepEquiv,Predict,4,4,0,假接线
 Predict.LMGcCoverGap,Predict,0,1,0,假接线
 Predict.LMGcCoverObstacle,Predict,0,1,0,假接线
@@ -775,7 +776,7 @@ Predict.ProxyRefinement,Predict,10,0,0,孤立
 Predict.PushCorrectness,Predict,42,4,2,真消费
 Predict.PushFamilyMerge,Predict,54,3,1,真消费
 Predict.PushMerge,Predict,43,5,4,真消费
-Predict.QuantCompletion,Predict,6,1,0,假接线
+Predict.QuantCompletion,Predict,6,2,1,真消费
 Predict.QuotientCardinality,Predict,6,1,1,真消费
 Predict.RebaseSplit,Predict,11,2,1,真消费
 Predict.RegressFinMarkov,Predict,13,1,1,真消费
@@ -790,7 +791,7 @@ Predict.Rule23Semantic,Predict,48,3,2,真消费
 Predict.Rule2Genuine,Predict,73,2,2,真消费
 Predict.RuleDrivesEndToEnd,Predict,23,4,3,真消费
 Predict.RuleSimConsistency,Predict,19,2,1,真消费
-Predict.Scenario,Predict,12,1,0,假接线
+Predict.Scenario,Predict,12,2,1,真消费
 Predict.ScenarioSharpForTree,Predict,6,0,0,孤立
 Predict.ScenarioSharpWiring,Predict,6,0,0,孤立
 Predict.SCMIdentifiabilityCorrect,Predict,10,1,1,真消费

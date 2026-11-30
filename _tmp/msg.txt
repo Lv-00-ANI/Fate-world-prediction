@@ -1,85 +1,105 @@
-集成：LoopBound + SigmaDataDependence + Dissolve（第 85 个 capstone，覆盖 3 个源模块）
+集成：LegContribution + QuantCompletion + Scenario（第 86 个 capstone，覆盖 3 个源模块）
 
-## 本轮最重要的发现：又一个「真定理 + 错误解读」的自我降级
+## 新增
 
-LoopBound 的 stabilize_step_bound 在**源文件注释（第 161 行起）被作者自己降级**：
+FateWorld/FateV2/Integration/LegQuantScenarioCapstone.lean
 
-  > ⚠⚠【第 277 轮降级】原标注为「核心定量结论」，实为平凡拼装。
-  > - 等式部分（round^[N] B = round^[N+1] B）**对任意 N ≥ 1 成立**
-  >   （因 round = closureOp **幂等**），且**不需要** [K.FiniteAttrs]
-  > - 界部分（N + B.ncard ≤ |univ|）是**纯集合基数**性质，
-  >   证明中 round / Function.iterate **一次都没出现**
-  > - 若能取 N = 1，则「定量」=「N ≤ 1」
-  > ⟹ 不是「存在性 → 定量」的进步，而是「幂等性 + 集合论」的拼装
-  > ⚠ 不应以它作为「稳定步数有界」的证据
+一次覆盖三个 0-stub 模块：
+    Predict.LegContribution（6 条）—— 腿的冗余性
+    Predict.QuantCompletion（6 条）—— 商基数的塌缩判据
+    Predict.Scenario（6 条）—— 选择只由场景列表决定
 
-且明确说**原证明思路已不成立**：
-  > 由 ncard_lt_iterate_of_not_stable 声称「每一步使基数严格增加」
-  > —— ⚠ 该图景只在第一步成立（round 幂等）
+## 四条组合定理
 
-**为什么这个案例特别有价值**：
-  stabilize_step_bound **完全可编译、完全正确** —— 但它的**解读**是错的。
-  **即：「定理为真」不等于「定理支撑它被引用的那个结论」。**
+  redundancy_is_entailment           冗余 = 被蕴含 + 常值腿可删
+  single_leg_vacuous_trap            n = 1 的退化：空真陷阱的显式排除
+  quotient_does_not_collapse_iff_discrete  商不塌缩 ⟺ 关系离散
+  bridge_quotient_fixed_bound        桥商的固定上界
+  choose_factorizes_and_prob_absent  选择因子化 + 无概率
+  foldl_max_is_upper_bound           折叠取最大是上界
 
-这与第 200 轮 dSep_markov_implies_condMul 的「哑参数」同一族：
-  那里：**签名里的假设未被使用**
-  这里：**签名的结论不支撑其解读**
-**两者都是「形式正确但语义虚高」，而源文件都主动登记了。**
+## 核心一：冗余的本质是「核被其余蕴含」
 
-**本轮我把该定理照录陈述，但不放在「成果」位置 —— 它是反面案例的证据。**
+redundant_iff_kernel 的证明是 Iff.rfl —— 定义本身就是这样。
 
-## 其余内容
+**`Iff.rfl` 在这里是信息而非空洞**：
+它告诉我们冗余的本质是**信息的蕴含** ——
+不是「数值不重要」，不是「统计无关」，而是**核（可分辨关系）被决定**。
 
-sigma_is_external（3 条合一）：
-  domain 来源的 σ **完全不看剖面**（对任意 W g 都等于 σ 本身）
-  数值由**来源标签**决定，不由框架内部数据决定
-  任意两个正 σ 都能从**同一个** W g0 得到（内部无法区分）
+**«冗余 = 被蕴含» 这个理解决定了所有下游论证的形状。**
 
-**σ 是外部输入的尺度，不是模型的内部导出量。**
+constant_leg_drops_out：常值腿对分辨力**零贡献**，可从联合核删去。
 
-与第 195 轮 SigmaFeasible 的「可行集恰为非负」互补：
-  195 问「**哪些** σ 可实现」（范围）
-  本轮问「σ **由谁决定**」（来源）
-**«可行» 与 «确定» 是两个独立的问题。**
+## 核心二：空真陷阱的显式排除（本项目反复教训）
 
-dissolve_three_destinations（3 条合一）：
-  Fate 恰有三个构造子（穷尽，无第四种去向）
-  消解为假设 ⟹ 存在且支撑非空
-  消解为归档 ⟹ **none**（不进入证明链）
-**«三种去向，其中一种被排除» 正是 Dissolve 的含义。**
+single_leg_redundant_iff_constant：n = 1 时冗余 ⟺ 常值。
 
-## 三个模块的共同点：追溯量的真实来源
+**为什么这个退化情形重要**：
+  n = 1 时「其余腿」是空集，冗余的假设（∀ j ≠ i, ...）**空真**成立。
+  若不检查，会得出「**单腿总是冗余**」的荒谬结论。
 
-    LoopBound:            稳定步数 ← 幂等 + 集合论（**非**迭代深度）
-    SigmaDataDependence:  σ ← 外部指定（**非**内部数据）
-    Dissolve:             支撑 ← 判定**类型**（非判定内容）
+本定理把「空真」与「真正的冗余」区分开：**单腿冗余 ⟺ 常值**。
 
-**三者都说明：表面上「来自过程」的量，实际上由别的东西决定。**
-而第一项的追溯**结论是「原来的追溯是错的」** —— 这是本轮最有价值的部分。
+**«空真前提必须被显式检查» 是本项目的反复教训**
+（第 192 轮 condRel_contraction_is_vacuous、第 189 轮 hsep_is_nonvacuous）。
 
-## 过程中的三次迭代
+## 核心三：iff 排除「第三种机制」
 
-1. K 是**显式变量**（variable (K : FormalCtx)），调用 iterate_subset_succ 需传 K
-2. 删除 variable 后，stabilize_step_bound 的签名仍引用 K
-3. 改为显式 {K' : FormalCtx} [K'.FiniteAttrs] 并全部替换
+quot_card_eq_card_iff_discrete：等基数 ⟺ 关系离散（两方向都证）。
 
-**教训**：源文件的 `variable (K : ...)`（圆括号=显式）意味着每条定理都
-隐含一个**显式**参数；集成层若用自己的变量名，必须逐一传递。
+若只有「离散 ⟹ 等基数」，读者会以为还有**别的**情况使基数相等。
+iff 排除这种可能：**基数不变的唯一原因就是关系离散。**
+
+与第 195 轮 equiv1_quot_card_le_pow（只给上界）对照：
+那里是**不等式**（界），这里是**等式判据**（充要）。
+
+bridge_quotient_fixed_bound 与第 195 轮同型：**界由类型决定，
+与关系内容无关**（195: ≤ |Action → Set Resp|；本轮: ≤ 2^|Graph|）。
+
+## 核心四：定义即因子化（免费但有价值）
+
+choose_depends_only_on_scenarios：t₁.scenarios = t₂.scenarios ⟹ choose 相同。
+证明极短（unfold + rw），因为 choose 的定义就是 scenarios 的函数。
+
+**«定义即因子化» 使这条定理几乎免费，但仍必须写出来 ——
+下游需要用这个等式做 rw**（第 194 轮「薄但不可省」）。
+
+## 严格排除字面占位
+
+Scenario 模块里有 `known_degeneracy_reference : True := trivial`
+（源文件说明「本模块不重新证明它，只把它指出来」）。
+
+**本文件不把它纳入任何定理** —— 它只是**指针**，不是内容。
+这是第 192 轮规则的延续：空洞命题不以任何形式进入定理列表。
+
+## 三个模块的共同点：约化的边界
+
+    LegContribution:  哪条腿可以去掉（约化观测集）
+    QuantCompletion:  商何时不塌缩（约化商）
+    Scenario:         choose 由什么决定（约化输入）
+
+**«约化的边界在哪里» 是共同问题 —— 三者答案都是精确的 iff 或显式条件。**
+
+## 过程中的一次失败
+
+`Tree` 有歧义：同时存在 _root_.Tree 与 Predict.Tree。
+修法：改用全限定名 FateV2.Predict.Tree State。
+
+**教训**：同一简名在多个命名空间存在时（尤其与 Mathlib 的 _root_ 冲突），
+必须用全限定名。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞
-    集成模块 lean=85 / olean=85（本轮文件 45952 字节）
+    集成模块 lean=86 / olean=86（本轮文件 43848 字节）
 
 ## 引用图变化
 
-    真消费  604 -> 607  (+3)
-    假接线  66 -> 63    (-3)
-    孤立    389 -> 390
-    模块数  1059 -> 1060
-    假接线占比 6% -> 5%
+    真消费  607 -> 610  (+3)
+    假接线  63 -> 60    (-3)
+    孤立    390 -> 391
+    模块数  1060 -> 1061
 
 ## 累积
 
-集成模块 85 个，覆盖 139 个源模块。
+集成模块 86 个，覆盖 142 个源模块。
