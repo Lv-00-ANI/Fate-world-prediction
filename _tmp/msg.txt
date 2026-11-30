@@ -1,91 +1,93 @@
-集成：T112Candidates + Classical.Analysis 进入证明链（第 75 个 capstone，覆盖 2 个源模块）
+集成：Dimensions + Meta.Domain 进入证明链（第 76 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/CandidatesClassicalCapstone.lean
+FateWorld/FateV2/Integration/DimensionsDomainCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Rules.T112Candidates（10 条真定理）—— 双极幂等与闭包格
-    Classical.Analysis（9 条真定理）—— 公理代价登记与未完成项
+    Error.Dimensions（9 条真定理）—— 量纲一致作为前置条件
+    Meta.Domain（9 条真定理）—— 七条判据与两道检查
 
 ## 四条组合定理
 
-  bipolar_idempotence_any_relation      双极幂等（对任意关系）
-  bipolar_idem_fca_version              同一证明项的 FCA 命名
-  closure_fixpoint_and_lattice          闭集成格 + Extent 刻画
-  carrier_cost_is_exactly_three         代价长度恰为 3 + ⊆ 经典外壳
-  constructive_real_status_is_contentful 构造性实数当前不可用
+  dim_is_precondition_not_consequence   精确分解 + 量纲不一致则无边界
+  domain_pass_does_not_imply_acceptance 入域 ≠ 验收
+  criteria_counted_and_classified       判据总数 7
 
-## 核心一：同一证明项，两个命名
+## 核心一：量纲等式是判据的一部分，不是后验性质
 
-bipolar_idem_any_relation：upperPolar r (lowerPolar r (upperPolar r s)) = upperPolar r s
-（对**任意**二元关系 r）。
+isFitBoundaryDim_iff 的真实形态：
+  IsFitBoundaryDim P sigma gamma
+    ↔ (sigma.d = P.errDim ∧ Core.IsFitBoundary P.W sigma.v gamma)
 
-源文件明确说它与 FCA 命名版是「同一证明项（rfl 级替换）」。
+**即：新判据精确地等于「原判据 + 一条显式的量纲等式」，
+二者只差这一条，不多不少。**
 
-**这说明这条双极幂等不依赖 FCA 的任何特殊结构 ——
-它是纯粹的 Galois 连接代数。**
+若只说「边界 ⟹ 量纲一致」，那是**后验性质**（先有边界再推量纲对）；
+iff 说明量纲等式与主判据**并列** —— 量纲不对就**根本没有边界**。
 
-**把同一条用两个命名各录一遍，是「可发现性」上的投入**：
-搜 polarUp 的人与搜 upperPolar 的人都能找到它。
-**«同一证明项，多个命名» 是一种低成本的 API 友好性投资。**
+no_boundary_of_dim_mismatch 推到极端：
+sigma.d ≠ P.errDim ⟹ 对任何 gamma 都没有边界 —— **调 gamma 也救不了**。
 
-逻辑链：双极幂等 ⟹ 闭包幂等 ⟹ Extent 就是不动点 ⟹ 不动点集构成格。
-**FCA 的「概念格」之所以是格，根源在 Galois 连接的双极性质。**
+**即：参数调整不能弥补结构性错误。**
+  数值不对 ⟹ 调 gamma 可能有用
+  **量纲不对 ⟹ 调什么都没用**
 
-## 核心二：同样是 rfl/trivial，内容天差地别（本轮最重要的辨析）
+**«结构性错误与参数错误要分开处理» 是一条重要的工程洞察。**
 
-    core_discipline_placeholder : CoreMustNotImportAnalysis := trivial
-      命名带 _placeholder，该命题恒真、无信息
-    constructive_real_not_yet : ConstructiveRealAvailable = false := rfl
-      断言构造性实数当前不可用 —— 事实状态，将来可能改变
+⚠ 源文件诚实登记「§4 未做：改造 FitBoundary.lean 本身」——
+该量纲判据**尚未**接入主链，是明确的待办。
 
-**判定标准不是证明多短，而是「去掉证明后还剩什么信息」**：
-  CoreMustNotImportAnalysis 无论何时都为 True ⟹ **无信息**
-  ConstructiveRealAvailable = false 当前为真、将来可能变 ⟹ **记录状态**
+## 核心二：两道检查独立，且分类必须完备
 
-源文件还给了 RealCostIfConstructive 作检查点 ——
-说明作者把这条当「当前状态」而非「永久真理」。
+domain_does_not_imply_acceptance：
+PassesAcceptance 是**合取**，本定理取用其第二项。
+所以第二项失败 ⟹ 整体失败，**与第一项（域）是否成立无关**。
+**即：即使域检查通过，验收仍可能失败。**
 
-这与第 189 轮 hsep_is_nonvacuous（前件有真有假）是同一主题的另一形态：
-那里用「假例」证明前件非恒真；这里用「可能改变的状态」证明 rfl 非空洞。
+seven_criteria：allCriteria.length = 7（rfl）
+criteria_split：[3 个 A 类] + [4 个 B 类] = 七（decide 枚举验证）
 
-**«同样是 trivial/rfl，内容可以天差地别» 是审读形式化代码的关键眼力。**
+**为什么「三 + 四 = 七」要单独证**：
+前者只给总数，后者验证**分组与总数一致** —— 防止分组遗漏或重复。
+**即：不只数总数，还验证分类完备。**
+元层枚举一旦有遗漏，下游的覆盖论证会整体失效。
 
-## 自我约束的一次执行
+## 两个模块的共同点：前置条件不可被主判定参数掩盖
 
-初版我给这条辨析写了一个合取式定理，其中包含
-`∧ CoreMustNotImportAnalysis` —— 这正是「True 值合取项」的语义空洞，
-是我从第 149 轮起一直警惕的东西。
+    Dimensions:   量纲不一致 ⟹ 调 gamma 无用
+    Meta.Domain:  入域失败 ⟹ 验收无意义
 
-**发现后立即删除该合取，改为只陈述有内容的部分
-（constructive_real_status_is_contentful），
-把对照关系留在注释里。**
-**注释可以引用空洞定理，但集成层的定理不该携带空洞合取项。**
+这与第 187 轮 Compactness 的「去掉 [Finite] 即失败」、
+第 188 轮 OptimalFit 的「sigma 被下确界决定」是同一族洞察：
+**有些东西不是可调参数，而是前提。**
 
-## 过程中的三次迭代
+## 又一次自我约束
 
-1. FCA 版参数类型不同（s : Set α vs Set K.GFCA）—— 拆成两条独立定理
-2. uClosure 需 open FateV2.Rules.T112Unary
-3. 删除空洞合取后定理体残缺，需重写
+初版我给「量纲是前置条件」写了
+`(sigma.d = P.errDim ∧ gamma ∈ Set.univ ∧ True → True)` 并用
+`fun _ => trivial` —— 这是**语义空洞**（第 149/170/174/176 轮同类错误）。
 
-**教训**：把「任意关系版」与「FCA 命名版」放进同一条定理容易失败，
-因为两者的作用对象类型可能不同（Set α vs Set K.GFCA）。
-**各自独立成条更稳。**
+发现后**先读真实签名**（isFitBoundaryDim_iff 的完整形态），
+再按真实签名重写。验收脚本已加入 `True → True` 模式检查。
+
+**教训**：写「精确分解」这类陈述时，**必须先把源 iff 的右端完整读出来**，
+否则会用 `True` 占位填补不确定的部分 —— 而占位符正是空洞的来源。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞（含 ∧ True / True = True 检查）
-    集成模块 lean=75 / olean=75（本轮文件 35976 字节）
+    无语义空洞（含 True → True 检查）
+    集成模块 lean=76 / olean=76（本轮文件 24800 字节）
 
 ## 引用图变化
 
-    真消费  582 -> 584  (+2)
-    假接线  88 -> 86    (-2)
-    孤立    379 -> 380
-    模块数  1049 -> 1050
+    真消费  584 -> 586  (+2)
+    假接线  86 -> 84    (-2)
+    孤立    380 -> 381
+    模块数  1050 -> 1051
+    假接线占比 8% -> 7%
 
 ## 累积
 
-集成模块 75 个，覆盖 116 个源模块。
+集成模块 76 个，覆盖 118 个源模块。

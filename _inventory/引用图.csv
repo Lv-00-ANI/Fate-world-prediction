@@ -74,7 +74,7 @@ Error.ChainErrorBudgetPredNTight,Error,3,1,1,真消费
 Error.ChainErrorBudgetTightWiring,Error,6,0,0,孤立
 Error.ContinuousEvalQ,Error,11,1,1,真消费
 Error.Decomposition,Error,15,4,3,真消费
-Error.Dimensions,Error,18,1,0,假接线
+Error.Dimensions,Error,18,2,1,真消费
 Error.EndToEndError,Error,24,5,1,真消费
 Error.ErrBandLink,Error,35,3,2,真消费
 Error.ErrBandLinkConsumer,Error,15,2,1,真消费
@@ -193,6 +193,7 @@ Integration.ConvergenceOptimalCapstone,Integration,4,0,0,孤立
 Integration.CouplingMonoConvCapstone,Integration,4,0,0,孤立
 Integration.DataIngestCapstone,Integration,5,0,0,孤立
 Integration.DecompositionCapstone,Integration,3,0,0,孤立
+Integration.DimensionsDomainCapstone,Integration,3,0,0,孤立
 Integration.DoPushforwardCapstone,Integration,5,0,0,孤立
 Integration.DSepLawRuleCapstone,Integration,4,0,0,孤立
 Integration.DSepQuoteCapstone,Integration,4,0,0,孤立
@@ -376,7 +377,7 @@ Meta.AssemblyMeta,Meta,14,2,1,真消费
 Meta.Context,Meta,17,4,1,真消费
 Meta.DeadPremiseAudit,Meta,27,1,1,真消费
 Meta.DeadPremiseAuditConsumer,Meta,18,0,0,孤立
-Meta.Domain,Meta,16,1,0,假接线
+Meta.Domain,Meta,16,2,1,真消费
 Meta.ExistingToolsAudit,Meta,0,0,0,孤立
 Meta.Gate,Meta,18,2,1,真消费
 Meta.GazeAlgebra,Meta,41,1,1,真消费
