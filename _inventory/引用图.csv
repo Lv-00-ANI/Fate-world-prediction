@@ -82,7 +82,7 @@ Error.ErrDefinitions,Error,27,2,1,真消费
 Error.ErrorBand,Error,5,2,1,真消费
 Error.ErrorBound,Error,35,6,3,真消费
 Error.ErrorBoundChain,Error,34,2,1,真消费
-Error.ErrorBoundChainConsumer,Error,5,1,0,假接线
+Error.ErrorBoundChainConsumer,Error,5,2,1,真消费
 Error.ErrorBoundE1,Error,8,1,1,真消费
 Error.ErrorBoundE1Euler,Error,6,0,0,孤立
 Error.ErrorBoundE2,Error,8,6,1,真消费
@@ -187,6 +187,7 @@ Integration.CausalRouteDoCapstone,Integration,3,0,0,孤立
 Integration.CfNecessityCapstone,Integration,3,0,0,孤立
 Integration.ChainBudgetGroundedCapstone,Integration,3,0,0,孤立
 Integration.CliqueSideCapstone,Integration,3,0,0,孤立
+Integration.CLMGcViewBoundCapstone,Integration,5,0,0,孤立
 Integration.CondMassAcceptsCapstone,Integration,4,0,0,孤立
 Integration.ConstructionCapstone,Integration,3,0,0,孤立
 Integration.ContractionObservationCapstone,Integration,4,0,0,孤立
@@ -811,7 +812,7 @@ Predict.SinkPeelCounterexample,Predict,5,2,0,假接线
 Predict.SinkPeelDiagnosis,Predict,1,1,0,假接线
 Predict.SinkPeelFinalVerdict,Predict,0,1,0,假接线
 Predict.SinkPeelGeneralRefutation,Predict,1,0,0,孤立
-Predict.SolutionCLMGcCounterexample,Predict,6,1,0,假接线
+Predict.SolutionCLMGcCounterexample,Predict,6,2,1,真消费
 Predict.SolutionCLMGcNote,Predict,0,0,0,孤立
 Predict.SplitFromDAG,Predict,17,7,6,真消费
 Predict.SplitFromDSepComplete,Predict,14,0,0,孤立
@@ -910,7 +911,7 @@ Predict.View6ElimComplete,Predict,13,0,0,孤立
 Predict.View6FactorSupport,Predict,31,1,1,真消费
 Predict.View6FactorSupportConsumer,Predict,10,0,0,孤立
 Predict.View6ZoneCut,Predict,19,0,0,孤立
-Predict.ViewOneCounterfactual,Predict,12,1,0,假接线
+Predict.ViewOneCounterfactual,Predict,12,2,1,真消费
 Predict.ViewTenThreeBlock,Predict,14,0,0,孤立
 Predict.ViewThreeCounterfactual,Predict,11,2,1,真消费
 Predict.WiringBackdoor,Predict,48,1,1,真消费
