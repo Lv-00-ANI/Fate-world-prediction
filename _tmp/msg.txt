@@ -1,96 +1,99 @@
-集成：CondIndepContraction + Observation 进入证明链（第 77 个 capstone，覆盖 2 个源模块）
+集成：ParametricEquiv + Core.Binder 进入证明链（第 78 个 capstone，覆盖 2 个源模块，一次通过）
 
 ## 新增
 
-FateWorld/FateV2/Integration/ContractionObservationCapstone.lean
+FateWorld/FateV2/Integration/ParametricBinderCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Modeling.CondIndepContraction（9 条真定理）—— 收缩律的空洞性与守卫
-    Modeling.Observation（9 条真定理）—— 观测两分支的不相容
+    Predict.ParametricEquiv（9 条真定理）—— 桥在商上良定义
+    Core.Binder（8 条真定理）—— 重名恒等性与数值项分派
 
 ## 四条组合定理
 
-  set_level_contraction_is_vacuous   集合层面收缩律空洞
-  algebra_level_needs_guard          代数层面无守卫则假
-  lossless_is_fully_determined       无损分支完全确定（h 是恒等）
-  branches_are_incompatible          两分支设计性不相容
+  qdetermined_gives_welldefined     Q-确定 ⟹ 可下降（良定义充分条件）
+  univ_case_unifies                 Q = univ 时两种等价重合
+  rename_identity_at_all_levels     恒等重名 = 恒等（任意层级）
+  numeric_separates_constructors    数值项谓词真的区分构造子
 
-## 核心一：一对相反的陷阱（本轮最重要的观察）
+## 核心一：良定义的条件 —— 等价的分辨率必须覆盖依赖的范围
 
-**集合层面**：condRel_contraction_is_vacuous
-  F (A ∪ D ∪ (B ∪ C)) ↔ F (A ∪ (B ∪ D) ∪ C)
-  两边并集**相等**，只差括号与顺序 ⟹ 对**任意 F** 成立 ⟹ **空洞**
+qDetermined_descends：若 bridge g 的成员关系只依赖 Qg ⊆ Q，
+则 b 在 ~_Q-类上良定义。
 
-**代数层面**：contraction_algebra_needs_guard
-  ¬ ∀ Q P R S U V, Q*S = R*P → U*P = Q*V → U*S = R*V
-  （取 Q=0,P=0,R=1,S=0,U=0,V=1 即失败）⟹ **过强则假**
+证明机制：s₁ ~_Q s₂（全 Q 上一致）⟹ q ∈ Qg ⊆ Q 上也一致
+⟹ 成员关系真值不变 ⟹ 类内取值相同。
 
-**«空洞 ⟹ 无内容» 与 «过强 ⟹ 假» 是一对陷阱，
-本模块把两个陷阱都标出来了。**
+**即：「只依赖 Q 的一部分」+「~_Q 是全 Q 上的一致」
+⟹ 「在类上不变」。**
 
-**标的自我警告**：写着「收缩律」的定理，若只看集合层面，什么也没说。
-正确的收缩律必须在概率层面表达（projMass_blockRel_iff 的乘法等式）
-且带守卫条件。
+⚠ **方向陷阱**：若依赖集**超出** Q（存在 q ∉ Q 被依赖），
+则 ~_Q 无法区分该 q 的差异 ⟹ 下降**失败**。
+正确方向是 Qg ⊆ Q，**不是**反向。
+**这是「良定义」类定理最常见的错误。**
 
-这与第 165 轮 sigmaBridge_not_trivially_true、
-第 186 轮 InvarianceContentful 的假变体是同一族：
-**证明「某表述太弱」与「某表述太强」同样重要。**
+## 核心二：退化情形有益 vs 空洞（与第 192 轮对照）
 
-## 核心二：设计立场 ≠ 数学定理
+univ_case_unifies：fullBridgeSetoid = bridgeSetoidOn bridge Set.univ
+这说明 bridgeSetoidOn 是 fullBridgeSetoid 的**推广**，
+后者是前者在 Q = univ 的特例。
+**于是关于 bridgeSetoidOn 的定理自动适用于 fullBridgeSetoid。**
 
-lossless_no_information : LosslessGivesNoInformation := trivial
+**«把特殊情形识别为一般情形的实例» 是减少重复定理的标准手法。**
 
-源文件紧跟注释明确说：
-  > 要获得信息必须走估计分支：这条**不是定理而是设计立场**，
-  > 故用 Prop 定义而非证明。
+这与第 192 轮 condRel_contraction_is_vacuous 的退化不同：
+  那里的退化是**空洞**（无内容）；
+  这里的退化是**有益的**（统一了两个定义）。
 
-**作者明确区分了「定理」与「设计立场」。**
+## 核心三：结构归纳的形状与项的形状一一对应
 
-若把设计立场伪装成定理（用 trivial 糊过去），读者会以为它有数学内容；
-而作者明说它是立场 —— 于是读者知道**不能用它做推理**。
+rename_id_iter：∀ k e, rename (iterRen k) e = e
 
-**«把设计立场与数学定理分开登记» 是本项目元层的纪律。**
+**为什么需要「带层级」版本**：lam 与 let_ 会提升层级（bvar 索引 +1）。
+进入 lam b 时必须用 iterRen (k+1) 而非 iterRen k。
+**若只有 k = 0 的版本，无法在 lam 内部递归** ——
+这正是对 k 做归纳的原因。
 
-lossless_is_fully_determined 则相反：两条 rfl **有内容**，
-它们刻画出 lossless 构造子的确切形态（h 是恒等、eta = none）。
-与第 191 轮「同样是 rfl，内容可以天差地别」相呼应。
+证明分支与构造子对应：
+  .lift t => rfl（提升不涉及变量绑定）
+  .lam b => congrArg lam (rec (k+1) b)（层级 +1）
+  .app f a => 两处 congrArg + trans
 
-## 又一次自我约束（第六次同类，已内化为流程）
+## 核心四：有区分力的谓词必须给出两侧例子
 
-初版我给「设计立场」也写了一条定理
-`lossless_no_information_is_stance : (LosslessGivesNoInformation) := ...`
-—— 这与我在同一文件里写的「本文件不把这条并入任何合取式定理」
-**自相矛盾**：它虽不在合取里，但**本身就是一条空洞定理**。
+numeric_bvar：bvar n **是**数值项
+not_numeric_lam：lam b **不是**数值项
 
-**发现后整条删除**，只在注释里讨论。
+**若只有前者，无法排除「Numeric 恒真」；
+加上后者才确认它是有区分力的谓词。**
 
-**规则升级**：空洞命题（True 值 / trivial 可证）**不应以任何形式
-进入集成层的定理列表**，包括「单独立条」。
-**注释可以讨论它们，定理列表不该包含它们。**
+这与第 189 轮 hsep_is_nonvacuous（前件有真有假）、
+第 190 轮「trivial 与 rfl 内容天差地别」是同一族纪律。
 
-## 过程中的两次修复
+## 两个模块的共同点
 
-1. 删除空洞定理后，其 /-- 文档注释**失去挂载对象**，
-   Lean 报「unexpected token 'end'; expected 'lemma'」
-   —— 改为段落注释 /-!
-2. 逐行删除时需精确匹配定理体末行，否则会残留半截
+    ParametricEquiv: 语义层的不变性（商上良定义），条件 = 依赖集 ⊆ Q
+    Core.Binder:     语法层的不变性（重名不改变项），条件 = 层级随 lam 递增
 
-**教训**：/-- 文档注释**必须紧跟一个声明**；
-只讨论而不声明的段落应用 /-!。
+**«不变性总是有条件的» 是本项目反复出现的主题。**
+
+## 一次通过
+
+读签名前置 + 照抄 open（Predict / ParametricEquiv / Core）。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    无语义空洞（含 True → True 检查）
-    集成模块 lean=77 / olean=77（本轮文件 29840 字节）
+    无语义空洞
+    集成模块 lean=78 / olean=78（本轮文件 29296 字节）
 
 ## 引用图变化
 
-    真消费  586 -> 588  (+2)
-    假接线  84 -> 82    (-2)
-    孤立    381 -> 382
-    模块数  1051 -> 1052
+    真消费  588 -> 590  (+2)
+    假接线  82 -> 80    (-2)
+    孤立    382 -> 383
+    模块数  1052 -> 1053
+    真消费占比 55% -> 56%
 
 ## 累积
 
-集成模块 77 个，覆盖 120 个源模块。
+集成模块 78 个，覆盖 122 个源模块。

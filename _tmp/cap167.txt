@@ -1,0 +1,15 @@
+﻿⚠ [3001/3003] Replayed FateWorld.FateV2.Core.Binder
+warning: FateWorld/FateV2/Core/Binder.lean:166:4: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Core/Binder.lean:166:13: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3003/3003] Built FateWorld.FateV2.Integration.ParametricBinderCapstone (20s)
+Build completed successfully (3003 jobs).
