@@ -209,6 +209,7 @@ Integration.ErrProfileCellsCapstone,Integration,4,0,0,孤立
 Integration.FirstLayerBoundCapstone,Integration,3,0,0,孤立
 Integration.FitBoundaryAlphaCapstone,Integration,4,0,0,孤立
 Integration.FiveModules2Capstone,Integration,7,0,0,孤立
+Integration.FiveModules3Capstone,Integration,5,0,0,孤立
 Integration.FiveModulesCapstone,Integration,4,0,0,孤立
 Integration.ForkRetreatCapstone,Integration,5,0,0,孤立
 Integration.FormalContextOptimalCapstone,Integration,4,0,0,孤立
@@ -501,7 +502,7 @@ Modeling.NaryMeasure,Modeling,4,2,2,真消费
 Modeling.NaryPointwise,Modeling,1,2,1,真消费
 Modeling.NaryProduct,Modeling,1,4,1,真消费
 Modeling.NaryRealSum,Modeling,1,2,1,真消费
-Modeling.NaryTrim,Modeling,3,1,0,假接线
+Modeling.NaryTrim,Modeling,3,2,1,真消费
 Modeling.NKernelValue,Modeling,23,0,0,孤立
 Modeling.Noise,Modeling,13,2,1,真消费
 Modeling.Observation,Modeling,17,2,1,真消费
@@ -516,7 +517,7 @@ Modeling.SCMGraphSemantics,Modeling,10,0,0,孤立
 Modeling.SCMKernel,Modeling,24,0,0,孤立
 Modeling.SCMSemantics,Modeling,6,21,12,真消费
 Modeling.Sigma,Modeling,11,3,1,真消费
-Modeling.SumMulSep,Modeling,6,1,0,假接线
+Modeling.SumMulSep,Modeling,6,2,1,真消费
 Modeling.SumMulSepFull,Modeling,10,2,1,真消费
 Modeling.SumSeparation,Modeling,2,1,0,假接线
 Modeling.T43CounterfactualAbduction,Modeling,24,0,0,孤立
@@ -597,7 +598,7 @@ Predict.CausalOnWorldModel,Predict,9,1,1,真消费
 Predict.CausalOnWorldModelAdjust,Predict,5,0,0,孤立
 Predict.CausalPath,Predict,11,9,7,真消费
 Predict.CausalRouteDo,Predict,12,6,4,真消费
-Predict.CausBayesBallEquiv,Predict,5,1,0,假接线
+Predict.CausBayesBallEquiv,Predict,5,2,1,真消费
 Predict.CFLattice,Predict,14,1,1,真消费
 Predict.CFLatticeGen,Predict,34,2,2,真消费
 Predict.CfPartialIdent,Predict,55,1,1,真消费
@@ -716,7 +717,7 @@ Predict.LMGcProjectionNote,Predict,0,1,0,假接线
 Predict.LMGcRouteHistory,Predict,0,1,0,假接线
 Predict.LMGGlobalMarkovRoute5,Predict,13,0,0,孤立
 Predict.MacroShiftsMicro,Predict,2,0,0,孤立
-Predict.MainTheoremC,Predict,4,1,0,假接线
+Predict.MainTheoremC,Predict,4,2,1,真消费
 Predict.MainTheoremCFinal,Predict,6,2,1,真消费
 Predict.MarkovBridge,Predict,5,0,0,孤立
 Predict.MarkovBridgeAncestral,Predict,3,2,1,真消费
@@ -1041,7 +1042,7 @@ Rules.T112FCAPolar,Rules,7,3,1,真消费
 Rules.T112FCASpecific,Rules,112,1,1,真消费
 Rules.T112FCASpecific2,Rules,15,0,0,孤立
 Rules.T112FCATheorems,Rules,14,2,1,真消费
-Rules.T112PairProbe,Rules,8,1,0,假接线
+Rules.T112PairProbe,Rules,8,2,1,真消费
 Rules.T112SecondQuotient,Rules,66,2,1,真消费
 Rules.T112UnaryClosure,Rules,9,2,2,真消费
 Rules.T611Full,Rules,32,1,1,真消费
