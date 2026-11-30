@@ -1,0 +1,10 @@
+﻿⚠ [3004/3006] Replayed FateWorld.FateV2.Rules.RuleSet
+warning: FateWorld/FateV2/Rules/RuleSet.lean:112:24: This simp argument is unused:
+  Support.empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [empty, support] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3006/3006] Built FateWorld.FateV2.Integration.CounterfactualOperatorCapstone (12s)
+Build completed successfully (3006 jobs).

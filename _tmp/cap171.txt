@@ -1,0 +1,21 @@
+﻿⚠ [3004/3006] Replayed FateWorld.FateV2.Rules.RuleSet
+warning: FateWorld/FateV2/Rules/RuleSet.lean:112:24: This simp argument is unused:
+  Support.empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [empty, support] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [3006/3006] Building FateWorld.FateV2.Integration.CounterfactualOperatorCapstone (95s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\CounterfactualOperatorCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\CounterfactualOperatorCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\CounterfactualOperatorCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\CounterfactualOperatorCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\CounterfactualOperatorCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/CounterfactualOperatorCapstone.lean:206:5: unknown namespace `FateV2.Rules.OperatorInstance`
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.CounterfactualOperatorCapstone
+lake.exe : error: build failed
+所在位置 行:6 字符: 1
++ & lake build FateWorld.FateV2.Integration.CounterfactualOperatorCapst ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

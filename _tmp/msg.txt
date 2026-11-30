@@ -1,100 +1,99 @@
-集成：SigmaFeasible + ConcreteBridgeQuant 进入证明链（第 80 个 capstone，覆盖 2 个源模块）
-
-## 里程碑
-
-集成模块总数达 **80**，覆盖 **126 个源模块**。
-假接线从最初的 351 降至 **76**，真消费从 319 升至 **594**。
+集成：CounterfactualAlgebra + OperatorInstance 进入证明链（第 81 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SigmaFeasibleBridgeCapstone.lean
+FateWorld/FateV2/Integration/CounterfactualOperatorCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.SigmaFeasible（8 条真定理）—— sigma 可行集恰为非负
-    Predict.ConcreteBridgeQuant（8 条真定理）—— 签名单调但等价类不单调
+    Predict.CounterfactualAlgebra（8 条真定理）—— do 算子的三层缺陷
+    Rules.OperatorInstance（8 条真定理）—— 支撑单调的传递
 
-## 四条组合定理
+## 三条组合定理
 
-  feasible_set_is_exactly_nonneg   可行集 = Set.Ici 0（集相等）
-  uniqueness_and_surjectivity      唯一性 + 满性
-  signatures_monotone_but_equiv_not  观测单调但 Equiv1 不单调
-  quotient_card_fixed_bound        等价类数的固定上界
+  cfe_equiv_and_do_disrespects_it   等价关系成立，但 do 不尊重它
+  do_idempotent_but_not_injective   幂等但不单射（不矛盾）
+  support_mono_transfers            支撑单调沿流水线传递（两级）
+  alpha_is_trivially_monotone       α 的空支撑自动单调
 
-## 核心一：「范围 + 唯一性 + 满性」= 概念被完全刻画
+## 核心一：do 算子的三层缺陷（完整反面画像）
 
-feasible_set_eq_nonneg：{σ | ∃ W, HasFitBoundary W σ} = Set.Ici 0
+    do_not_compatible_with_cf   商层面失效（不尊重 CFEquiv）
+    do_not_injective            信息层面失效（丢信息）
+    do_degeneration             结构层面失效（结果过于简单）
 
-**注意这是集相等（=），不是单向包含**：
-  方向一：有边界 ⟹ σ ≥ 0
-  方向二：任何 σ > 0 都可实现（用 profConst 常数剖面**构造**）
+**只给任一条都会得出片面评估**：
+  只知「不单射」⟹ 以为 do 只是有损，但至少良定义
+  只知「不兼容」⟹ 不知道它是否单射
 
-若只有「可行 ⟹ 非负」，读者会以为可行集是 [0,∞) 的**子集**。
-= 说明恰好是整个非负半轴 —— **没有遗漏任何非负值**。
+**三条合起来才是完整的反面画像。**
 
-三者合起来是完整刻画：
-  范围（可行 ⟺ 非负）+ 唯一性（同剖面 σ 唯一）+ 满性（每个正的都可达）
+**与第 193 轮 qdetermined_gives_welldefined 正反对照**：
+  那里给出「何时可以在商上良定义」的**充分条件**；
+  这里给出「do 不满足该条件」的**具体反例**。
+**正反两条合起来，才是「良定义性」的完整讨论。**
 
-**演进链**：
-  第 165 轮问唯一性 → 第 188 轮问是否等于可计算量 → **第 195 轮问可行集范围**
+## 核心二：幂等不蕴含单射
 
-## 核心二：观测变大 ⟹ 等价类变**细**（方向陷阱）
+do_idempotent：doY (doY M) = doY M
+do_not_injective：∃ M ≠ M', doY M = doY M'
 
-signature_mono_of_step_subset：step ⊆ step' ⟹ ObsInt 单调
-equiv1_not_mono：存在 step ⊆ step' 与 s t 使
-  Equiv1 step' s t 成立 **但** Equiv1 step s t **不**成立
+**两者完全相容**（常函数既幂等又不单射）。
 
-**初看很自然：「step 变大，Equiv1 也该变大」（观测更多了）。
-但事实相反**：
+**«幂等不蕴含单射» 必须被明确指出**，否则读者可能误以为
+「do 幂等 ⟹ do 可逆」（那会得出错误结论）。
 
-Equiv1 基于**观测等价**定义，观测**变大**意味着**更容易区分** ——
-于是原本等价的 s t 可能**变得不等价**。
+与第 178 轮 DoLawWorldModel 的 doWorld_idempotent 对照：
+  那里 do 在**世界模型层**幂等且行为良好；
+  这里 do 在**反事实层**幂等但**不单射、不兼容**。
+**即：同一个「幂等」性质在两个层次上的上下文完全不同。**
 
-**即：Equiv1 对 step 至多是反单调的。**
+## 核心三：单调性的传递（逐点 → 列表）
 
-这正是第 168 轮 DSeparation「阻断单调 + 分离反单调」的同类现象：
-**底层关系单调，导出的等价/分离关系反单调。**
+runPipeline_support_mono：若每个 op ∈ p 单调，则支撑只增。
+证明是结构归纳：nil 用自反；cons 用 hd 单调 + 归纳假设传递。
+**即：逐点性质沿列表结构累积。**
 
-⚠ 若只看第一条，会得出**相反**结论。
-**«观测变大 ⟹ 区分更细 ⟹ 等价类变细» 必须被显式指出。**
+两级（单条判定 / 整个规则集）逻辑相同，只是容器从 Judgment 换成 RuleSet，
+后者需要额外的 flatMap 处理。
 
-## 核心三：界固定而划分可变
+alphaOfData_support_empty：α 的支撑为空（rfl）。
+**空支撑自动满足单调（空集是任何集合的子集）** ——
+所以 α **无条件**是单调算子，不需任何验证即可进入流水线。
 
-equiv1_quot_card_le_pow：类数 ≤ |Action → Set Resp|
-
-Equiv1 由 fullSignature 的核定义，故类数 ≤ 签名的可能取值数。
-**即：等价类计数由签名的类型界定，与 step 的具体内容无关。**
-
-随 equiv1_not_mono 一起看：**界固定，但具体划分可随 step 变化**。
-两者不矛盾 —— 这是「定量上界」与「定性行为」分离的标准例子。
+**«空支撑 ⟹ 自动单调» 说明 SupportMonotone 并非处处费力。**
 
 ## 两个模块的共同点
 
-    SigmaFeasible:        能给出等式的给等式（集相等）
-    ConcreteBridgeQuant:  只能给方向的必须配反例
+    CounterfactualAlgebra: 一个算子可以做错什么（完整画像）
+    OperatorInstance:      一组算子如何正确组合（传递律）
 
-**«能给出等式的给等式，只能给方向的必须配反例» 是本项目的标准。**
+**前者是单算子的性质，后者是复合的传递 —— 合起来才是算子理论的两面。**
+
+这与第 173 轮 OpsAlgebra（复合是否结合）互补：
+那里问复合的**结合律**，这里问复合是否**保持单调**。
 
 ## 过程中的一次失败
 
-SCM / Action / Resp 是**变量**（源文件 variable 声明），
-我在定理里当成**类型名**用，需补 variable {SCM : Type u} 等声明。
+FateV2.Rules.OperatorInstance 不是命名空间 ——
+该文件的定理直接在 FateV2.Rules 下（无子命名空间），
+故 open FateV2.Rules 已足够，多余的那行导致「unknown namespace」。
 
-**教训**：源文件顶部的 `variable {SCM : Type u}` 意味着 SCM 是**类型变量**
-而非具体类型，集成层的定理必须同样声明它。
+**教训**：文件名带 OperatorInstance **不代表**有同名命名空间。
+必须以文件中实际的 namespace 行为准，而非文件名。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=80 / olean=80（本轮文件 36904 字节）
+    集成模块 lean=81 / olean=81（本轮文件 32000 字节）
 
 ## 引用图变化
 
-    真消费  592 -> 594  (+2)
-    假接线  78 -> 76    (-2)
-    孤立    384 -> 385
-    模块数  1054 -> 1055
+    真消费  594 -> 596  (+2)
+    假接线  76 -> 74    (-2)
+    孤立    385 -> 386
+    模块数  1055 -> 1056
 
 ## 累积
 
-集成模块 80 个，覆盖 126 个源模块。
+集成模块 81 个，覆盖 128 个源模块。
