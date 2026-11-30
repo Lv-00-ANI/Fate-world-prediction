@@ -134,7 +134,7 @@ Error.LipschitzTransfer,Error,11,1,0,假接线
 Error.LoopBound,Error,7,1,0,假接线
 Error.LoopBoundReal,Error,19,1,1,真消费
 Error.Loss,Error,5,5,2,真消费
-Error.MainLoopSupportBridge,Error,12,1,0,假接线
+Error.MainLoopSupportBridge,Error,12,2,1,真消费
 Error.MonoConvReal,Error,3,3,1,真消费
 Error.NoiseIdentifiability,Error,7,0,0,孤立
 Error.ObsErrorRandom,Error,5,2,1,真消费
@@ -235,6 +235,7 @@ Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.SupportCacheCapstone,Integration,4,0,0,孤立
+Integration.SupportInvarianceCapstone,Integration,4,0,0,孤立
 Integration.T112QuotientCapstone,Integration,4,0,0,孤立
 Integration.T1KernelCapstone,Integration,3,0,0,孤立
 Integration.ThreeNodeRebaseCapstone,Integration,4,0,0,孤立
@@ -376,7 +377,7 @@ Meta.ExistingToolsAudit,Meta,0,0,0,孤立
 Meta.Gate,Meta,18,2,1,真消费
 Meta.GazeAlgebra,Meta,41,1,1,真消费
 Meta.ICPCoverage,Meta,7,0,0,孤立
-Meta.InvarianceContentful,Meta,14,1,0,假接线
+Meta.InvarianceContentful,Meta,14,2,1,真消费
 Meta.Ledger,Meta,20,2,1,真消费
 Meta.T04NotationFidelity,Meta,8,0,0,孤立
 Meta.T65QuotientOp,Meta,7,0,0,孤立

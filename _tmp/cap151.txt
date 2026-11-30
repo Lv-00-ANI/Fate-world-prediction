@@ -1,0 +1,61 @@
+﻿⚠ [2200/2207] Replayed FateWorld.FateV2.Modeling.CoreBasics
+warning: FateWorld/FateV2/Modeling/CoreBasics.lean:72:25: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2205/2208] Replayed FateWorld.FateV2.Error.FitBoundary
+warning: FateWorld/FateV2/Error/FitBoundary.lean:978:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [2260/2263] Replayed FateWorld.FateV2.Loop.MainLoop
+warning: FateWorld/FateV2/Loop/MainLoop.lean:146:56: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [2263/2263] Building FateWorld.FateV2.Integration.SupportInvarianceCapstone (20s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Integration\SupportInvarianceCapstone.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\SupportInvarianceCapstone.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Integration\SupportInvarianceCapstone.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\SupportInvarianceCapstone.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Integration\SupportInvarianceCapstone.setup.json --json
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:158:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  S
+has type `SuppProfile` which does not have the necessary form.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:160:26: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  S
+has type `SuppProfile` which does not have the necessary form.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:161:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  S
+has type `SuppProfile` which does not have the necessary form.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:164:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  S
+has type `SuppProfile` which does not have the necessary form.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:165:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  S
+has type `SuppProfile` which does not have the necessary form.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:166:3: Unknown identifier `paused_iff_supp_le_threshold`
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:167:3: Unknown identifier `always_paused_forces_boundary_support`
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:188:39: Function expected at
+  Achievable
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `Achievable` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean:189:2: Unknown identifier `two_sources_are_distinct`
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Integration.SupportInvarianceCapstone
+lake.exe : error: build failed
+所在位置 行:6 字符: 1
++ & lake build FateWorld.FateV2.Integration.SupportInvarianceCapstone 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

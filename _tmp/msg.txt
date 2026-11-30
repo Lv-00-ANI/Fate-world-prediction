@@ -1,80 +1,89 @@
-集成：Core.Pointwise + Error.AudUnivLayer2 进入证明链（第 70 个 capstone，覆盖 2 个源模块）
-
-## 里程碑
-
-集成模块总数达 **70**，覆盖 **106 个源模块**。
-假接线从最初的 351 降至 **96**，真消费从 319 升至 **574**。
+集成：MainLoopSupportBridge + InvarianceContentful 进入证明链（第 71 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/PointwiseUnivCapstone.lean
+FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Core.Pointwise（11 条真定理）—— 全称命题的逐点化
-    Error.AudUnivLayer2（11 条真定理）—— 审计层的 ∀-形式补强
+    Error.MainLoopSupportBridge（11 条真定理）—— 支持度门槛与暂停
+    Meta.InvarianceContentful（11 条真定理）—— invariance 槽位内容化
 
-## 五条组合定理
+## 四条组合定理
 
-  traj_solution_unique        递推方程的解唯一（逐点形式）
-  alter_comm_and_congr        干预可交换（逐点形式）
-  predict_congr_at_point      逐点相等可复合
-  scaling_sharp_for_all       缩放锐性对所有 k > 0（∀-形式）
-  epsilon_eq_m_is_critical    ε = m 恰在临界点（∀-形式）
-  no_convex_no_uniqueness     无凸性 ⟹ 边界不唯一（∃-形式）
+  pause_condition_and_degeneracy   暂停条件（≤）+ 恒暂停的退化后果
+  achievable_and_supported_distinct  两判据不可合并
+  invariance_is_const_and_not_automatic  不变 ⟺ 常函数 + 非自动成立
+  contentful_invariance_is_meaningful    内容化成功 + 该槽位非恒真
 
-## 核心观察：两个模块的方向**恰好相反**
+## 核心一：边界取 ≤ 还是 < 有实际后果
 
-    Core.Pointwise:      全称 → 具体（在具体点实例化）
-    Error.AudUnivLayer2: 具体 → 全称（从存在升到 ∀）
+paused_iff_supp_le_threshold 用 ≤ —— 于是**恰等于**阈值时判为暂停；
+而 SuppProfile.Supported 在同一情形判为**充足**（源文件登记）。
+**这是一个真实分歧，必须显式登记。**
 
-**这是同一个项目里两条相反方向的工程需求：**
-  需要**可操作性** ⟹ 逐点化（省掉下游的 funext）；
-  需要**强结论**   ⟹ ∀-形式（排除「只在特例成立」）。
+always_paused_forces_boundary_support 把分歧逼到极端：
+若对所有 γ 都暂停，则任何可行 γ₀ 处 supp γ₀ **恰等于** s。
+**即「恒暂停」只能发生在「支持度处处恰在边界」的退化情形。**
+若阈值取 <，这个退化就不会出现 ——
+**所以「取 ≤ 还是 <」是一个有实际后果的设计决定。**
 
-**两个模块的存在本身说明作者意识到了这个张力，
-并为两侧各提供了一套接口 —— 这是把「工程可用性」与
-「数学强度」同时考虑的证据。**
+two_sources_are_distinct 更根本：存在 W, σ 使**任何** S, s
+都不满足 Achievable W S σ s。
+**即：Achievable 与 Supported 不是「同一概念的两种表述」，
+而是两个真正不同的概念。**
 
-## 形式的选择由命题性质决定
+## 核心二：把 True 换成有内容的命题
 
-AudUnivLayer2 里前几条是 ∀-形式（更强），
-而 no_convex_no_uniqueness 是 ∃-形式 —— 因为它证的是**否定**：
+源文件说明：Adjudication.extendedDataLayer 的 invariance 填 True（无内容）。
+方案 D 把它换成有内容的命题。
 
-  要证「总是成立」⟹ ∀-形式（越强越好）
-  要证「不总是成立」⟹ ∃-形式（一个反例足够）
+invariance_iff_const：不变 ⟺ 常函数（需 [Nonempty E]）。
+  **若 E 为空，「对所有 e e'」空真成立，但「存在 c」需要构造** ——
+  空类型上两者可能不等价。「空真 vs 有内容」的分界正是这个前提的作用。
 
-**形式不是随意选的，而由命题的性质决定。**
+invariance_fails_of_nontrivial_fin2：Fin 2 上存在非不变函数
+  ⟹ **不变性不自动成立**，是有内容的约束。
 
-epsilon_eq_m_is_critical 的内容：m + (-m) = 0 故 sgn 为 0，
-而 sgn m = 1 —— 两者不同，即 **ε = m 恰在临界点，符号判定翻转**。
-「对所有 m > 0」说明这是结构性临界行为，不是特殊值的巧合。
+**关键的对照组**：contentfulDataLayer_false_variant 说明
+invariance 槽位**不是恒真**的 —— True 之外还有可判定的实质取值。
 
-## 过程中的四次迭代（本轮最难）
+只给「内容化成功」⟹ 以为「反正填什么都能证」；
+加上「存在假填充」⟹ 才知道**该槽位真的能区分不同的填充**。
 
-1. Pointwise 的子命名空间（Traj / Alter / Predict）需逐个 open
-2. trajGen 在 Model.TrajGenDeterministic
-3. Plan / alter 在 Predict.InterventionSelection
-4. **宇宙参数错位**：ι 与 A 的 `Type u` 在声明前就被使用
-   —— 需把合并定理**拆成两个独立定理**，各自显式声明宇宙
+**这正是「消除无内容占位」的完整论证**：
+不是把 True 换成碰巧为真的命题，
+而是换成**有真假之分**的命题。
 
-**教训 1**：一个文件内的定理可能分散在 5+ 个子命名空间，必须逐个 open。
-**教训 2**：跨模块合并定理时，**宇宙参数顺序**可能导致类型不匹配；
-把「不同宇宙的参数」放进同一定理容易失败，
-**拆成两个定理反而更稳**。
+这与第 165 轮 Sigma 的否定平凡性、第 149 轮我自己引入的
+「True := trivial 语义空洞」是同一主题的两面：
+前者发现并登记已有代码里的空洞；后者避免自己引入空洞。
+**两者共同构成本项目的「无空洞」标准。**
+
+## 过程中的四次迭代
+
+1. MainLoopSupport 命名空间未 open
+2. SuppProfile / Achievable 在 FateV2.Error.R_SupportBound
+3. **ErrProfileWeak 解析到 FateV2.Error.ErrProfileWeak，而源用 Core.ErrProfileWeak**
+   —— 补 open FateV2.Error.Core
+4. 前三次前各自出现 field notation 错误，逐层排查
+
+**教训**：同名类型在两个命名空间存在时（ErrProfileWeak 在 Core 与 Error
+都有），**必须照抄源文件的完整 open 列表**，不能只补看起来明显的那些。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=70 / olean=70（全部编译，本轮文件 44936 字节）
+    集成模块 lean=71 / olean=71（全部编译，本轮文件 30024 字节）
 
 ## 引用图变化
 
-    真消费  572 -> 574  (+2)
-    假接线  98 -> 96    (-2)
-    孤立    374 -> 375
-    模块数  1044 -> 1045
+    真消费  574 -> 576  (+2)
+    假接线  96 -> 94    (-2)
+    孤立    375 -> 376
+    模块数  1045 -> 1046
+    真消费占比 54% -> 55%
 
 ## 累积
 
-集成模块 70 个，覆盖 106 个源模块。
+集成模块 71 个，覆盖 108 个源模块。
