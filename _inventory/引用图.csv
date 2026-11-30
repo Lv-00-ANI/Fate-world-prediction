@@ -175,6 +175,7 @@ Export.Coupling,Export,41,2,1,真消费
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.AdjustmentUnifiedCapstone,Integration,3,0,0,孤立
+Integration.BackdoorInterveneCapstone,Integration,5,0,0,孤立
 Integration.BandLinkAxiomCapstone,Integration,5,0,0,孤立
 Integration.BridgeA1Capstone,Integration,3,0,0,孤立
 Integration.BridgeFinalCapstone,Integration,3,0,0,孤立
@@ -248,7 +249,7 @@ Integration.VerdictLatticeCapstone,Integration,4,0,0,孤立
 Integration.WiringFrontdoorCapstone,Integration,2,0,0,孤立
 Integration.WorldModelAssemblyCapstone,Integration,3,0,0,孤立
 Loop.AdaptiveEtaConsumer,Loop,21,0,0,孤立
-Loop.BackdoorPremisesCheck,Loop,10,1,0,假接线
+Loop.BackdoorPremisesCheck,Loop,10,2,1,真消费
 Loop.BanachFixedPoint,Loop,6,1,1,真消费
 Loop.BoundWriteBack,Loop,46,17,15,真消费
 Loop.CapstoneDriftFromObs,Loop,9,2,1,真消费
@@ -672,7 +673,7 @@ Predict.GraphOps,Predict,12,6,5,真消费
 Predict.GraphToProbView17,Predict,34,1,1,真消费
 Predict.GraphToProbView17Consumer,Predict,6,0,0,孤立
 Predict.GraphToProbView7,Predict,25,3,2,真消费
-Predict.Intervene,Predict,18,1,0,假接线
+Predict.Intervene,Predict,18,2,1,真消费
 Predict.InterventionGeneral,Predict,29,0,0,孤立
 Predict.InterventionSelection,Predict,46,6,5,真消费
 Predict.InterventionSharp,Predict,11,1,1,真消费
