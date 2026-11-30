@@ -216,6 +216,7 @@ Integration.OptimalityChainCapstone,Integration,4,0,0,孤立
 Integration.OptimalStopRevClosureCapstone,Integration,4,0,0,孤立
 Integration.PearlLawRuleCapstone,Integration,3,0,0,孤立
 Integration.PearlSigmaCapstone,Integration,4,0,0,孤立
+Integration.PeelCompactnessCapstone,Integration,4,0,0,孤立
 Integration.PointwiseUnivCapstone,Integration,6,0,0,孤立
 Integration.PolarSupportCapstone,Integration,4,0,0,孤立
 Integration.PredictBatch1,Integration,3,0,0,孤立
@@ -557,7 +558,7 @@ Predict.BridgeStrategy1TopoPeel,Predict,15,0,0,孤立
 Predict.BridgeStrategy4CoordSlice,Predict,16,0,0,孤立
 Predict.BridgeStrategy5FiberBijection,Predict,10,1,0,假接线
 Predict.BridgeThreeNode,Predict,15,2,1,真消费
-Predict.BridgeView2Elimination,Predict,17,1,0,假接线
+Predict.BridgeView2Elimination,Predict,17,2,1,真消费
 Predict.BridgeView3AtomStratification,Predict,15,0,0,孤立
 Predict.BridgeView9EdgeKernel,Predict,33,1,1,真消费
 Predict.BridgeView9EdgeKernelConsumer,Predict,15,0,0,孤立
@@ -933,7 +934,7 @@ Rules.AlphaRulesLocal,Rules,5,2,2,真消费
 Rules.AlphaStatistical,Rules,25,0,0,孤立
 Rules.CellDiameter,Rules,16,0,0,孤立
 Rules.Classification,Rules,95,9,7,真消费
-Rules.Compactness,Rules,15,1,0,假接线
+Rules.Compactness,Rules,15,2,1,真消费
 Rules.Completeness,Rules,39,9,6,真消费
 Rules.CompNotCommutative,Rules,15,3,3,真消费
 Rules.ComposeDefault,Rules,8,0,0,孤立

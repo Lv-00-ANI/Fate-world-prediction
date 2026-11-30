@@ -1,89 +1,93 @@
-集成：MainLoopSupportBridge + InvarianceContentful 进入证明链（第 71 个 capstone，覆盖 2 个源模块）
+集成：BridgeView2Elimination + Compactness 进入证明链（第 72 个 capstone，覆盖 2 个源模块）
 
 ## 新增
 
-FateWorld/FateV2/Integration/SupportInvarianceCapstone.lean
+FateWorld/FateV2/Integration/PeelCompactnessCapstone.lean
 
 一次覆盖两个 0-stub 模块：
-    Error.MainLoopSupportBridge（11 条真定理）—— 支持度门槛与暂停
-    Meta.InvarianceContentful（11 条真定理）—— invariance 槽位内容化
+    Predict.BridgeView2Elimination（11 条真定理）—— 汇点消元（peeling）
+    Rules.Compactness（11 条真定理）—— 有限背景下的紧致性
 
 ## 四条组合定理
 
-  pause_condition_and_degeneracy   暂停条件（≤）+ 恒暂停的退化后果
-  achievable_and_supported_distinct  两判据不可合并
-  invariance_is_const_and_not_automatic  不变 ⟺ 常函数 + 非自动成立
-  contentful_invariance_is_meaningful    内容化成功 + 该槽位非恒真
+  peel_one_factor               剥皮：把一个因子从乘积拆出来
+  sink_elimination_with_witness  汇点消元 + 具体实例
+  finite_reduction              任意属性集可降到有限子集
+  compactness_and_its_failure   紧致性 + 去掉有限性前提即失效
 
-## 核心一：边界取 ≤ 还是 < 有实际后果
+## 核心一：剥皮是消元的标准一步
 
-paused_iff_supp_le_threshold 用 ≤ —— 于是**恰等于**阈值时判为暂停；
-而 SuppProfile.Supported 在同一情形判为**充足**（源文件登记）。
-**这是一个真实分歧，必须显式登记。**
+peel：mass (univ \ {v}) (∏ u, φ u y) x
+      = (∑ a, φ v (unpin v x a)) * ∏ u ∈ (univ \ {v}), φ u x
 
-always_paused_forces_boundary_support 把分歧逼到极端：
-若对所有 γ 都暂停，则任何可行 γ₀ 处 supp γ₀ **恰等于** s。
-**即「恒暂停」只能发生在「支持度处处恰在边界」的退化情形。**
-若阈值取 <，这个退化就不会出现 ——
-**所以「取 ≤ 还是 <」是一个有实际后果的设计决定。**
+它把「对 v 求和的边缘化」与「其余因子的乘积」**分离** ——
+右端是「一个求和」×「一个乘积」，不再嵌套。
 
-two_sources_are_distinct 更根本：存在 W, σ 使**任何** S, s
-都不满足 Achievable W S σ s。
-**即：Achievable 与 Supported 不是「同一概念的两种表述」，
-而是两个真正不同的概念。**
+**这是因子图上 variable elimination 的核心操作**：
+一旦拆开，v 就可以被「消掉」（其影响吸收进那个求和）。
 
-## 核心二：把 True 换成有内容的命题
+⚠ 前提 hread 不可省：要求其余因子不依赖 v 的取值，
+否则 v 的求和无法独立出来。
 
-源文件说明：Adjudication.extendedDataLayer 的 invariance 填 True（无内容）。
-方案 D 把它换成有内容的命题。
+sink_elim_law 升级为存在性定理：汇点（无出边）⟹ 其他因子不依赖 v
+⟹ 求和可独立。**若 v 不是汇点（是某处的父节点），分解失效。**
+**即：图结构（汇点）正是分解可行性的来源。**
 
-invariance_iff_const：不变 ⟺ 常函数（需 [Nonempty E]）。
-  **若 E 为空，「对所有 e e'」空真成立，但「存在 c」需要构造** ——
-  空类型上两者可能不等价。「空真 vs 有内容」的分界正是这个前提的作用。
+demo_factorizes 提供可运行的见证 ——
+若库里没有任何满足 FactorizesC 的实例，那条定理就是空洞的。
 
-invariance_fails_of_nontrivial_fin2：Fin 2 上存在非不变函数
-  ⟹ **不变性不自动成立**，是有内容的约束。
+## 核心二：紧致性 + 无反例不可省
 
-**关键的对照组**：contentfulDataLayer_false_variant 说明
-invariance 槽位**不是恒真**的 —— True 之外还有可判定的实质取值。
+exists_finite_subset_same_polarDown：坏对象集有限（因对象背景有限），
+给每个坏对象配「反例属性」，收集即可 ——
+**只需有限多条属性就能挡住所有不在 polarDown A 里的对象。**
 
-只给「内容化成功」⟹ 以为「反正填什么都能证」；
-加上「存在假填充」⟹ 才知道**该槽位真的能区分不同的填充**。
+compact_models 是推论：Models A B ⟹ 存在有限 A₀ ⊆ A 也 Models。
 
-**这正是「消除无内容占位」的完整论证**：
-不是把 True 换成碰巧为真的命题，
-而是换成**有真假之分**的命题。
+**反例 compact_models_fails_without_finite_G 是本轮最重要的**：
+对象背景非有限时，存在 A, B 使 Models A B 成立
+但没有有限子集 A₀ 满足 Models A₀ B。
 
-这与第 165 轮 Sigma 的否定平凡性、第 149 轮我自己引入的
-「True := trivial 语义空洞」是同一主题的两面：
-前者发现并登记已有代码里的空洞；后者避免自己引入空洞。
-**两者共同构成本项目的「无空洞」标准。**
+反例是**具体见证式**的：给出 Kce, Ace, Bce 并**分别验证**：
+  Kce.Models Ace Bce 为真
+  对任意有限子集 Models 为假
 
-## 过程中的四次迭代
+**这与第 179 轮 BridgeThreeNode 的撞子反例是同一模式**：
+不只说「存在反例」，而是验证反例满足其余前提 ——
+使「必要性」的论证无懈可击。
 
-1. MainLoopSupport 命名空间未 open
-2. SuppProfile / Achievable 在 FateV2.Error.R_SupportBound
-3. **ErrProfileWeak 解析到 FateV2.Error.ErrProfileWeak，而源用 Core.ErrProfileWeak**
-   —— 补 open FateV2.Error.Core
-4. 前三次前各自出现 field notation 错误，逐层排查
+## 两个模块的共同点：局部化
 
-**教训**：同名类型在两个命名空间存在时（ErrProfileWeak 在 Core 与 Error
-都有），**必须照抄源文件的完整 open 列表**，不能只补看起来明显的那些。
+    BridgeView2Elimination:  把一个变量从全局乘积中独立出来
+    Compactness:             把无限属性集缩到一个有限子集
+
+**两者都需要精确的条件**（汇点 / 对象背景有限），
+**且各带一个反例/边界**证明条件不可省。
+
+**«局部化 + 条件精确 + 反例验证» 是本项目证明工程的标准三段。**
+
+## 过程中的两次迭代
+
+1. demo_factorizes 在 FateV2.Predict.BridgeView2.Demo 子命名空间
+2. compact_models 的 K 是**显式变量**（variable (K : FormalCtx)），
+   须写 K.compact_models h 而非 compact_models h
+
+**教训**：`variable (K : ...)`（圆括号 = 显式）与 `variable {K : ...}`
+（花括号 = 隐式）决定调用形式，必须看清源文件用的是哪种。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
     无语义空洞
-    集成模块 lean=71 / olean=71（全部编译，本轮文件 30024 字节）
+    集成模块 lean=72 / olean=72（全部编译，本轮文件 46192 字节）
 
 ## 引用图变化
 
-    真消费  574 -> 576  (+2)
-    假接线  96 -> 94    (-2)
-    孤立    375 -> 376
-    模块数  1045 -> 1046
-    真消费占比 54% -> 55%
+    真消费  576 -> 578  (+2)
+    假接线  94 -> 92    (-2)
+    孤立    376 -> 377
+    模块数  1046 -> 1047
 
 ## 累积
 
-集成模块 71 个，覆盖 108 个源模块。
+集成模块 72 个，覆盖 110 个源模块。
