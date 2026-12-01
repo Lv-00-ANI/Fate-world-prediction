@@ -1,116 +1,108 @@
-集成：五模块三（NaryTrim / SumMulSep / CausBayesBallEquiv / MainTheoremC / T112PairProbe）
-      —— 第 90 个 capstone，覆盖 5 个源模块
+集成：六模块（BridgeEquiv / BridgeProof / NaryGeneric / NaryKernel /
+             BackdoorSepNumeric / CliqueDecompositionGenuine）
+      —— 第 91 个 capstone，覆盖 6 个源模块
 
 ## 新增
 
-FateWorld/FateV2/Integration/FiveModules3Capstone.lean
+FateWorld/FateV2/Integration/SixModulesCapstone.lean
 
-一次覆盖五个 0-stub 模块（3/3/3/3/3 条定理）。
+一次覆盖六个 0-stub 模块（2/2/2/2/2/2 条定理）。
 
-## 五条组合定理
+## 四条组合定理
 
-  trim_detailed              trim 的完整刻画（可测 + 包含 + 测度等式）
-  extend_and_shadow          延拓成员性 + 一致性 + 影子良定义
-  bayesball_equiv_and_symmetry  球可达 ⟺ 无活跃游走，且对称
-  mass_specializations       空集特化的两条实例
-  unary_collapse_is_not_loss  单目坍缩（两侧闭包相同 + 等势）
+  bridge_and_kernel_pointwise  桥 → 条件独立 + 核独立 ⟺ 逐点独立
+  kernel_pointwise_robust      逐点化对不同可测结构仍成立
+  nary_coordset_and_fiber_integral  集合 ← 有限；纤维积分退化为乘法
+  backdoor_paths_and_adjacency  路径约束 + 邻接特化
+  clique_does_not_cross        团不跨 A/B（否定形式 + 蕴含形式）
 
-## 核心一：trim 的「点 → 纤维」
+## 核心一：逐点化不是新条件，而是定义的展开
 
-trim 把测度限制到更粗的 σ-代数（由 w ↦ w.2 拉回）。
-更粗的集合**无法分辨纤维内部**，所以单点在粗空间里对应**整条纤维**。
+kernelIndepSets_iff_pointwise 的证明是 **Iff.rfl**：
+Kernel.IndepSets ⟺ ∀ t₁ t₂, ∀ᵐ a ∂μ, (κ a)(t₁ ∩ t₂) = (κ a) t₁ * (κ a) t₂
 
-**即：trim 的「粗化」恰好体现在「点 → 纤维」这个替换上。**
-**«粗化空间的最小可辨单位是纤维» 是本模块的核心洞察。**
+**即：核独立按定义就是「逐点独立（a.e.）」。**
 
-三条技术前提：
-  fiberN_measurable_comap（纤维可测）
-  comap_snd_mem_fiberN（含 a 的可测集含整条纤维）
-  trimN_singleton_eq_fiberN（测度等式）
+**«逐点化不是新条件，而是定义的展开» 是本轮要点** ——
+它意味着**可以在任意单点 a 上验证核独立**（除零测集外），
+这使证明从「测度层」下降到「点层」。
 
-## 核心二：影子的完整构造
+kernel_pointwise_robust 进一步允许**两组不同的 σ-代数** ——
+**«逐点化与可测结构的选择无关» 是一个强的稳健性陈述。**
 
-extendTo：把部分函数延拓成全体函数
-extendTo_agree：延拓与一致者吻合
-shadowOn_congr：若 f 只依赖 X，则可用代表元计算
+## 核心二：纤维化在测度层与积分层的两端
 
-**«只依赖部分坐标的函数，可以用该部分的一个代表来计算» 是影子分解的实质。**
+第 208 轮 NaryTrim：trim 把点变成纤维（**测度层**）
+本轮 NaryKernel：纤维上积分退化为乘法（**积分层**）
 
-与第 206 轮 Strategy13TypedSplit 的 LocalTo 同族：
-那里说「φ v 只读 v 的父节点」，这里说「f 只读 X」。**两者都是局部依赖。**
+**两轮合起来才完成「纤维化」的完整图景。**
 
-## 核心三：两种独立算法的等价
+条件期望在纤维内恰好是平均值；若函数在纤维上取常值 c，
+积分退化为「测度 × c」——**这是 N 元桥的技术核心。**
 
-bayesBall_iff_dSepWalk：
-  Disjoint (bbReachableVertices Z X) Y ⟺ dSepWalk X Y Z
+## 核心三：用端点路径 + 集合差强制出非端点的拦截点
 
-球算法：图遍历（传播球）
-游走算法：路径存在性（存在活跃游走）
+后门分离的邻接情形是一个精致的技术点：
+相邻时 x–y 的最短路径**只有一条直接边，没有中间点**，
+而 backdoorSep_paths 却要求中间点在 W 里。
 
-**两者都判定 d-连接，机制完全不同。
-«两种独立算法等价» 的价值在于：可以按实现方便任选其一。**
+源文件的构造取 n = 1，用 w 0 = x、w 1 = y 这个**两端点**路径 ——
+再对 ∃ i, w i ∈ W \ {x} 取 i = 0 或 i = 1：
+由于 w 0 = x 被 \ {x} 排除，只能 w 1 = y ∈ W，且 y ≠ x。
 
-dSep_iff_dSepWalk 是**合取**：
-  dSep ⟺ dSepQueryDisjoint ∧ dSepWalk
-**即：dSep 不只是「无游走」，还含一个前置约束。**
+**«用端点路径 + 集合差强制出非端点的拦截点» 是一个精致的构造。**
 
-dSepWalk_symm 靠 isActiveWalk_reverse（反转游走保持活跃并交换端点）——
-**«反转游走保持活跃» 使 dSepWalk 天然对称**，dSep 的对称性不必单独证。
+## 核心四：同一事实的否定形式与蕴含形式各有用途
 
-## 核心四：刻意的冗余写法标记了特化的来源
+clique_not_cross_A_B：¬ ∃ u ∈ C, u ∈ A ∧ ∃ v ∈ C, v ∈ B（**否定存在**）
+disjoint_of_clique_meets_A：C ∩ A 非空 ⟹ C ∩ B 必空（**蕴含否定**）
 
-mass_XY_empty / mass_X_empty / mass_Y_empty 的证明几乎逐字相同，
-只是 A 的取值不同，且含 `∪ ∅` 这个**冗余写法**（X ∪ ∅ = X）。
+**否定形式适合直接 exfalso；蕴含形式适合在已知 C ∩ A 非空时排除 B。**
+**下游按「已知什么」选择合适的形式。**
 
-**保留 ∅ 说明这些定理从更一般的模板（含 A）特化而来，∅ 是「留空」的痕迹。**
+## 六个模块的共同点：翻译
 
-**«刻意的冗余写法标记了特化的来源» 是一个值得注意的代码考古线索。**
+    BridgeEquiv:                桥陈述 ⟺ CondIndepFin
+    BridgeProof:                核独立 ⟺ 逐点独立
+    NaryGeneric:                集合版 ← 有限版
+    NaryKernel:                 纤维积分 ← 常数乘测度
+    BackdoorSepNumeric:         路径约束 ← BackdoorSep
+    CliqueDecompositionGenuine: 不跨 ← 团分解前提
 
-而特化存在的理由：**免去下游的实例化步骤**
-（与第 203 轮「同一证明形状两次实例化」同类）。
+**六个模块都在做「翻译」工作 ——
+把抽象的等价/独立/分离，翻译成具体的
+「逐点等式 / 有限集计算 / 路径存在性」。**
 
-## 核心五：坍缩 ≠ 有损
+**«证明工程的本质是翻译» 是本轮的统一观察。**
 
-unary_cObj_apply_eq_cAttr_apply：Std.Symm r 时 extentClosure = intentClosure
-card_ext_eq_card_int：两侧闭集族**等势**
+## 过程中的大量迭代（约 10 轮修复）
 
-一般情形 extent 与 intent 作用于不同载体（对象 vs 属性）；
-对称单目情形下两者**同型**。
+涉及：BridgeEquiv 的 GenC2/TopLevel 命名空间分离、BridgeProof 命名空间、
+universe（Type u vs Type）、DiscreteMeasurableSpace、MeasurableSpace 元组实例、
+SetupXMY 需显式 import、BackdoorSetup vs Setup、S 是显式变量、
+Fintype/DecidableEq 缺失、以及**一次写入产生重复声明**。
 
-**这与第 172 轮 LawRuleIR 的「IR 不是无损表示」相反：
-那里信息丢失；这里对偶坍缩成同一个 —— 是结构简化而非损失。**
-
-精确区分：
-  坍缩（信息合并但无损）：两侧等势，没有信息丢失
-  有损（信息丢失）：PredId 被丢弃
-
-**«坍缩 ≠ 有损» 是本轮值得记录的辨析。**
-
-## 过程中的五次迭代
-
-1. 缺 [MeasurableSpace ((∀ i, fam i) × γ)] 实例
-2. DAG 命名空间未 open（dSepQueryDisjoint 找不到）
-3. G 是**显式**参数（variable (G : DAG V)），需传 G
-4. card_ext_eq_card_int 在 T112Pair（非 T112PairProbe）
-   unary_cObj_apply_eq_cAttr_apply 在 T112PairProbe
-5. **字面反引号 n 混入文件**（`n 而非换行）——
-   字符串替换反复失败，改用**按行索引替换**才成功
-
-**教训**：`String.Replace` 用于含转义序列的文本时极不可靠；
-**按行索引替换（ReadAllLines → 改索引 → WriteAllLines）是可靠的兜底。**
+**最重要的两条教训**：
+1. **universe 不匹配（Type u vs Type）表现为「CondIndepFin.{0,0,0}
+   vs CondIndepFin.{u,u,u}」** —— 源定理在 Type 0，集成层不该用 Type u。
+2. **写文件后必须立即读回验证**：本轮出现过一次重复声明
+   （同一行 theorem 出现两次），是逐行重建时的 off-by-one。
+   **编辑后读回校验是必要的纪律。**
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=90 / olean=90
+    集成模块 lean=91 / olean=91
 
 ## 引用图变化
 
-    真消费  622 -> 627  (+5)
-    假接线  48 -> 43    (-5)
-    孤立    394 -> 395
-    模块数  1064 -> 1065
+    真消费  627 -> 633  (+6)
+    假接线  43 -> 37    (-6)
+    孤立    395 -> 396
+    模块数  1065 -> 1066
+    真消费占比 58% -> 59%
+    假接线占比 4% -> 3%
 
 ## 累积
 
-集成模块 90 个，覆盖 160 个源模块。
+集成模块 91 个，覆盖 166 个源模块。

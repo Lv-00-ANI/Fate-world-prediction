@@ -250,6 +250,7 @@ Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
+Integration.SixModulesCapstone,Integration,5,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.SumMulFiberCapstone,Integration,4,0,0,孤立
 Integration.SupportCacheCapstone,Integration,4,0,0,孤立
@@ -437,10 +438,10 @@ Modeling.BalanceComponents,Modeling,4,7,4,真消费
 Modeling.Basic,Modeling,13,32,18,真消费
 Modeling.BridgeB2,Modeling,18,1,1,真消费
 Modeling.BridgeCarriers,Modeling,7,0,0,孤立
-Modeling.BridgeEquiv,Modeling,2,4,0,假接线
+Modeling.BridgeEquiv,Modeling,2,5,1,真消费
 Modeling.BridgeFinal,Modeling,15,4,3,真消费
 Modeling.BridgeKernel,Modeling,20,3,1,真消费
-Modeling.BridgeProof,Modeling,2,1,0,假接线
+Modeling.BridgeProof,Modeling,2,2,1,真消费
 Modeling.BridgeProofStep3,Modeling,2,2,2,真消费
 Modeling.BridgeReverse,Modeling,1,0,0,孤立
 Modeling.BridgeSingleFiber,Modeling,2,1,1,真消费
@@ -490,10 +491,10 @@ Modeling.NaryFiberDecomp,Modeling,1,4,2,真消费
 Modeling.NaryFin2,Modeling,2,1,1,真消费
 Modeling.NaryFinal,Modeling,3,2,1,真消费
 Modeling.NaryFinalBridge,Modeling,2,8,1,真消费
-Modeling.NaryGeneric,Modeling,2,1,0,假接线
+Modeling.NaryGeneric,Modeling,2,2,1,真消费
 Modeling.NaryIndex,Modeling,11,2,1,真消费
 Modeling.NaryIndexCheck,Modeling,0,0,0,孤立
-Modeling.NaryKernel,Modeling,2,1,0,假接线
+Modeling.NaryKernel,Modeling,2,2,1,真消费
 Modeling.NaryKernel2,Modeling,2,1,1,真消费
 Modeling.NaryLink,Modeling,2,2,1,真消费
 Modeling.NaryMargSum,Modeling,2,6,1,真消费
@@ -536,7 +537,7 @@ Predict.BackdoorFiber,Predict,14,0,0,孤立
 Predict.BackdoorGenuine,Predict,82,10,9,真消费
 Predict.BackdoorGraphicalGeneral,Predict,12,0,0,孤立
 Predict.BackdoorSepAlgSep,Predict,11,2,1,真消费
-Predict.BackdoorSepNumeric,Predict,2,2,0,假接线
+Predict.BackdoorSepNumeric,Predict,2,3,1,真消费
 Predict.BackdoorWithM,Predict,78,5,5,真消费
 Predict.BackdoorXMY,Predict,27,0,0,孤立
 Predict.BackdoorZGraphical,Predict,13,1,1,真消费
@@ -612,7 +613,7 @@ Predict.ChainGenuineGap1,Predict,31,0,0,孤立
 Predict.ChainMarkovExplicitAntecedent,Predict,19,1,1,真消费
 Predict.ChainMarkovInductive,Predict,2,0,0,孤立
 Predict.CliqueChain,Predict,17,1,1,真消费
-Predict.CliqueDecompositionGenuine,Predict,2,1,0,假接线
+Predict.CliqueDecompositionGenuine,Predict,2,2,1,真消费
 Predict.CliqueGrouping,Predict,5,4,3,真消费
 Predict.CliqueSideSeparable,Predict,16,6,2,真消费
 Predict.ColliderDAGValues,Predict,1,1,0,假接线
@@ -807,7 +808,7 @@ Predict.SeparatedCondMulUnified,Predict,11,0,0,孤立
 Predict.SeparatedCondMulZ,Predict,53,1,1,真消费
 Predict.SeparatedImpliesSide,Predict,2,2,2,真消费
 Predict.SeparationDecomposition,Predict,32,7,4,真消费
-Predict.SetupXMY,Predict,12,2,2,真消费
+Predict.SetupXMY,Predict,12,3,3,真消费
 Predict.SetupXMYDemo,Predict,21,1,1,真消费
 Predict.SetupXMYDemoLaw,Predict,22,1,1,真消费
 Predict.SetupXMYDemoLawConsumer,Predict,17,0,0,孤立
