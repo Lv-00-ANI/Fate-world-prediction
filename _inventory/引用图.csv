@@ -175,7 +175,7 @@ Export.Coupling,Export,41,2,1,真消费
 Export.Export,Export,6,6,4,真消费
 Export.Modality,Export,15,2,1,真消费
 Integration.AdjustmentUnifiedCapstone,Integration,3,1,1,真消费
-Integration.AssemblyCapstone,Integration,0,0,0,孤立
+Integration.AssemblyCapstone,Integration,2,0,0,孤立
 Integration.BackdoorInterveneCapstone,Integration,5,1,1,真消费
 Integration.BandLinkAxiomCapstone,Integration,5,1,1,真消费
 Integration.BridgeA1Capstone,Integration,3,1,1,真消费

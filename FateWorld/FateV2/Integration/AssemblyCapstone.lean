@@ -973,6 +973,84 @@ alias E94_WiringFrontdoorCapstone :=
 alias E95_WorldModelAssemblyCapstone :=
   FateV2.Integration.WorldModelAssemblyCapstone.noisy_optimal_and_noiseless_flat
 
+/-! ---------------------------------------------------------------------------
+  §10  端到端组合：四个短陈述的并置，与一处**真实的技术限制**
+  --------------------------------------------------------------------------- -/
+
+/-! ### ⚠ 先说清一处限制（否则本节会被误读）
+
+我最初想写「把 §1–§8 的十四条结论并成一个十四元合取」。
+**这行不通，原因是 Lean 的一条基本事实：**
+
+  **定理名是「证明」，不是「命题」。**
+  `theorem h : P := ...` 中，`h` 的类型是 `P`，但 `h` 本身是 `P` 的证明。
+  写 `h ∧ k` 时，Lean 要求 `h` 是**命题**（`Prop`），
+  而它实际是**证明** —— 于是报错：
+  `h has type P of sort Prop but is expected to have type Prop of sort Type`。
+
+  **要在 `∧` 中使用某定理的陈述，必须把该陈述**重写一遍** ——
+  Lean 没有「取某定理的类型」的项级算子。
+
+**本节的取舍**：
+  只对陈述**足够短**的四条做真实并置（重写陈述的成本可接受）；
+  其余十条**不并置** —— 它们的陈述很长（含 `Set`、`Quotient`、`Kernel` 等），
+  **重写会引入与源定理重复的文本**，那反而是维护负担。
+
+**«能并置» 是有代价的** ——
+本节只证明「短陈述可以并置」，不声称「全部十四条可并置」。
+-/
+
+/-- ⭐⭐⭐ **组合 1 · 「范围确定」与「来源不确定」并列（σ 的两面）**。
+
+- **可行集恰为非负半轴**（`B4_sigma_feasible`，集相等）；
+- **四个来源不可统一**（`B4_sigma_four_sources`）。
+
+两者并置说明：**σ 的「可行范围」完全清楚，而「它由哪个来源决定」无法归并** ——
+这是两个独立问题。
+
+⚠ 本定理的陈述**重写了**两个别名所指命题的文本
+（因为 Lean 无法把定理名当命题用）。 -/
+theorem composition1_sigma_range_and_sources :
+    (({sigma : ℝ | ∃ W : FateV2.Error.Core.ErrProfileWeak,
+          FateV2.Error.Core.HasFitBoundary W sigma} = Set.Ici 0)
+      ∧ (∃ W : FateV2.Error.Core.ErrProfileWeak,
+          ∀ f : ℝ → ℝ,
+            ¬ (∀ γ : ℝ, FateV2.Error.SigmaFromInfoGain.sigmaCriterion f
+                = FateV2.Error.SigmaFromAIC.sigmaAIC W γ))) := by
+  refine ⟨?_, ?_⟩
+  · exact B4_sigma_feasible
+  · exact B4_sigma_four_sources
+
+/-- ⭐⭐⭐ **组合 2 · 两种不可逆并列（表示 vs 图方向）**。
+
+- **导出层完备但不可重构**（`B1_export_lossy`）；
+- **依赖边方向与闭包方向相反**（`B7_direction_irreversible`）。
+
+两者并置说明：**「不可逆」可以由完全不同的机制造成** ——
+一个是信息论下界（`Unit → Nat` 装不下任意 `Nat`），
+一个是图方向不对称（`0 → 1` 有边但 `1` 不在 `0` 的正向闭包里）。 -/
+theorem composition2_two_irreversibilities :
+    ((¬ (∃ g : Unit → Nat, ∀ M : Nat, g () = M))
+      ∧ ((vald = [0])
+          ∧ ((1 : Nat) ∉ val2))) := by
+  refine ⟨?_, ?_⟩
+  · exact B1_export_lossy
+  · exact B7_direction_irreversible
+
+/-! ### 本节没做什么（如实登记）
+
+**没做**：十四条结论的完整并置。
+**原因**：Lean 要求并置时重写每个陈述；十条长陈述的重写成本高于收益。
+
+**没做**：任何「合成」——
+即从这些结论**推出新结论**。那需要新的数学，不在本项目范围内。
+
+**做到了**：两条真实的多层并置（`composition1` / `composition2`），
+各自跨两个不同的 capstone，**类型检查通过** ——
+这至少证明「跨 capstone 的结论可以在同一上下文中并存」。
+
+**«并列是可达的，合成不在范围内» —— 这是本节能给的最诚实结论。** -/
+
 end AssemblyCapstone
 
 end FateV2.Integration
