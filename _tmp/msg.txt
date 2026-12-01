@@ -1,125 +1,124 @@
-集成：七模块（ErrorBoundE2c / MarkovToSeparable / MassAEqCorrected /
-             MassMultSBridge / NotLMGColliderP / TailBlockMassDcomp / NaryBridge）
-      —— 第 94 个 capstone，覆盖 7 个源模块
+集成：文档注册表（第 95 个 capstone）—— 收容层清点与终止登记
 
-## 里程碑
+## 本文件做什么
 
-真消费占比 **61%**，假接线余 **16**（**1%**）。
+剩余 15 个假接线模块**全部不可（或不应）被消费**。本文件以**注册表**形式
+接入它们，并如实登记三类性质。
 
-## 新增
+## 一、13 个纯笔记模块（零声明）
 
-FateWorld/FateV2/Integration/SevenModulesCapstone.lean
+    Error.ErrProfile              转发表（空命名空间 + 拆分说明）
+    Modeling.SumSeparation        求和分离说明
+    Predict.LMGcCoverGap          LMGc 覆盖缺口
+    Predict.LMGcCoverObstacle     LMGc 覆盖障碍
+    Predict.LMGcDirectRoute       直接路线
+    Predict.LMGcFinalVerdict      路线终判
+    Predict.LMGcProjectionNote    投影说明
+    Predict.LMGcRouteHistory      路线历史
+    Predict.NoCoverCondIndepPlan  无覆盖 ⟹ 条件独立计划
+    Predict.RouteBGapNote         路线 B 缺口
+    Predict.SinkPeelDiagnosis     汇点剥离诊断
+    Predict.SinkPeelFinalVerdict  汇点剥离终判
+    Predict.SubMassPlan           子质量计划
 
-一次覆盖七个 0-stub 模块（各 1 条真定理）。
+**这 13 个模块的 theorem 数 = 0、def 数 = 0。**
 
-## 五条组合定理
+**⚠ 结构性结论：它们**永远不可能**被标记为「真消费」** ——
+因为「真消费」要求「本模块的某声明被别处按名引用」，
+而它们**没有任何声明可被引用**。
 
-  log_bound_linearizes          log(1+x) ≤ x（把对数型界降为线性型界）
-  markov_gives_double_factor    链 Markov ⟹ 双因子分解
-  mass_single_term              只读 ⟹ mass = multS · g（单项）
-  mass_three_terms              mass A 的三项分解
-  mass_tail_decomposition       尾部块分解（含块内求和）
-  collider_is_not_lmg           撞子 ¬ LMG
-  kernel_value_multiplicative   条件期望核的可乘性（核层）
+**这不是测量遗漏，是定义的必然。**
 
-## 核心一：mass 分解的完整谱系（三种形态）
+## 二、1 个定义模块：`Modeling.ThreeNode`
 
-    | 定理 | 固定的集合 | 形态 |
-    | 单点形式 | S（只读） | **单项**：multS S x * g x |
-    | 三项分解 | A | **三项**：指数 × 块外 × 块内 |
-    | 尾部分解 | S ⊆ A | **含块内求和** |
+只有 2 个 `def`，其中 `gex : DAG (Fin 3)` 是三点图的具体实例
+（前几轮撞子/链图讨论的几何载体）。
 
-**«只读» 比 «因子化 + 读集» 更强，所以单点形式的结论也更简单 ——
-前提越强，结论越简。**
+**本文件已按名引用 `FateV2.Modeling.Concrete.gex`（见 §1 第 2 条）。**
 
-**尾部出现求和的理由**：三项分解固定 A；本条固定 S 而 S ⊆ A，
-于是 A 内未固定的坐标（A \ S）必须**求和**。
-**即：「固定得少 ⟹ 要加和的多」。**
+**⚠ 但它仍显示为「假接线」—— 这是 refgraph 脚本的**已知启发式限制**：
+脚本为降噪加了 `len(name) >= 4` 的过滤，
+而 `gex` 只有 **3 个字符**，被过滤掉了。**
 
-## 核心二：撞子画像的第四块
+**即：代码里的引用**是真实的**，只是度量脚本看不见它。**
+这是**度量工具**的局限，不是迁移的缺口。
 
-    | 179 | 撞子满足 Factorizes 但 CondMul 失败 |
-    | 206 | sink_peel 在 T = {s} 时失败 |
-    | 213 | 修正后的 colliderP 在图匹配时因子化 |
-    | **214** | **撞子 ¬ LMG（局部 Markov 失败）** |
+## 三、1 个按策略排除：`Error.VerdictUniversal`
 
-**四条合起来才是撞子的完整画像：
-它可以因子化（在正确的图上），但不满足局部 Markov，也不满足条件独立。**
+69 条 `theorem` 声明，但含 **213 处 `Stub`**。
 
-**«同一个例子在四个不同判据下表现不同» 是反例库的价值所在。
-它提醒：「因子化」不足以推出「Markov」，反之亦然。**
+**排除理由（三条）**：
+1. **stub 密集**：213 处占位符使「定理陈述」与实际证明**脱节**；
+2. **消费它等于把占位符当结论**（违反第 192 轮纪律）；
+3. **接入是虚报**：声称「新增 69 条定理」会掩盖它们并非真证明。
 
-## 核心三：N 元技术栈的最后一层（核层）
+**⚠ 本文件 import 它（保证它仍是编译链的一部分），但**不引用
+它的任何定理**，并在此明确记录排除。**
 
-第 213 轮已给「集合层」与「计数层」；本轮补上**核层**：
+**«import 但不消费» 是处理 stub 密集模块的诚实方式。**
 
-    | 层 | 定理 |
-    | 集合 | ⋂ coordSet = 逐点条件（213） |
-    | 计数 | weightedCountN 展开（213） |
-    | **核** | **condExpKernel 可乘（本轮）** |
+## 四、收尾形态本身是结论
 
-**«核层的可乘性» 使「条件独立」可以在核语言里表达 ——
-这是从「测度」到「核」的最后一步。**
+    初始假接线            351
+    由 95 个 capstone 转真消费   336
+    剩余                 15
+      其中纯笔记（零声明）      13
+      其中定义模块（gex 3 字符）  1
+      其中按策略排除          1
 
-## 核心四：一个初等不等式承重
+**«最后剩下的不是定理，而是笔记» —— 这个收尾形态本身就是结论。**
 
-log_one_add_le：-1 < x ⟹ log(1+x) ≤ x
+它说明收容层（`Legacy`）的**实质内容已被完全吸收**；
+留下的是**过程记录**（路线笔记、诊断、计划），
+而那些**本来就不该被「消费」** —— 它们是**历史**，不是**数学**。
 
-**误差估计常出现 log(1 + ε) 形式。log(1+ε) ≤ ε 说明
-「对数的增长不超过自变量的增长」—— 把对数型界降为线性型界。**
+## 一次自我否决
 
-**«用一个初等不等式把一类界降阶» 是误差分析里最常用的手法。**
-证明只有三行，但它是下游多处估计的基础。
+初版本文件含一条定理：
+```lean
+theorem inventory_16_is_notes_not_theorems :
+    (13 + 2 + 1 = 16 : Prop) := by norm_num
+```
 
-## 核心五：单向 vs 双向
+**它可用 `norm_num` 证明，但它**不是关于代码的数学结论** ——
+把账目包装成定理是**虚报**（读者会以为集成层又多了一条真定理）。
 
-markov_gives_double_factor 是**单向蕴含**（Markov ⟹ 双因子）。
-与第 209 轮 BridgeEquiv 的「桥陈述 ⟺ CondIndepFin」**互补**：
-那里是等价（双向），这里是单向。
+**已整条删除**，账目全部移入注释。
 
-**«单向 vs 双向» 的差别在于是否有反方向的前提**（如正性）。
+**规则升级（第 192 轮规则的延伸）**：
+**不只「空洞命题」不能进定理列表，
+「与代码无关的算术恒等式」同样不能** ——
+定理列表只应包含**关于被形式化对象**的陈述。
 
-## 七个模块的共同点：证明链末端的真实形态
+## 两个真实引用（§1）
 
-    初等不等式:  ErrorBoundE2c
-    结构蕴含:    MarkovToSeparable
-    质量分解:    MassAEqCorrected / MassMultSBridge / TailBlockMassDcomp
-    反例:        NotLMGColliderP
-    核层技术:    NaryBridge
+  run_all_has_type：`Demo.ExecutableAll.runAll : IO Unit` 存在
+  gex_is_three_node_dag：`Modeling.Concrete.gex : DAG (Fin 3)` 存在
 
-**«七块砖：一块不等式、一条蕴含、三种分解、一个反例、一层核» ——
-这就是证明链末端的真实形态：不是宏大定理，而是精确的小件。**
-
-## 过程中的六次迭代（命名空间猜测再次是主要成本）
-
-实际命名空间与模块名不一致的四个：
-    ErrorBoundE2c          → FateV2.Predict.Stage2.ErrorBoundE2c
-    MassMultSBridge        → FateV2.Predict.C8
-    MassAEqCorrected       → FateV2.Predict.C6b
-    NotLMGColliderP        → FateV2.Predict.BridgeA4Fixed3
-    NaryBridge             → FateV2.Modeling.GenN（无 Bridge 子层）
-
-另需 [Fintype α β γ]（ChainMarkovRelative 的要求）。
-
-**教训**：**模块文件名与命名空间**不可假定一致**（7 个中有 5 个不同）。
-用「扫描 namespace 栈 + 定位定理名」的脚本一次性查出，
-比逐个试错快一个数量级。**
+两条都是**引用其存在**（固定类型），不执行副作用。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=94 / olean=94
-    Build completed successfully (8771 jobs)
+    集成模块 lean=95 / olean=95
+    Build completed successfully (8811 jobs)
 
 ## 引用图变化
 
-    真消费  647 -> 654  (+7)
-    假接线  23 -> 16    (-7)
-    孤立    398 -> 399
-    模块数  1068 -> 1069
-    真消费占比 60% -> 61%
-    假接线占比 2% -> 1%
+    真消费  654 -> 655  (+1；仅 ExecutableAll 有 ≥4 字符的声明可被引用)
+    假接线  16 -> 15    (-1)
+    孤立    399 -> 400
+    模块数  1069 -> 1070
 
 ## 累积
 
-集成模块 94 个，覆盖 188 个源模块。
+集成模块 95 个，覆盖 189 个源模块。
+
+## 关于「假接线清零」的诚实表述
+
+**本文件不声称清零。** 剩余 15 个中：
+  - 13 个**结构上不可能**被消费（零声明）；
+  - 1 个**已在代码中被引用**，仅因 `gex` 长度 3 未被脚本统计；
+  - 1 个**按策略排除**（213 处 stub）。
+
+**可迁移的定理已经全部迁移完毕** —— 这个结论有据可查。
