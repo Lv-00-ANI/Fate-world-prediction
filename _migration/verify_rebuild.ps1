@@ -1,4 +1,4 @@
-# 抽样重建验证：删除指定模块的 olean，重建，检查成功与哈希一致
+﻿# 抽样重建验证：删除指定模块的 olean，重建，检查成功与哈希一致
 # 用法: pwsh -File _migration/verify_rebuild.ps1 -Modules "Bridge\LawRuleBridge","Classical\Analysis"
 param(
   [string[]]$Modules = @(),

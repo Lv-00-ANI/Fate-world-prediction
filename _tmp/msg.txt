@@ -1,83 +1,86 @@
-验证：三层验证方法 + 3 个跨域样本的强制重建实证
+验证：抽样覆盖 6 个域（累计 8 个模块全部强制重建通过）+ 3 条新失败模式
 
-## 本轮目标：加固「1071/1071 编译通过」这一核心声明
+## 本轮目标：扩大抽样重建覆盖到未验证的域
 
-`lake build FateWorld` **不是**有效验证 —— lake 信任自己的 trace DB，
-即使 `.olean` 缺失也可能报成功。本轮设计并实做了**三层验证**。
+第 219 轮验证了 Bridge / Classical / Error 三个域。
+本轮补齐 **Model / Rules / Loop / Meta / Export** 五个域。
 
-## 第 1 层：完整性不变量（秒级）
+**抽样策略**：每域取**文件大小中位数**的模块 ——
+避免只测最简单（容易过）或最复杂（容易失败但不是代表）的极端。
 
-    1071 个 .lean / 1071 个 .olean / 0 缺失 / 0 空
+## 本轮实测（5 个新样本，全部通过）
 
-## 第 2 层：抽样强制重建（本轮实证）
+| 模块 | 域 | 结果 | 耗时 | 哈希一致 |
+|---|---|---|---:|---|
+| `Model/ThetaExpressiveness` | Model | 成功，error 0 | 232s | **是** |
+| `Rules/MVFCAPositive` | Rules | 成功，error 0 | 1433s | **是** |
+| `Loop/ConvergenceOptimal` | Loop | 成功，error 0 | 1388s | **是** |
+| `Meta/InvarianceContentful` | Meta | 成功，error 0 | 213s | **是** |
+| `Export/Coupling` | Export | 成功，error 0 | 225s | **是** |
 
 **方法**：删除 `.olean` → `lake build <模块>` → 检查
-（a）`Build completed successfully`；
-（b）**新 olean 与旧 olean 的 SHA256 一致**。
+（a）`Build completed successfully`；（b）**新 olean 与旧 olean SHA256 一致**。
 
-**（b）是关键** —— 哈希一致说明该 olean **确实**由当前 `.lean` 产出，
-而不是缓存残留。
+**（b）是关键**：哈希一致说明 olean 确实由当前 `.lean` 产出，而非缓存残留。
 
-**3 个跨域样本的实测结果**：
+## 累计抽验覆盖（219–220 轮，8 个模块 / 6 个域）
 
-| 模块 | 结果 | 耗时 | 哈希一致 |
-|---|---|---:|---|
-| `Bridge/LawRuleBridge` | 成功，error 0 | 214s | **是** |
-| `Classical/Analysis` | 成功，error 0 | 214s | **是** |
-| `Error/ErrDefinitions` | 成功，error 0 | 1283s | **是** |
+    Bridge     LawRuleBridge         214s
+    Classical  Analysis              214s
+    Error      ErrDefinitions       1283s
+    Model      ThetaExpressiveness   232s
+    Rules      MVFCAPositive        1433s
+    Loop       ConvergenceOptimal   1388s
+    Meta       InvarianceContentful  213s
+    Export     Coupling              225s
 
-**三个样本删除后重建，产出字节完全相同的 olean。**
-这证明：（i）源码真的能编译；（ii）编译是确定性的；
-（iii）现有 olean 确实对应现有源码。
+**8/8 全部：删除 → 重建成功 → 字节级相同的 olean。**
 
-**已固化为工具**：`_migration/verify_rebuild.ps1`
-（支持 `-Random -Count N` 随机抽样，或 `-Modules a,b,c` 指定）
+## 本轮踩到的三条新失败模式（已写入文档）
 
-## 第 3 层：全链端到端
+### 失败模式 24：`.ps1` 必须带 UTF-8 **BOM**
 
-`lake build FateWorld.FateV2.Integration.AssemblyCapstone`
-传递依赖 95 个 capstone 及完整依赖闭包。
-第 217 轮实测：`Build completed successfully (9206 jobs)`，711s。
+PowerShell 5.1 **默认按 ANSI 读 `.ps1`**。脚本内若有中文路径
+（本项目路径含「命运计划」），无 BOM 就会乱码：
 
-## ⚠ 一处**判据错误**的发现与更正
+    Push-Location : 找不到路径「C:\Users\...\鍛借繍璁″垝\Fate-world-prediction」
 
-本轮最初用「olean 早于 lean」判定陈旧，得到 **123 个「陈旧」模块**。
-**这个判据是错的**：
+**修法**：`UTF8Encoding($true)`（`$true` = 带 BOM）。
 
-    .lean 文件 mtime 分布：
-      2026-11-20 06:21   336 个   ← 明显是批量 touch
-      2026-11-13 12:11   121 个
-      2026-11-19 15:15    89 个
-      2026-11-19 15:25    81 个
-      2026-11-20 23:50    52 个
-      2026-11-27 22:34    39 个
+⚠ **`.lean` 相反：必须无 BOM**（Lean 不接受 BOM）。
+**`.ps1` 要 BOM，`.lean` 不要 BOM** —— 这一对极易搞反。
 
-**336 个文件共享同一 mtime**，是批量操作留下的痕迹。
+### 失败模式 25：PowerShell 5.1 里没有 `pwsh`
 
-**lake 用内容哈希判定，不用 mtime** ——
-批量 touch 后 mtime 全变但内容未变，olean 依然有效。
-**若按 mtime 判定，会误报 123 个「陈旧」并触发无谓的全量重建（估约 100+ 小时）。**
+`& pwsh -File script.ps1` → `CommandNotFoundException`。
+**直接 `& path\to\script.ps1 -Args` 调用。**
 
-**这与失败模式 20（Test-Path 假阴性）是同类问题：
-「用一个不等价于真相的廉价指标做判断」。**
+### 失败模式 26：以 `|` 开头的表格分隔行会被当成管道运算符
+
+`$out += '|---|---:|'` 解析成「管道 + 一元负号」：
+
+    一元运算符「-」后面缺少表达式
+
+**修法**：整块 Markdown（含表格）放进 **here-string** 再 split，
+不要逐行 `+= '...'` 拼接。
 
 ## 文档更新
 
-`_inventory/证明链集成指南.md` §十「验证纪律」重写为：
+`_inventory/证明链集成指南.md`：542 → 581 行
 
-    10.1 「1071/1071 编译通过」这句话怎么验   ← 三层验证 + mtime 陷阱
-    10.2 验收必须包含 sorry 检查              （原有，保留）
-    10.3 验收必须包含语义空洞检查            （原有，保留）
-
-文档 500 行 -> 542 行。
+  - §10.1 的样本表扩为 8 行（含轮次、域、耗时）
+  - 新增失败模式 24 / 25 / 26（编号已校准到 26）
+  - 抽样策略说明（按域分层 + 取大小中位数）
 
 ## 验收
 
-    lean=1071 / olean=1071 / 缺失 0 / 空 0
-    3 个样本强制重建全部成功且哈希一致
+    lean=1071 / 缺失 olean=0 / 空 olean=0
     Integration 零 sorry
+    真消费 750 (70%) / 假接线 15 (1%) / 孤立 306 (28%)
+    8 个样本强制重建全部成功且哈希一致
 
 ## 累积
 
 集成模块 96 个，覆盖 189 个源模块，导出别名 110 条，
-交接文档 542 行，验证工具 1 个（`verify_rebuild.ps1`）。
+交接文档 581 行（含 26 条失败模式），
+抽样验证覆盖 8/1071 模块（6/9 个域）。
