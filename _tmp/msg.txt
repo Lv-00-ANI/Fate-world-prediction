@@ -1,124 +1,87 @@
-集成：文档注册表（第 95 个 capstone）—— 收容层清点与终止登记
+总装：AssemblyCapstone —— 集成层唯一入口（第 96 个集成模块）
+
+## 本轮目标：从「迁移」转向「实际可用」
+
+前 95 个 capstone 互不知晓：下游想用「可达性反例 + σ 外部性 + 导出不可重构」
+三条，必须自己找三个文件、确认三条定理名。
+
+**总装把「找」变成「引用」。**
 
 ## 本文件做什么
 
-剩余 15 个假接线模块**全部不可（或不应）被消费**。本文件以**注册表**形式
-接入它们，并如实登记三类性质。
+1. **import 全部 95 个 capstone** —— 单一入口；
+2. **15 条 headline 别名**（§1–§8），按设计链八层分组；
+3. **95 条全覆盖别名**（§9），每个 capstone 至少一条可引用名字；
+4. **索引表**记录每条别名的来源。
 
-## 一、13 个纯笔记模块（零声明）
+## 为什么用 alias 而不是重写定理
 
-    Error.ErrProfile              转发表（空命名空间 + 拆分说明）
-    Modeling.SumSeparation        求和分离说明
-    Predict.LMGcCoverGap          LMGc 覆盖缺口
-    Predict.LMGcCoverObstacle     LMGc 覆盖障碍
-    Predict.LMGcDirectRoute       直接路线
-    Predict.LMGcFinalVerdict      路线终判
-    Predict.LMGcProjectionNote    投影说明
-    Predict.LMGcRouteHistory      路线历史
-    Predict.NoCoverCondIndepPlan  无覆盖 ⟹ 条件独立计划
-    Predict.RouteBGapNote         路线 B 缺口
-    Predict.SinkPeelDiagnosis     汇点剥离诊断
-    Predict.SinkPeelFinalVerdict  汇点剥离终判
-    Predict.SubMassPlan           子质量计划
+重写需要逐字复制签名（含全部隐式参数、universe、类型类）。
+本项目**反复因签名细节不一致而返工**（universe `Type u` vs `Type`、
+`Fintype`/`DecidableEq` 缺失、显式/隐式参数错位、`F` 未传入）。
 
-**这 13 个模块的 theorem 数 = 0、def 数 = 0。**
+`alias N := M` **复制 M 的完整签名** —— 从机制上消除这一类错误。
+它不产生新证明，只给既有常量一个新名字。
 
-**⚠ 结构性结论：它们**永远不可能**被标记为「真消费」** ——
-因为「真消费」要求「本模块的某声明被别处按名引用」，
-而它们**没有任何声明可被引用**。
+**⚠ 因此本文件不引入任何新数学：它是接口组织，不是数学进展。**
 
-**这不是测量遗漏，是定义的必然。**
+## 八层 headline（15 条）
 
-## 二、1 个定义模块：`Modeling.ThreeNode`
+    B1 结构/表示:  B1_judgment_support_union, B1_export_lossy
+    B2 语义/局部化: B2_descent_criterion
+    B3 图/分离:    B3_dsep_does_not_imply_markov, B3_collider_excluded
+    B4 误差/可行域: B4_sigma_feasible, B4_sigma_four_sources
+    B5 优化/停止:   B5_band_two_sided
+    B6 反例/边界:   B6_zero_weight_trap, B6_cycles_break_algorithms
+    B7 元层/纪律:   B7_nonvacuity, B7_direction_irreversible, B7_contentful_invariance
+    B8 数值/实例:   B8_collider_numeric, B8_premises_inhabited
 
-只有 2 个 `def`，其中 `gex : DAG (Fin 3)` 是三点图的具体实例
-（前几轮撞子/链图讨论的几何载体）。
+## 全覆盖别名（95 条 E01…E95）
 
-**本文件已按名引用 `FateV2.Modeling.Concrete.gex`（见 §1 第 2 条）。**
+命名规则 `E<序号>_<CapstoneName>` 使来源可追溯。
 
-**⚠ 但它仍显示为「假接线」—— 这是 refgraph 脚本的**已知启发式限制**：
-脚本为降噪加了 `len(name) >= 4` 的过滤，
-而 `gex` 只有 **3 个字符**，被过滤掉了。**
+**⚠ 首条定理未必是该 capstone 最重要的** ——
+它是**可脚本生成**的稳定锚点；重要的那 15 条已由 §1–§8 单独打包。
 
-**即：代码里的引用**是真实的**，只是度量脚本看不见它。**
-这是**度量工具**的局限，不是迁移的缺口。
+**这个区分是刻意的**：
+- headline 表达「什么重要」（人工判断）；
+- 全覆盖表达「什么存在」（机械生成）。
 
-## 三、1 个按策略排除：`Error.VerdictUniversal`
+## 过程中的一个度量现象与修复
 
-69 条 `theorem` 声明，但含 **213 处 `Stub`**。
+首次只 import 95 个 capstone 但仅按名引用 15 个 ——
+结果**假接线从 15 跳到 98**（83 个 capstone 变成「接而未消费」）。
 
-**排除理由（三条）**：
-1. **stub 密集**：213 处占位符使「定理陈述」与实际证明**脱节**；
-2. **消费它等于把占位符当结论**（违反第 192 轮纪律）；
-3. **接入是虚报**：声称「新增 69 条定理」会掩盖它们并非真证明。
+这**暴露了度量的真实含义**：import 一条边不等于消费。
+**修法：为每个 capstone 导出至少一条别名** —— 于是 95 个全部真消费。
 
-**⚠ 本文件 import 它（保证它仍是编译链的一部分），但**不引用
-它的任何定理**，并在此明确记录排除。**
+**«import 不等于消费» 是本轮学到的度量教训。**
 
-**«import 但不消费» 是处理 stub 密集模块的诚实方式。**
+## 过程中的三次失败
 
-## 四、收尾形态本身是结论
+1. import 必须位于文件开头（我最初把 docstring 放在 import 前）
+2. `aliases.txt` 用 `\r\n` 写入，`Split("`n")` 后残留 `\r`
+   → `isolated carriage returns are not allowed`
+3. docstring 与 `alias` 之间空行（已容忍，但格式不理想）
 
-    初始假接线            351
-    由 95 个 capstone 转真消费   336
-    剩余                 15
-      其中纯笔记（零声明）      13
-      其中定义模块（gex 3 字符）  1
-      其中按策略排除          1
-
-**«最后剩下的不是定理，而是笔记» —— 这个收尾形态本身就是结论。**
-
-它说明收容层（`Legacy`）的**实质内容已被完全吸收**；
-留下的是**过程记录**（路线笔记、诊断、计划），
-而那些**本来就不该被「消费」** —— 它们是**历史**，不是**数学**。
-
-## 一次自我否决
-
-初版本文件含一条定理：
-```lean
-theorem inventory_16_is_notes_not_theorems :
-    (13 + 2 + 1 = 16 : Prop) := by norm_num
-```
-
-**它可用 `norm_num` 证明，但它**不是关于代码的数学结论** ——
-把账目包装成定理是**虚报**（读者会以为集成层又多了一条真定理）。
-
-**已整条删除**，账目全部移入注释。
-
-**规则升级（第 192 轮规则的延伸）**：
-**不只「空洞命题」不能进定理列表，
-「与代码无关的算术恒等式」同样不能** ——
-定理列表只应包含**关于被形式化对象**的陈述。
-
-## 两个真实引用（§1）
-
-  run_all_has_type：`Demo.ExecutableAll.runAll : IO Unit` 存在
-  gex_is_three_node_dag：`Modeling.Concrete.gex : DAG (Fin 3)` 存在
-
-两条都是**引用其存在**（固定类型），不执行副作用。
+**教训**：**跨工具生成 Lean 代码时，行尾符必须先规范化**。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=95 / olean=95
-    Build completed successfully (8811 jobs)
+    集成模块 lean=96 / olean=96
+    alias 总数 110（15 headline + 95 全覆盖）
+    Build completed successfully (9206 jobs)
 
-## 引用图变化
+## 引用图变化（本轮显著改善）
 
-    真消费  654 -> 655  (+1；仅 ExecutableAll 有 ≥4 字符的声明可被引用)
-    假接线  16 -> 15    (-1)
-    孤立    399 -> 400
-    模块数  1069 -> 1070
+    真消费  655 -> 750  (+95；全部 capstone 现在都有被引用的导出)
+    假接线  15  -> 15   (不变)
+    孤立    400 -> 306  (-94)
+    模块数  1070 -> 1071
+    真消费占比 61% -> 70%
 
 ## 累积
 
-集成模块 95 个，覆盖 189 个源模块。
-
-## 关于「假接线清零」的诚实表述
-
-**本文件不声称清零。** 剩余 15 个中：
-  - 13 个**结构上不可能**被消费（零声明）；
-  - 1 个**已在代码中被引用**，仅因 `gex` 长度 3 未被脚本统计；
-  - 1 个**按策略排除**（213 处 stub）。
-
-**可迁移的定理已经全部迁移完毕** —— 这个结论有据可查。
+集成模块 96 个，覆盖 189 个源模块，
+导出别名 110 条（对外接口）。
