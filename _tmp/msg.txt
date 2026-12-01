@@ -1,108 +1,133 @@
-集成：六模块（BridgeEquiv / BridgeProof / NaryGeneric / NaryKernel /
-             BackdoorSepNumeric / CliqueDecompositionGenuine）
-      —— 第 91 个 capstone，覆盖 6 个源模块
+集成：六模块二（LMGcCondIndepEquiv / MassSdiffConst / SeparatedCondMul /
+               SinkPeelCounterexample / SubMassFoundations / TrajPattern）
+      —— 第 92 个 capstone，覆盖 6 个源模块
 
 ## 新增
 
-FateWorld/FateV2/Integration/SixModulesCapstone.lean
+FateWorld/FateV2/Integration/SixModules2Capstone.lean
 
 一次覆盖六个 0-stub 模块（2/2/2/2/2/2 条定理）。
 
-## 四条组合定理
+## 五条组合定理
 
-  bridge_and_kernel_pointwise  桥 → 条件独立 + 核独立 ⟺ 逐点独立
-  kernel_pointwise_robust      逐点化对不同可测结构仍成立
-  nary_coordset_and_fiber_integral  集合 ← 有限；纤维积分退化为乘法
-  backdoor_paths_and_adjacency  路径约束 + 邻接特化
-  clique_does_not_cross        团不跨 A/B（否定形式 + 蕴含形式）
+  lmgc_bridge                    LMGc ⟺ 逐点条件独立
+  mass_sdiff_scaling             减一点 ⟹ |α| 倍（含只读函数推广）
+  mass_const_and_outside_independence  mass 的两条正交性质
+  clique_forced_one_side         空集分离 ⟹ 团落单侧
+  sink_peel_numeric              汇点剥离的具体数值
+  trajimplies_preorder           TrajImplies 是预序
 
-## 核心一：逐点化不是新条件，而是定义的展开
+## 核心一：计算形式与直觉形式的等价
 
-kernelIndepSets_iff_pointwise 的证明是 **Iff.rfl**：
-Kernel.IndepSets ⟺ ∀ t₁ t₂, ∀ᵐ a ∂μ, (κ a)(t₁ ∩ t₂) = (κ a) t₁ * (κ a) t₂
+lmgc_iff：LMGc p G ⟺ ∀ v, CondIndep p {v} (G.nonDescendants v) (pa G v)
 
-**即：核独立按定义就是「逐点独立（a.e.）」。**
+**LMGc 原本是乘积等式（涉及 mass 的四个值），
+右边是逐点的条件独立陈述（更接近直觉）。**
 
-**«逐点化不是新条件，而是定义的展开» 是本轮要点** ——
-它意味着**可以在任意单点 a 上验证核独立**（除零测集外），
-这使证明从「测度层」下降到「点层」。
+iff 说明两者完全等价 —— 于是可以在两种语言间自由切换：
+  要**计算**时用乘积等式
+  要**论证**（如推出全局 Markov）时用条件独立
 
-kernel_pointwise_robust 进一步允许**两组不同的 σ-代数** ——
-**«逐点化与可测结构的选择无关» 是一个强的稳健性陈述。**
+**«计算形式与直觉形式的等价» 是概率图模型里最基本的一座桥。**
 
-## 核心二：纤维化在测度层与积分层的两端
+技术支柱是 pa_sub_nd（pa G v ⊆ nonDescendants v）——
+**父节点一定不是后代**，这使条件独立的三元组合法。
 
-第 208 轮 NaryTrim：trim 把点变成纤维（**测度层**）
-本轮 NaryKernel：纤维上积分退化为乘法（**积分层**）
+## 核心二：mass 的两条正交性质
 
-**两轮合起来才完成「纤维化」的完整图景。**
+mass_sdiff_of_const：s ∈ T ⟹ mass (T \ {s}) c x = |α| * mass T c x
+  **每去掉一个坐标，求和范围扩大 |α| 倍**（该坐标有 |α| 种取值）
 
-条件期望在纤维内恰好是平均值；若函数在纤维上取常值 c，
-积分退化为「测度 × c」——**这是 N 元桥的技术核心。**
+mass_sdiff_of_reads 推广到「只读函数」，证明中一个细节：
+  「只读 T \ {s}」蕴含「只读 T」—— 因为 T \ {s} ⊆ T，
+  **约束在更大的集合上更弱**。
+  **«读集可以任意扩大» 是 Reads 类谓词的基本单调性。**
 
-## 核心三：用端点路径 + 集合差强制出非端点的拦截点
+mass_const：mass S (fun _ => c) x = |α| ^ (|V| - S.card) * c
+mass_indep_outside：S ⊆ U、g 只读 U ⟹ mass S g x = mass S g (glueT U x y)
 
-后门分离的邻接情形是一个精致的技术点：
-相邻时 x–y 的最短路径**只有一条直接边，没有中间点**，
-而 backdoorSep_paths 却要求中间点在 W 里。
+    | 固定坐标数决定指数 |
+    | 读集之外的坐标不影响 |
 
-源文件的构造取 n = 1，用 w 0 = x、w 1 = y 这个**两端点**路径 ——
-再对 ∃ i, w i ∈ W \ {x} 取 i = 0 或 i = 1：
-由于 w 0 = x 被 \ {x} 排除，只能 w 1 = y ∈ W，且 y ≠ x。
+**«mass 只依赖「固定了哪些坐标」+「函数读了哪些坐标」» —— 两条正交性质。**
 
-**«用端点路径 + 集合差强制出非端点的拦截点» 是一个精致的构造。**
+## 核心三：析取形式的「单侧」强制
 
-## 核心四：同一事实的否定形式与蕴含形式各有用途
+side_empty_of_uns：USeparated adj ∅ {x} {y}、C 是团、C ⊆ {x,y}
+  ⟹ (∀ w ∈ C, w = x) ∨ (∀ w ∈ C, w = y)
 
-clique_not_cross_A_B：¬ ∃ u ∈ C, u ∈ A ∧ ∃ v ∈ C, v ∈ B（**否定存在**）
-disjoint_of_clique_meets_A：C ∩ A 非空 ⟹ C ∩ B 必空（**蕴含否定**）
+**注意结论是**析取**（∨）—— 不是「两者都」，也不是「有一个」，
+而是「至少有一侧完全容纳 C」。**
 
-**否定形式适合直接 exfalso；蕴含形式适合在已知 C ∩ A 非空时排除 B。**
-**下游按「已知什么」选择合适的形式。**
+团是最小的不可分单位，不能跨过分离集；分离集是空集，
+所以「跨过」的唯一可能是同时含 x 与 y ⟹ 团不可能同时含两者。
 
-## 六个模块的共同点：翻译
+## 核心四：一个真正的反例记录（SinkPeelCounterexample）
 
-    BridgeEquiv:                桥陈述 ⟺ CondIndepFin
-    BridgeProof:                核独立 ⟺ 逐点独立
-    NaryGeneric:                集合版 ← 有限版
-    NaryKernel:                 纤维积分 ← 常数乘测度
-    BackdoorSepNumeric:         路径约束 ← BackdoorSep
-    CliqueDecompositionGenuine: 不跨 ← 团分解前提
+源文件的完整反例（V = Fin 1、α = Bool、f ≡ 1、T = {0}、s = 0）：
+  左：bar {0} f x = mass univ 1 x = **1**
+  右：bar ∅ f (unpin 0 x a) * f 0 x = mass ∅ (∏ v, 1) y = ∑ w, 1 = **2**
+  **1 ≠ 2 ⟹ sink_peel 在 T = {s} 时不成立。**
 
-**六个模块都在做「翻译」工作 ——
-把抽象的等价/独立/分离，翻译成具体的
-「逐点等式 / 有限集计算 / 路径存在性」。**
+诊断：左边是**单个乘积**乘以纤维大小；右边是**全体求和**。
+**⟹ sink_peel 缺一个 multS 类因子**（或需 f s 的常值性）。
 
-**«证明工程的本质是翻译» 是本轮的统一观察。**
+诚实边界：本文件只给 T = {s} 的反例，一般 T 是否需要类似修正，**未验证**。
 
-## 过程中的大量迭代（约 10 轮修复）
+**«最小实例 + 具体数值 + 诚实边界» 是反例库的标准形式。**
 
-涉及：BridgeEquiv 的 GenC2/TopLevel 命名空间分离、BridgeProof 命名空间、
-universe（Type u vs Type）、DiscreteMeasurableSpace、MeasurableSpace 元组实例、
-SetupXMY 需显式 import、BackdoorSetup vs Setup、S 是显式变量、
-Fintype/DecidableEq 缺失、以及**一次写入产生重复声明**。
+## 核心五：预序而非偏序
 
-**最重要的两条教训**：
-1. **universe 不匹配（Type u vs Type）表现为「CondIndepFin.{0,0,0}
-   vs CondIndepFin.{u,u,u}」** —— 源定理在 Type 0，集成层不该用 Type u。
-2. **写文件后必须立即读回验证**：本轮出现过一次重复声明
-   （同一行 theorem 出现两次），是逐行重建时的 off-by-one。
-   **编辑后读回校验是必要的纪律。**
+trajImplies_refl / trajImplies_trans —— **只有自反与传递，没有反对称**。
+
+若 TrajImplies P Q 且 TrajImplies Q P，P 与 Q **未必相等**
+（可能描述同一个轨迹集但写法不同）。
+**所以正确的代数结构是预序。** 源文件没有声称偏序，是准确的。
+
+且源文件紧接着记录反例：**不能无条件细化**（轨迹级 → 转移级需「紧邻性条件」）。
+
+**«预序 + 不能无条件细化» 合起来是一个精确的边界陈述。**
+
+## 六个模块的共同点：依赖结构的精确刻画
+
+    LMGcCondIndepEquiv: 局部 Markov 的逐点形式
+    MassSdiffConst:     mass 对坐标数的依赖
+    SubMassFoundations: mass 对读集的依赖
+    SeparatedCondMul:   团对分离集的依赖
+    SinkPeelCounterexample: 剥离在最小实例的值
+    Rules.TrajPattern:  蕴含的预序结构
+
+**最细的一条是 mass_indep_outside：
+它说明「读集之外的坐标完全不影响 mass」。**
+
+## 过程中的四次迭代
+
+1. mass_sdiff_of_const.mpr ▸ ... 是笔误（应为直接调用）
+2. docstring 里引用 `/-!` 引发**嵌套注释**（unterminated comment）
+3. S9Fixed.U / f1 实际在 FateV2.Predict.C9
+4. olean 检查出现**时序假阴性**（build 成功但 Test-Path 返回 False，
+   复核后 size=61304）
+
+**教训**：
+- **docstring 中不可直接引用 `/-!`**（会开启嵌套注释），
+  改写为「（源文件的注释块）」即可。
+- **olean 检查需要与构建日志末尾的 Built 行交叉验证**，
+  单看 Test-Path 会有假阴性。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=91 / olean=91
+    集成模块 lean=92 / olean=92
+    Build completed successfully (8791 jobs)
 
 ## 引用图变化
 
-    真消费  627 -> 633  (+6)
-    假接线  43 -> 37    (-6)
-    孤立    395 -> 396
-    模块数  1065 -> 1066
-    真消费占比 58% -> 59%
-    假接线占比 4% -> 3%
+    真消费  633 -> 639  (+6)
+    假接线  37 -> 31    (-6)
+    孤立    396 -> 397
+    模块数  1066 -> 1067
+    假接线占比 3% -> 2%
 
 ## 累积
 
-集成模块 91 个，覆盖 166 个源模块。
+集成模块 92 个，覆盖 172 个源模块。

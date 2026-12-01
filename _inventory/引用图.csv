@@ -250,6 +250,7 @@ Integration.SigmaFromAICCapstone,Integration,3,0,0,孤立
 Integration.SigmaLandscapeCapstone,Integration,3,0,0,孤立
 Integration.SigmaTopoCapstone,Integration,4,0,0,孤立
 Integration.SigmaToVerdictCapstone,Integration,3,0,0,孤立
+Integration.SixModules2Capstone,Integration,6,0,0,孤立
 Integration.SixModulesCapstone,Integration,5,0,0,孤立
 Integration.SplitFromDAGCapstone,Integration,3,0,0,孤立
 Integration.SumMulFiberCapstone,Integration,4,0,0,孤立
@@ -709,7 +710,7 @@ Predict.LawRulePointDecidabilityConsumer,Predict,12,1,1,真消费
 Predict.LawRuleSatisfiabilityConsumer,Predict,13,2,2,真消费
 Predict.Layer1NoisyExpected,Predict,1,0,0,孤立
 Predict.LegContribution,Predict,7,2,1,真消费
-Predict.LMGcCondIndepEquiv,Predict,4,4,0,假接线
+Predict.LMGcCondIndepEquiv,Predict,4,5,1,真消费
 Predict.LMGcCoverGap,Predict,0,1,0,假接线
 Predict.LMGcCoverObstacle,Predict,0,1,0,假接线
 Predict.LMGcDirectRoute,Predict,0,1,0,假接线
@@ -739,7 +740,7 @@ Predict.MassInsertCorrected,Predict,3,4,2,真消费
 Predict.MassMultSBridge,Predict,1,2,0,假接线
 Predict.MassOfReadsCover,Predict,1,4,1,真消费
 Predict.MassProCover,Predict,2,5,2,真消费
-Predict.MassSdiffConst,Predict,2,4,0,假接线
+Predict.MassSdiffConst,Predict,2,5,1,真消费
 Predict.MiddleZoneDichotomy,Predict,13,4,2,真消费
 Predict.MinimalLegSet,Predict,6,0,0,孤立
 Predict.MinimalSufficient,Predict,16,3,1,真消费
@@ -803,7 +804,7 @@ Predict.SCMIdentifiabilityCorrect,Predict,10,1,1,真消费
 Predict.SCMUnificationA,Predict,7,0,0,孤立
 Predict.SdiffEraseEq,Predict,1,1,1,真消费
 Predict.SeparableCondMul,Predict,1,13,9,真消费
-Predict.SeparatedCondMul,Predict,2,1,0,假接线
+Predict.SeparatedCondMul,Predict,2,2,1,真消费
 Predict.SeparatedCondMulUnified,Predict,11,0,0,孤立
 Predict.SeparatedCondMulZ,Predict,53,1,1,真消费
 Predict.SeparatedImpliesSide,Predict,2,2,2,真消费
@@ -812,7 +813,7 @@ Predict.SetupXMY,Predict,12,3,3,真消费
 Predict.SetupXMYDemo,Predict,21,1,1,真消费
 Predict.SetupXMYDemoLaw,Predict,22,1,1,真消费
 Predict.SetupXMYDemoLawConsumer,Predict,17,0,0,孤立
-Predict.SinkPeelCounterexample,Predict,5,2,0,假接线
+Predict.SinkPeelCounterexample,Predict,5,3,1,真消费
 Predict.SinkPeelDiagnosis,Predict,1,1,0,假接线
 Predict.SinkPeelFinalVerdict,Predict,0,1,0,假接线
 Predict.SinkPeelGeneralRefutation,Predict,1,0,0,孤立
@@ -834,7 +835,7 @@ Predict.Strategy9SinkPeelNorm,Predict,14,0,0,孤立
 Predict.Strategy9SinkPeelVerdict,Predict,16,0,0,孤立
 Predict.Strategy9TopoLayerTruncation,Predict,18,0,0,孤立
 Predict.SubFibCard,Predict,2,1,1,真消费
-Predict.SubMassFoundations,Predict,2,1,0,假接线
+Predict.SubMassFoundations,Predict,2,2,1,真消费
 Predict.SubMassPlan,Predict,0,1,0,假接线
 Predict.T1A1,Predict,12,2,1,真消费
 Predict.T1A1Graphs,Predict,30,1,1,真消费
@@ -1052,7 +1053,7 @@ Rules.T68ComposeSemanticsConsumer,Rules,15,0,0,孤立
 Rules.TermSize,Rules,1,2,2,真消费
 Rules.TermSizeConsumer,Rules,6,0,0,孤立
 Rules.TermSizeConsumer2,Rules,17,0,0,孤立
-Rules.TrajPattern,Rules,10,2,0,假接线
+Rules.TrajPattern,Rules,10,3,1,真消费
 Rules.UpsilonIteration,Rules,35,2,2,真消费
 Rules.UpsilonIterationConsumer,Rules,7,0,0,孤立
 Rules.UpsilonIterConsumer,Rules,4,0,0,孤立
