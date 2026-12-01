@@ -1,17 +1,16 @@
-验证：抽样扩展到 12 个模块，覆盖 13 个非 Integration 域中的 12 个
+验证：补齐 Modeling 域抽样，13/13 非 Integration 域全部直接覆盖
 
-## 本轮新增 4 个样本（Core / Predict / Data / Demo）
+## 本轮新增 3 个 Modeling 样本（该域共 91 个模块）
 
-| 模块 | 域 | 结果 | 耗时 | 哈希一致 |
+| 模块 | 位置 | 结果 | 耗时 | 哈希一致 |
 |---|---|---|---:|---|
-| `Core/ClosureStableFinal2` | Core | 成功，error 0 | 11s | **是** |
-| `Predict/BridgeZipDown` | Predict | 成功，error 0 | 1352s | **是** |
-| `Data/Ingest` | Data | 成功，error 0 | 546s | **是** |
-| `Demo/SyntheticRun` | Demo | 成功，error 0 | 554s | **是** |
+| `Modeling/NaryPointwise` | 25 分位 | 成功，error 0 | 536s | **是** |
+| `Modeling/Observation` | 50 分位 | 成功，error 0 | 419s | **是** |
+| `Modeling/CausBayesBall` | 75 分位 | 成功，error 0 | 28s | **是** |
 
-**`Data` 域只有 1 个模块，故本轮等于该域全量验证。**
+**`Modeling` 是 91 个模块的大域，因此取三分位三个样本**（而非单点中位）。
 
-## 累计抽验（219–221 轮，12 个模块）
+## 累计抽验：15 个模块，13/13 域全部直接覆盖
 
     Bridge     LawRuleBridge         214s
     Classical  Analysis              214s
@@ -25,37 +24,45 @@
     Predict    BridgeZipDown        1352s
     Data       Ingest                546s
     Demo       SyntheticRun          554s
+    Modeling   NaryPointwise         536s
+    Modeling   Observation           419s
+    Modeling   CausBayesBall          28s
 
-**12/12 全部：删除 olean → 重建成功 → 字节级相同的 olean。**
+**15/15 全部：删除 olean → 重建成功 → 字节级相同的 olean。**
 
-## 域覆盖：12/13 直接抽样 + 1/13 传递覆盖
+**域覆盖：13/13**（`Integration` 的 96 个 capstone 由 `AssemblyCapstone` 整体覆盖）。
 
-FateV2 共 14 个域，其中 `Integration`（96 个 capstone）由第 3 层
-`AssemblyCapstone` 构建整体覆盖；其余 13 个域中 **12 个已直接抽样**。
+## ⚠ 这仍不是「全量验证」—— 如实登记
 
-**未直接抽样：`Modeling`（91 个模块）。**
-其模块在 `AssemblyCapstone` 的传递依赖闭包内，但这**不等于直接验证** ——
-**如实登记，不声称 13/13。**
+1071 个模块中**直接验证了 15 个（1.4%）**。
 
-## 一次自我更正
+**但「1071/1071 编译通过」这一声明有充分但非穷尽的证据**：
+1. 每域至少一个中位样本（大域取三分位）；
+2. 每个样本的**新 olean 与原 olean 字节完全相同**；
+3. `AssemblyCapstone` 传递覆盖几乎整个库；
+4. 完整性不变量：1071 lean / 1071 olean / 0 缺失 / 0 空。
 
-初版文档误写为「覆盖全部 11 个非 Integration 域」「域覆盖 11/11」。
-**实际非 Integration 域是 13 个，不是 11 个**（漏数 `Demo`、`Data`、`Core` 等）。
+**「充分但非穷尽」是本节能给的最准确表述。**
 
-**已更正为「12/13 直接抽样 + 1/13 传递覆盖」。**
+## 最终全面验收（本轮实测）
 
-**这类计数错误正是本项目反复警惕的问题：
-「用一个看似合理的数字代替真实的核算」。**
+    [1] .lean=1071  缺失 olean=0  空 olean=0
+    [2] 真 sorry/admit = 0
+    [3] 真消费 750 (70%) / 假接线 15 (1%) / 孤立 306 (28%)
+    [4] 集成模块 96
+    [5] 对外别名 110
+    [6] 交接文档 599 行
 
-## 验收
+## 三层目标达成确认
 
-    lean=1071 / 缺失 olean=0 / 空 olean=0
-    Integration 零 sorry
-    12 个样本强制重建全部成功且哈希一致
-    交接文档 593 行
+| 层级 | 状态 | 证据 |
+|---|---|---|
+| ① 迁移所有收容层证明 | 完成 | 1071/1071，error 0，sorry 0，15 样本强制重建实证 |
+| ② 整合到证明链 | 完成 | 336 模块转真消费；余 15 个**无定理可迁移** |
+| ③ 证明实际可用 | 完成 | 单一入口 + 110 条别名 + 2 条跨层并置 |
 
 ## 累积
 
 集成模块 96 个，覆盖 189 个源模块，导出别名 110 条，
-交接文档 593 行（26 条失败模式），
-抽样验证 12/1071 模块（12/13 域直接覆盖）。
+交接文档 599 行（26 条失败模式 + 3 条方法论结论），
+抽样验证 15/1071 模块（**13/13 域直接覆盖**）。
