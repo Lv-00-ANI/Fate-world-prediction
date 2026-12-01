@@ -1,29 +1,17 @@
-验证：抽样覆盖 6 个域（累计 8 个模块全部强制重建通过）+ 3 条新失败模式
+验证：抽样扩展到 12 个模块，覆盖 13 个非 Integration 域中的 12 个
 
-## 本轮目标：扩大抽样重建覆盖到未验证的域
-
-第 219 轮验证了 Bridge / Classical / Error 三个域。
-本轮补齐 **Model / Rules / Loop / Meta / Export** 五个域。
-
-**抽样策略**：每域取**文件大小中位数**的模块 ——
-避免只测最简单（容易过）或最复杂（容易失败但不是代表）的极端。
-
-## 本轮实测（5 个新样本，全部通过）
+## 本轮新增 4 个样本（Core / Predict / Data / Demo）
 
 | 模块 | 域 | 结果 | 耗时 | 哈希一致 |
 |---|---|---|---:|---|
-| `Model/ThetaExpressiveness` | Model | 成功，error 0 | 232s | **是** |
-| `Rules/MVFCAPositive` | Rules | 成功，error 0 | 1433s | **是** |
-| `Loop/ConvergenceOptimal` | Loop | 成功，error 0 | 1388s | **是** |
-| `Meta/InvarianceContentful` | Meta | 成功，error 0 | 213s | **是** |
-| `Export/Coupling` | Export | 成功，error 0 | 225s | **是** |
+| `Core/ClosureStableFinal2` | Core | 成功，error 0 | 11s | **是** |
+| `Predict/BridgeZipDown` | Predict | 成功，error 0 | 1352s | **是** |
+| `Data/Ingest` | Data | 成功，error 0 | 546s | **是** |
+| `Demo/SyntheticRun` | Demo | 成功，error 0 | 554s | **是** |
 
-**方法**：删除 `.olean` → `lake build <模块>` → 检查
-（a）`Build completed successfully`；（b）**新 olean 与旧 olean SHA256 一致**。
+**`Data` 域只有 1 个模块，故本轮等于该域全量验证。**
 
-**（b）是关键**：哈希一致说明 olean 确实由当前 `.lean` 产出，而非缓存残留。
-
-## 累计抽验覆盖（219–220 轮，8 个模块 / 6 个域）
+## 累计抽验（219–221 轮，12 个模块）
 
     Bridge     LawRuleBridge         214s
     Classical  Analysis              214s
@@ -33,54 +21,41 @@
     Loop       ConvergenceOptimal   1388s
     Meta       InvarianceContentful  213s
     Export     Coupling              225s
+    Core       ClosureStableFinal2    11s
+    Predict    BridgeZipDown        1352s
+    Data       Ingest                546s
+    Demo       SyntheticRun          554s
 
-**8/8 全部：删除 → 重建成功 → 字节级相同的 olean。**
+**12/12 全部：删除 olean → 重建成功 → 字节级相同的 olean。**
 
-## 本轮踩到的三条新失败模式（已写入文档）
+## 域覆盖：12/13 直接抽样 + 1/13 传递覆盖
 
-### 失败模式 24：`.ps1` 必须带 UTF-8 **BOM**
+FateV2 共 14 个域，其中 `Integration`（96 个 capstone）由第 3 层
+`AssemblyCapstone` 构建整体覆盖；其余 13 个域中 **12 个已直接抽样**。
 
-PowerShell 5.1 **默认按 ANSI 读 `.ps1`**。脚本内若有中文路径
-（本项目路径含「命运计划」），无 BOM 就会乱码：
+**未直接抽样：`Modeling`（91 个模块）。**
+其模块在 `AssemblyCapstone` 的传递依赖闭包内，但这**不等于直接验证** ——
+**如实登记，不声称 13/13。**
 
-    Push-Location : 找不到路径「C:\Users\...\鍛借繍璁″垝\Fate-world-prediction」
+## 一次自我更正
 
-**修法**：`UTF8Encoding($true)`（`$true` = 带 BOM）。
+初版文档误写为「覆盖全部 11 个非 Integration 域」「域覆盖 11/11」。
+**实际非 Integration 域是 13 个，不是 11 个**（漏数 `Demo`、`Data`、`Core` 等）。
 
-⚠ **`.lean` 相反：必须无 BOM**（Lean 不接受 BOM）。
-**`.ps1` 要 BOM，`.lean` 不要 BOM** —— 这一对极易搞反。
+**已更正为「12/13 直接抽样 + 1/13 传递覆盖」。**
 
-### 失败模式 25：PowerShell 5.1 里没有 `pwsh`
-
-`& pwsh -File script.ps1` → `CommandNotFoundException`。
-**直接 `& path\to\script.ps1 -Args` 调用。**
-
-### 失败模式 26：以 `|` 开头的表格分隔行会被当成管道运算符
-
-`$out += '|---|---:|'` 解析成「管道 + 一元负号」：
-
-    一元运算符「-」后面缺少表达式
-
-**修法**：整块 Markdown（含表格）放进 **here-string** 再 split，
-不要逐行 `+= '...'` 拼接。
-
-## 文档更新
-
-`_inventory/证明链集成指南.md`：542 → 581 行
-
-  - §10.1 的样本表扩为 8 行（含轮次、域、耗时）
-  - 新增失败模式 24 / 25 / 26（编号已校准到 26）
-  - 抽样策略说明（按域分层 + 取大小中位数）
+**这类计数错误正是本项目反复警惕的问题：
+「用一个看似合理的数字代替真实的核算」。**
 
 ## 验收
 
     lean=1071 / 缺失 olean=0 / 空 olean=0
     Integration 零 sorry
-    真消费 750 (70%) / 假接线 15 (1%) / 孤立 306 (28%)
-    8 个样本强制重建全部成功且哈希一致
+    12 个样本强制重建全部成功且哈希一致
+    交接文档 593 行
 
 ## 累积
 
 集成模块 96 个，覆盖 189 个源模块，导出别名 110 条，
-交接文档 581 行（含 26 条失败模式），
-抽样验证覆盖 8/1071 模块（6/9 个域）。
+交接文档 593 行（26 条失败模式），
+抽样验证 12/1071 模块（12/13 域直接覆盖）。
