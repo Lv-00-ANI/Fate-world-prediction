@@ -1,130 +1,125 @@
-集成：九模块（SigmaProvider / NaryBridge / NaryBridgeMulti / NaryConnect2 /
-             BridgeA4Fixed / CardBalanceLMGc / ChainDsepNVisit /
-             ColliderDAGValues / CapstoneWitness）
-      —— 第 93 个 capstone，覆盖 9 个源模块
+集成：七模块（ErrorBoundE2c / MarkovToSeparable / MassAEqCorrected /
+             MassMultSBridge / NotLMGColliderP / TailBlockMassDcomp / NaryBridge）
+      —— 第 94 个 capstone，覆盖 7 个源模块
 
 ## 里程碑
 
-真消费占比首次达到 **60%**，假接线余 **23**（2%）。
+真消费占比 **61%**，假接线余 **16**（**1%**）。
 
 ## 新增
 
-FateWorld/FateV2/Integration/NineModulesCapstone.lean
+FateWorld/FateV2/Integration/SevenModulesCapstone.lean
 
-一次覆盖九个 0-stub 模块（1×8 + 5）。
+一次覆盖七个 0-stub 模块（各 1 条真定理）。
 
 ## 五条组合定理
 
-  nary_intersection_gives_pointwise  交集 = 逐点条件
-  weightedcount_expands              weightedCountN 的双重求和展开
-  collider_factorizes_with_matching_graph  修正后的碰撞子因子化
-  card_balance                       基数平衡（LMGc 的计数核心）
-  bbvisits_monotone                  BFS 已访问集单调不减
-  mass_two_collider_concrete         碰撞子的具体 mass 值
-  resolve_nonneg                     resolveSigma 非负（转发）
-  premises_inhabited                 两个前件见证
+  log_bound_linearizes          log(1+x) ≤ x（把对数型界降为线性型界）
+  markov_gives_double_factor    链 Markov ⟹ 双因子分解
+  mass_single_term              只读 ⟹ mass = multS · g（单项）
+  mass_three_terms              mass A 的三项分解
+  mass_tail_decomposition       尾部块分解（含块内求和）
+  collider_is_not_lmg           撞子 ¬ LMG
+  kernel_value_multiplicative   条件期望核的可乘性（核层）
 
-## 核心一：N 元技术栈的三层
+## 核心一：mass 分解的完整谱系（三种形态）
 
-    NaryBridgeMulti (集合层): ⋂ i, coordSet i (S i) = {w | ∀ i, w.1 i ∈ S i}
-    NaryConnect2    (计数层): weightedCountN 展开成双重求和
-    NaryBridge      (核层):   kernelValue 在 coordSet 上可乘
+    | 定理 | 固定的集合 | 形态 |
+    | 单点形式 | S（只读） | **单项**：multS S x * g x |
+    | 三项分解 | A | **三项**：指数 × 块外 × 块内 |
+    | 尾部分解 | S ⊆ A | **含块内求和** |
 
-**«交集 = 逐点条件» 使「多条坐标约束」可被逐个处理 —— 这是基础。**
+**«只读» 比 «因子化 + 读集» 更强，所以单点形式的结论也更简单 ——
+前提越强，结论越简。**
 
-三条合起来与第 183 轮 DoLawWorldModel 的「三层幂等」同构：
-**同一个结构在多个抽象层各证一次。**
+**尾部出现求和的理由**：三项分解固定 A；本条固定 S 而 S ⊆ A，
+于是 A 内未固定的坐标（A \ S）必须**求和**。
+**即：「固定得少 ⟹ 要加和的多」。**
 
-## 核心二：因子化需要图结构与之匹配
+## 核心二：撞子画像的第四块
 
-factorizes_colliderP_corrected 的条件 {0, 2} ⊆ G.parents 1
-要求 **1 的父节点包含 0 与 2 —— 碰撞子的叉必须真的存在于图中。**
+    | 179 | 撞子满足 Factorizes 但 CondMul 失败 |
+    | 206 | sink_peel 在 T = {s} 时失败 |
+    | 213 | 修正后的 colliderP 在图匹配时因子化 |
+    | **214** | **撞子 ¬ LMG（局部 Markov 失败）** |
 
-名字里的 _corrected 暗示存在**未修正**版本，而那版本不成立 ——
-第 179 轮撞子反例正说明：撞子满足 Factorizes 但 CondMul 失败。
-**«因子化» 与 «条件独立» 在这里是分离的。**
+**四条合起来才是撞子的完整画像：
+它可以因子化（在正确的图上），但不满足局部 Markov，也不满足条件独立。**
 
-## 核心三：概率等式 ⟸ 基数等式（降维手法）
+**«同一个例子在四个不同判据下表现不同» 是反例库的价值所在。
+它提醒：「因子化」不足以推出「Markov」，反之亦然。**
 
-card_balance：|{v} ∪ pa v| + |nd v| = |pa v| + |{v} ∪ nd v|
+## 核心三：N 元技术栈的最后一层（核层）
 
-**为什么一条纯基数恒等式是 LMGc 的技术核心**：
-  LMGc 的乘积等式两边都含 mass，而 mass 的值只依赖「固定了哪些坐标」
-  （第 212 轮 mass_const）。于是乘积等式归结为「固定坐标数相等」——
-  那正是这条基数平衡。
+第 213 轮已给「集合层」与「计数层」；本轮补上**核层**：
 
-**«概率等式 ⟸ 基数等式» 是本项目反复出现的降维手法。**
+    | 层 | 定理 |
+    | 集合 | ⋂ coordSet = 逐点条件（213） |
+    | 计数 | weightedCountN 展开（213） |
+    | **核** | **condExpKernel 可乘（本轮）** |
 
-证明用到：pa G v ⊆ nonDescendants v 且 v ∉ nonDescendants v
-—— **父子与后代的不交性是基数平衡的来源。**
+**«核层的可乘性» 使「条件独立」可以在核语言里表达 ——
+这是从「测度」到「核」的最后一步。**
 
-## 核心四：BFS 单调性对任意 fuel 成立
+## 核心四：一个初等不等式承重
 
-visited ⊆ bbReachAux Z frontier visited fuel（**对任意 fuel**）
+log_one_add_le：-1 < x ⟹ log(1+x) ≤ x
 
-**终止**：集合有限 + 单调增长 ⟹ 最终稳定
-**正确**：不会丢掉已发现的顶点
+**误差估计常出现 log(1 + ε) 形式。log(1+ε) ≤ ε 说明
+「对数的增长不超过自变量的增长」—— 把对数型界降为线性型界。**
 
-**«单调 + 有限 ⟹ 稳定» 是 BFS 类算法的标准论证。**
-注意对 fuel 是任意的 —— **即使不跑完也能保证包含**，比「跑到稳定才包含」更强。
+**«用一个初等不等式把一类界降阶» 是误差分析里最常用的手法。**
+证明只有三行，但它是下游多处估计的基础。
 
-## 核心五：前件非空洞的最强形式
+## 核心五：单向 vs 双向
 
-CapstoneWitness 的价值不在单个定理，而在**一组「前件可满足」的见证**：
-  memLp_id_dirac_zero：x ↦ x 在 dirac 0 上属于 MemLp 2
-  lipschitzInvertibleOn_id：id 是 L = 1 的 Lipschitz 可逆
+markov_gives_double_factor 是**单向蕴含**（Markov ⟹ 双因子）。
+与第 209 轮 BridgeEquiv 的「桥陈述 ⟺ CondIndepFin」**互补**：
+那里是等价（双向），这里是单向。
 
-**更精细的是 noise_model_premises_not_vacuous：
-它证明两条前件都不是恒真的。**
+**«单向 vs 双向» 的差别在于是否有反方向的前提**（如正性）。
 
-**«不只证明前件可满足，还证明它不是恒真» —— 这是「非空洞」的最强形式**，
-与第 186 轮 hsep_is_nonvacuous 的「有真也有假」完全同构。
+## 七个模块的共同点：证明链末端的真实形态
 
-## 核心六：转发定理是模块解耦的代价
+    初等不等式:  ErrorBoundE2c
+    结构蕴含:    MarkovToSeparable
+    质量分解:    MassAEqCorrected / MassMultSBridge / TailBlockMassDcomp
+    反例:        NotLMGColliderP
+    核层技术:    NaryBridge
 
-resolveSigma_provider_nonneg 在第 183 轮已消费过（同一命题），
-本轮在 SigmaDataDependence 命名空间下再次出现。
+**«七块砖：一块不等式、一条蕴含、三种分解、一个反例、一层核» ——
+这就是证明链末端的真实形态：不是宏大定理，而是精确的小件。**
 
-**为什么同一命题需要多份导出**：不同模块的下游只 import 自己需要的模块，
-于是同一命题在不同命名空间各有一份**转发**。
-**«转发是模块解耦的代价，但避免了循环依赖»。**
+## 过程中的六次迭代（命名空间猜测再次是主要成本）
 
-## 九个模块的共同点：每条薄，合起来承重
+实际命名空间与模块名不一致的四个：
+    ErrorBoundE2c          → FateV2.Predict.Stage2.ErrorBoundE2c
+    MassMultSBridge        → FateV2.Predict.C8
+    MassAEqCorrected       → FateV2.Predict.C6b
+    NotLMGColliderP        → FateV2.Predict.BridgeA4Fixed3
+    NaryBridge             → FateV2.Modeling.GenN（无 Bridge 子层）
 
-    NaryBridgeMulti / NaryConnect2 / NaryBridge  集合/计数/核
-    ColliderDAGValues / CapstoneWitness          数值实例
-    CardBalanceLMGc / BridgeA4Fixed              结构性等式
-    ChainDsepNVisit                              单调性
-    SigmaProvider                                转发
+另需 [Fintype α β γ]（ChainMarkovRelative 的要求）。
 
-**«九条短定理，各自支撑上层的一步» —— 这正是基础层的本质。**
-
-## 过程中的五次迭代
-
-1. visited_subset_bbReachAux 在 Stage2.ChainDsepN 命名空间
-2. mass_two_colliderP 在 BridgeA4Fixed4 命名空间
-3. MemLp 需 open MeasureTheory
-4. olean 检查再次出现时序假阴性（build 成功但 Test-Path 为 False）
-5. premises_inhabited 的 MemLp 名字解析
-
-**教训**：**olean 的 Test-Path 检查不可靠，必须与日志末尾的
-「Built ... Build completed successfully」交叉验证。**
-本轮 5 次检查中有 2 次是假阴性。
+**教训**：**模块文件名与命名空间**不可假定一致**（7 个中有 5 个不同）。
+用「扫描 namespace 栈 + 定位定理名」的脚本一次性查出，
+比逐个试错快一个数量级。**
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=93 / olean=93
-    Build completed successfully (8834 jobs)
+    集成模块 lean=94 / olean=94
+    Build completed successfully (8771 jobs)
 
 ## 引用图变化
 
-    真消费  639 -> 647  (+8；本轮 9 模块中 1 个为转发）
-    假接线  31 -> 23    (-8)
-    孤立    397 -> 398
-    模块数  1067 -> 1068
-    真消费占比 59% -> 60%
+    真消费  647 -> 654  (+7)
+    假接线  23 -> 16    (-7)
+    孤立    398 -> 399
+    模块数  1068 -> 1069
+    真消费占比 60% -> 61%
+    假接线占比 2% -> 1%
 
 ## 累积
 
-集成模块 93 个，覆盖 181 个源模块。
+集成模块 94 个，覆盖 188 个源模块。
