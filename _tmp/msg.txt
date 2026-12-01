@@ -1,133 +1,130 @@
-集成：六模块二（LMGcCondIndepEquiv / MassSdiffConst / SeparatedCondMul /
-               SinkPeelCounterexample / SubMassFoundations / TrajPattern）
-      —— 第 92 个 capstone，覆盖 6 个源模块
+集成：九模块（SigmaProvider / NaryBridge / NaryBridgeMulti / NaryConnect2 /
+             BridgeA4Fixed / CardBalanceLMGc / ChainDsepNVisit /
+             ColliderDAGValues / CapstoneWitness）
+      —— 第 93 个 capstone，覆盖 9 个源模块
+
+## 里程碑
+
+真消费占比首次达到 **60%**，假接线余 **23**（2%）。
 
 ## 新增
 
-FateWorld/FateV2/Integration/SixModules2Capstone.lean
+FateWorld/FateV2/Integration/NineModulesCapstone.lean
 
-一次覆盖六个 0-stub 模块（2/2/2/2/2/2 条定理）。
+一次覆盖九个 0-stub 模块（1×8 + 5）。
 
 ## 五条组合定理
 
-  lmgc_bridge                    LMGc ⟺ 逐点条件独立
-  mass_sdiff_scaling             减一点 ⟹ |α| 倍（含只读函数推广）
-  mass_const_and_outside_independence  mass 的两条正交性质
-  clique_forced_one_side         空集分离 ⟹ 团落单侧
-  sink_peel_numeric              汇点剥离的具体数值
-  trajimplies_preorder           TrajImplies 是预序
+  nary_intersection_gives_pointwise  交集 = 逐点条件
+  weightedcount_expands              weightedCountN 的双重求和展开
+  collider_factorizes_with_matching_graph  修正后的碰撞子因子化
+  card_balance                       基数平衡（LMGc 的计数核心）
+  bbvisits_monotone                  BFS 已访问集单调不减
+  mass_two_collider_concrete         碰撞子的具体 mass 值
+  resolve_nonneg                     resolveSigma 非负（转发）
+  premises_inhabited                 两个前件见证
 
-## 核心一：计算形式与直觉形式的等价
+## 核心一：N 元技术栈的三层
 
-lmgc_iff：LMGc p G ⟺ ∀ v, CondIndep p {v} (G.nonDescendants v) (pa G v)
+    NaryBridgeMulti (集合层): ⋂ i, coordSet i (S i) = {w | ∀ i, w.1 i ∈ S i}
+    NaryConnect2    (计数层): weightedCountN 展开成双重求和
+    NaryBridge      (核层):   kernelValue 在 coordSet 上可乘
 
-**LMGc 原本是乘积等式（涉及 mass 的四个值），
-右边是逐点的条件独立陈述（更接近直觉）。**
+**«交集 = 逐点条件» 使「多条坐标约束」可被逐个处理 —— 这是基础。**
 
-iff 说明两者完全等价 —— 于是可以在两种语言间自由切换：
-  要**计算**时用乘积等式
-  要**论证**（如推出全局 Markov）时用条件独立
+三条合起来与第 183 轮 DoLawWorldModel 的「三层幂等」同构：
+**同一个结构在多个抽象层各证一次。**
 
-**«计算形式与直觉形式的等价» 是概率图模型里最基本的一座桥。**
+## 核心二：因子化需要图结构与之匹配
 
-技术支柱是 pa_sub_nd（pa G v ⊆ nonDescendants v）——
-**父节点一定不是后代**，这使条件独立的三元组合法。
+factorizes_colliderP_corrected 的条件 {0, 2} ⊆ G.parents 1
+要求 **1 的父节点包含 0 与 2 —— 碰撞子的叉必须真的存在于图中。**
 
-## 核心二：mass 的两条正交性质
+名字里的 _corrected 暗示存在**未修正**版本，而那版本不成立 ——
+第 179 轮撞子反例正说明：撞子满足 Factorizes 但 CondMul 失败。
+**«因子化» 与 «条件独立» 在这里是分离的。**
 
-mass_sdiff_of_const：s ∈ T ⟹ mass (T \ {s}) c x = |α| * mass T c x
-  **每去掉一个坐标，求和范围扩大 |α| 倍**（该坐标有 |α| 种取值）
+## 核心三：概率等式 ⟸ 基数等式（降维手法）
 
-mass_sdiff_of_reads 推广到「只读函数」，证明中一个细节：
-  「只读 T \ {s}」蕴含「只读 T」—— 因为 T \ {s} ⊆ T，
-  **约束在更大的集合上更弱**。
-  **«读集可以任意扩大» 是 Reads 类谓词的基本单调性。**
+card_balance：|{v} ∪ pa v| + |nd v| = |pa v| + |{v} ∪ nd v|
 
-mass_const：mass S (fun _ => c) x = |α| ^ (|V| - S.card) * c
-mass_indep_outside：S ⊆ U、g 只读 U ⟹ mass S g x = mass S g (glueT U x y)
+**为什么一条纯基数恒等式是 LMGc 的技术核心**：
+  LMGc 的乘积等式两边都含 mass，而 mass 的值只依赖「固定了哪些坐标」
+  （第 212 轮 mass_const）。于是乘积等式归结为「固定坐标数相等」——
+  那正是这条基数平衡。
 
-    | 固定坐标数决定指数 |
-    | 读集之外的坐标不影响 |
+**«概率等式 ⟸ 基数等式» 是本项目反复出现的降维手法。**
 
-**«mass 只依赖「固定了哪些坐标」+「函数读了哪些坐标」» —— 两条正交性质。**
+证明用到：pa G v ⊆ nonDescendants v 且 v ∉ nonDescendants v
+—— **父子与后代的不交性是基数平衡的来源。**
 
-## 核心三：析取形式的「单侧」强制
+## 核心四：BFS 单调性对任意 fuel 成立
 
-side_empty_of_uns：USeparated adj ∅ {x} {y}、C 是团、C ⊆ {x,y}
-  ⟹ (∀ w ∈ C, w = x) ∨ (∀ w ∈ C, w = y)
+visited ⊆ bbReachAux Z frontier visited fuel（**对任意 fuel**）
 
-**注意结论是**析取**（∨）—— 不是「两者都」，也不是「有一个」，
-而是「至少有一侧完全容纳 C」。**
+**终止**：集合有限 + 单调增长 ⟹ 最终稳定
+**正确**：不会丢掉已发现的顶点
 
-团是最小的不可分单位，不能跨过分离集；分离集是空集，
-所以「跨过」的唯一可能是同时含 x 与 y ⟹ 团不可能同时含两者。
+**«单调 + 有限 ⟹ 稳定» 是 BFS 类算法的标准论证。**
+注意对 fuel 是任意的 —— **即使不跑完也能保证包含**，比「跑到稳定才包含」更强。
 
-## 核心四：一个真正的反例记录（SinkPeelCounterexample）
+## 核心五：前件非空洞的最强形式
 
-源文件的完整反例（V = Fin 1、α = Bool、f ≡ 1、T = {0}、s = 0）：
-  左：bar {0} f x = mass univ 1 x = **1**
-  右：bar ∅ f (unpin 0 x a) * f 0 x = mass ∅ (∏ v, 1) y = ∑ w, 1 = **2**
-  **1 ≠ 2 ⟹ sink_peel 在 T = {s} 时不成立。**
+CapstoneWitness 的价值不在单个定理，而在**一组「前件可满足」的见证**：
+  memLp_id_dirac_zero：x ↦ x 在 dirac 0 上属于 MemLp 2
+  lipschitzInvertibleOn_id：id 是 L = 1 的 Lipschitz 可逆
 
-诊断：左边是**单个乘积**乘以纤维大小；右边是**全体求和**。
-**⟹ sink_peel 缺一个 multS 类因子**（或需 f s 的常值性）。
+**更精细的是 noise_model_premises_not_vacuous：
+它证明两条前件都不是恒真的。**
 
-诚实边界：本文件只给 T = {s} 的反例，一般 T 是否需要类似修正，**未验证**。
+**«不只证明前件可满足，还证明它不是恒真» —— 这是「非空洞」的最强形式**，
+与第 186 轮 hsep_is_nonvacuous 的「有真也有假」完全同构。
 
-**«最小实例 + 具体数值 + 诚实边界» 是反例库的标准形式。**
+## 核心六：转发定理是模块解耦的代价
 
-## 核心五：预序而非偏序
+resolveSigma_provider_nonneg 在第 183 轮已消费过（同一命题），
+本轮在 SigmaDataDependence 命名空间下再次出现。
 
-trajImplies_refl / trajImplies_trans —— **只有自反与传递，没有反对称**。
+**为什么同一命题需要多份导出**：不同模块的下游只 import 自己需要的模块，
+于是同一命题在不同命名空间各有一份**转发**。
+**«转发是模块解耦的代价，但避免了循环依赖»。**
 
-若 TrajImplies P Q 且 TrajImplies Q P，P 与 Q **未必相等**
-（可能描述同一个轨迹集但写法不同）。
-**所以正确的代数结构是预序。** 源文件没有声称偏序，是准确的。
+## 九个模块的共同点：每条薄，合起来承重
 
-且源文件紧接着记录反例：**不能无条件细化**（轨迹级 → 转移级需「紧邻性条件」）。
+    NaryBridgeMulti / NaryConnect2 / NaryBridge  集合/计数/核
+    ColliderDAGValues / CapstoneWitness          数值实例
+    CardBalanceLMGc / BridgeA4Fixed              结构性等式
+    ChainDsepNVisit                              单调性
+    SigmaProvider                                转发
 
-**«预序 + 不能无条件细化» 合起来是一个精确的边界陈述。**
+**«九条短定理，各自支撑上层的一步» —— 这正是基础层的本质。**
 
-## 六个模块的共同点：依赖结构的精确刻画
+## 过程中的五次迭代
 
-    LMGcCondIndepEquiv: 局部 Markov 的逐点形式
-    MassSdiffConst:     mass 对坐标数的依赖
-    SubMassFoundations: mass 对读集的依赖
-    SeparatedCondMul:   团对分离集的依赖
-    SinkPeelCounterexample: 剥离在最小实例的值
-    Rules.TrajPattern:  蕴含的预序结构
+1. visited_subset_bbReachAux 在 Stage2.ChainDsepN 命名空间
+2. mass_two_colliderP 在 BridgeA4Fixed4 命名空间
+3. MemLp 需 open MeasureTheory
+4. olean 检查再次出现时序假阴性（build 成功但 Test-Path 为 False）
+5. premises_inhabited 的 MemLp 名字解析
 
-**最细的一条是 mass_indep_outside：
-它说明「读集之外的坐标完全不影响 mass」。**
-
-## 过程中的四次迭代
-
-1. mass_sdiff_of_const.mpr ▸ ... 是笔误（应为直接调用）
-2. docstring 里引用 `/-!` 引发**嵌套注释**（unterminated comment）
-3. S9Fixed.U / f1 实际在 FateV2.Predict.C9
-4. olean 检查出现**时序假阴性**（build 成功但 Test-Path 返回 False，
-   复核后 size=61304）
-
-**教训**：
-- **docstring 中不可直接引用 `/-!`**（会开启嵌套注释），
-  改写为「（源文件的注释块）」即可。
-- **olean 检查需要与构建日志末尾的 Built 行交叉验证**，
-  单看 Test-Path 会有假阴性。
+**教训**：**olean 的 Test-Path 检查不可靠，必须与日志末尾的
+「Built ... Build completed successfully」交叉验证。**
+本轮 5 次检查中有 2 次是假阴性。
 
 ## 验收
 
     Integration 目录中的 sorry/admit: 0
-    集成模块 lean=92 / olean=92
-    Build completed successfully (8791 jobs)
+    集成模块 lean=93 / olean=93
+    Build completed successfully (8834 jobs)
 
 ## 引用图变化
 
-    真消费  633 -> 639  (+6)
-    假接线  37 -> 31    (-6)
-    孤立    396 -> 397
-    模块数  1066 -> 1067
-    假接线占比 3% -> 2%
+    真消费  639 -> 647  (+8；本轮 9 模块中 1 个为转发）
+    假接线  31 -> 23    (-8)
+    孤立    397 -> 398
+    模块数  1067 -> 1068
+    真消费占比 59% -> 60%
 
 ## 累积
 
-集成模块 92 个，覆盖 172 个源模块。
+集成模块 93 个，覆盖 181 个源模块。
