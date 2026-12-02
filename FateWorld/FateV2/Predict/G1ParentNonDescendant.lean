@@ -1,4 +1,5 @@
 import FateWorld.FateV2.Predict.FactorRecursionRouteB
+import FateWorld.FateV2.Predict.FactorRecursionRouteB_Obligations
 /-!
   # Predict · G1ParentNonDescendant
 
@@ -68,31 +69,11 @@ variable {V : Type u} [DecidableEq V] [Fintype V]
 
 /-! ## §1 G1 的否决：`pa ⊆ nd`（不是不交，而是包含！） -/
 
-/-- ❌ **G1 反证（核心）**：**每个父节点都是非后代**。
 
-$$\mathrm{pa}_G(v)\subseteq \mathrm{nd}_G(v).$$
 
-**证明**：设 `u ∈ pa G v`，即 `edge u v`。
-* `u ≠ v`：否则 `edge v v`，违反 `irrefl`；
-* `¬ isAncestor v u`：否则 `isAncestor v u` 与 `edge u v` 经 `isAncestor_trans`
-  给出 `isAncestor v v`，违反 `isAncestor_irrefl`。
+/-! **`pa_subset_nonDescendants` 已移至 `FactorRecursionRouteB_Obligations.lean`**（原处为逐字重复的副本）。
 
-⟹ `u ∈ univ.filter (fun w => ¬ isAncestor v w ∧ w ≠ v) = nonDescendants v`。 -/
-theorem pa_subset_nonDescendants (G : FateV2.Modeling.Graph.DAG V) (v : V) :
-    pa G v ⊆ G.nonDescendants v := by
-  intro u hu
-  rw [mem_pa] at hu
-  rw [FateV2.Modeling.Graph.DAG.nonDescendants, Finset.mem_filter]
-  refine ⟨Finset.mem_univ u, ⟨?_, ?_⟩⟩
-  · -- `¬ isAncestor v u`
-    intro hanc
-    exact FateV2.Modeling.Graph.DAG.isAncestor_irrefl G v
-      (FateV2.Modeling.Graph.DAG.isAncestor_trans G hanc (FateV2.Modeling.Graph.DAG.isAncestor.edge hu))
-  · -- `u ≠ v`
-    intro huv
-    rw [huv] at hu
-    exact FateV2.Modeling.Graph.DAG.irrefl G v hu
-
+保留一份以避免跨模块重名（见 `_inventory/重名声明审计.md`）。 -/
 /-- ❌ **G1（字面）被证伪**：`pa G v ∩ nd(v)` 等于 `pa G v`。
 
 ⟹ 只要 `v` 有父节点，交集就非空。**G1 不能作为任何证明的前件。** -/

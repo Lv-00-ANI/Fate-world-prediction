@@ -1,3 +1,4 @@
+import FateWorld.FateV2.Predict.TailBlockReal
 /-
 ================================================================================
   TailBlockReal2.lean   （暂存版；主控验证后可改名为 Fate/TailBlockReal2.lean）
@@ -92,16 +93,11 @@ theorem readSet_subset_outSet {R : V → Finset V} {A : Finset V}
   §1  第一步：`hOut` ⟹ `A` 外乘积只读 `outSet A`
   =========================================================================== -/
 
-theorem pout_reads_out {A : Finset V} {ψ : V → (V → α) → ℝ} {R : V → Finset V}
-    (hread : ReadSet ψ R)
-    (hOut : ∀ v, v ∉ A → R v \ {v} ⊆ outSet A) :
-    ∀ w w', (∀ u ∈ outSet A, w u = w' u) →
-      (∏ v ∈ outSet A, ψ v w) = (∏ v ∈ outSet A, ψ v w') := by
-  intro w w' h
-  refine Finset.prod_congr rfl fun v hv => ?_
-  refine hread v w w' fun u hu => h u ?_
-  exact readSet_subset_outSet hOut v (outSet_not_mem hv) hu
 
+
+/-! **`pout_reads_out` 已移至 `TailBlockReal.lean`**（原处为逐字重复的副本）。
+
+保留一份以避免跨模块重名（见 `_inventory/重名声明审计.md`）。 -/
 /-- `P_A := ∏ v ∈ A, ψ v` 只读 `A`：只需 `A` 内因子的读集在 `A` 内。 -/
 theorem pA_reads_A {ψ : V → (V → α) → ℝ} {R : V → Finset V} (hread : ReadSet ψ R)
     {A : Finset V} (hAll : ∀ v, v ∈ A → R v ⊆ A) :

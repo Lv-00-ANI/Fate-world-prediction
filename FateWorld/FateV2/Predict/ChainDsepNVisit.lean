@@ -1,4 +1,5 @@
 import FateWorld.FateV2.Modeling.CausBayesBall
+import FateWorld.FateV2.Predict.ChainDsepN
 import FateWorld.FateV2.Modeling.CausSeparation
 import Mathlib.Tactic
 
@@ -24,27 +25,12 @@ variable {V : Type*} [DecidableEq V] [Fintype V]
   - 状态：已迁移
 -/
 
-/-- ⭐⭐⭐ **BFS 的 visited 单调性**：
 
-`G.bbReachAux Z frontier visited fuel ⊇ visited`（对任意 `fuel`、`frontier`）。 -/
-theorem visited_subset_bbReachAux (G : FateV2.Modeling.Graph.DAG V) (Z : Finset V)
-    (frontier visited : Finset (FateV2.Modeling.Graph.DAG.BBState V)) (fuel : ℕ) :
-    visited ⊆ G.bbReachAux Z frontier visited fuel := by
-  induction fuel generalizing frontier visited with
-  | zero =>
-    intro s hs
-    simp only [FateV2.Modeling.Graph.DAG.bbReachAux]
-    exact hs
-  | succ n ih =>
-    intro s hs
-    simp only [FateV2.Modeling.Graph.DAG.bbReachAux]
-    split
-    · exact hs
-    · next hne =>
-      have hmem : s ∈ (visited ∪ (frontier.biUnion (G.bbStep Z) \ visited)) :=
-        Finset.mem_union_left _ hs
-      exact ih _ _ hmem
 
+/-! **该定理已移至 `ChainDsepN.lean`**（原处为逐字重复的副本）。
+
+两文件的证明完全相同；保留一份以避免跨模块重名
+（重名会使 `import FateWorld` 失败，见 `_inventory/重名声明审计.md`）。 -/
 -- 公理审计
 #print axioms visited_subset_bbReachAux
 

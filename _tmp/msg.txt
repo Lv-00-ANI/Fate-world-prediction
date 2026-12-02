@@ -1,104 +1,91 @@
-重名声明审计：发现 157 处跨模块重名，`import FateWorld` 结构性不可用
+FateV2All + 全库闸门：首次让整个验证层汇入单一环境，15317 命题零越界
 
-## 怎么发现的
+## 本轮成果（两个新文件 + 三处重名修复）
 
-第 224 轮我把 `import FateWorld.FateV2.Meta.AxiomGate` 加进 `FateWorld.lean`
-（想让闸门进默认构建）。lake 判定入口失效并重建，立刻报错：
+### ① 修掉 3 处 FateV2 内部重名 → FateV2 内部现为零重名
 
-    error: import FateWorld.Legacy.BridgeFinal failed,
-    environment already contains 'condIndepFin_to_bridge_top'
-    from FateWorld.FateV2.Modeling.BridgeFinal
+三对都是**逐字重复的同一定理**，修法是「保留一份，另一处改为导入 + 删本地副本」：
 
-## 关键判断：缺陷一直存在，被陈旧 olean 掩盖
-
-- 只要 `FateWorld.olean` 在，`import FateWorld` 加载它、不触发重建 → 看起来正常
-- 一旦入口源码变动，lake 重建 → **必然撞上重名**
-- 所以 README 写的「`lake build FateWorld` → 9765 jobs」**在当前源码下不可能成立**
-
-⚠ 第 223 轮的公理测绘正是靠那份陈旧 olean 跑通的。
-**`FateWorld.olean` 现已不存在**（本轮重建失败后删除），
-⟹ `import FateWorld` 目前不可用。这是既有缺陷的显式化，不是新增回归。
-
-## 量化：162 处跨模块重名（157 真实）
-
-新工具 `_migration/find_dup_decls.py`——名称栈**同时跟踪 `namespace` 与 `section`**
-（只跟踪 namespace 会在 `section`…`end` 处错层，这正是
-`Core/InvalidateMixed.lean` 上踩过的坑）。
-
-    声明总数（去重前）: 31544
-    不同声明名:       31382
-    跨模块重名:        162
-
-| 类别 | 数量 |
-|---|---:|
-| **FateV2 ↔ Legacy** | **154** |
-| FateV2 内部 | 3 |
-| Legacy 内部 | 3 |
-| 扫描器重复条目（非真实） | 5 |
-
-**根因**：迁移时只把外层 `Fate.` 改成 `FateV2.`，
-**内层命名空间原样保留**，于是两侧在同一名字上撞车
-（如 `AlphaData.*` / `Contrast.*` / `Counterexample.*`）。
-
-## 本轮已修 2 处
-
-`condIndepFin_to_bridge_top` 与 `condIndepFin_iff_bridge`：
-Legacy 侧的 `section TopLevel` 是 **section 而非 namespace**，
-所以那些定理落在**根命名空间**。
-
-**修法**：把 Legacy 侧整段包进 `namespace Fate`，
-名字变为 `Fate.condIndepFin_*` —— 语义更正确（Legacy 内容本就属 `Fate.*`），
-且**代码中无引用**（两文件各 3 处提及全在注释里）。
-
-验证：
-    lake build FateWorld.Legacy.BridgeFinal   → Build completed successfully (2978 jobs)
-    lake build FateWorld.Legacy.BridgeEquiv   → Build completed successfully (2979 jobs)
-
-## 3 处 FateV2 内部重名（未修，需逐个确认限定名）
-
-| 重名 | 模块 A | 模块 B |
+| 重名 | 保留 | 改为引用 |
 |---|---|---|
-| `visited_subset_bbReachAux` | `ChainDsepN.lean:88` | `ChainDsepNVisit.lean:30` |
-| `pa_subset_nonDescendants` | `FactorRecursionRouteB_Obligations.lean:62` | `G1ParentNonDescendant.lean:81` |
-| `pout_reads_out` | `TailBlockReal.lean:59` | `TailBlockReal2.lean:95` |
+| `visited_subset_bbReachAux` | `ChainDsepN.lean:88` | `ChainDsepNVisit.lean` |
+| `pout_reads_out` | `TailBlockReal.lean:59` | `TailBlockReal2.lean` |
+| `pa_subset_nonDescendants` | `FactorRecursionRouteB_Obligations.lean:62` | `G1ParentNonDescendant.lean` |
 
-**这 3 处不影响逐模块编译** —— 每个模块单独 build 都能过。
-这正是「1071/1071 编译通过」成立、而「全库汇入一个环境」不成立的原因。
+验证：`lake build` 三模块 → `Build completed successfully (8755 jobs)`。
 
-## 新增/修改文件
+**⚠ 一处踩坑**：`TailBlockReal2.lean` 以块注释 `/-` 开头，
+脚本把 import 插到了注释内部 → Lean 不识别。已改为放在文件第一行。
 
-| 文件 | 内容 |
-|---|---|
-| `_migration/find_dup_decls.py` | **重名扫描器**（名称栈含 section，退出码 1 表示有重名） |
-| `_inventory/重名声明审计.md` | **201 行**：发现过程 / 量化 / 根因 / 三条修复路线 / 下一轮方案 |
-| `_inventory/公理测绘.md` | 289 → **435 行**，新增 §7.7「复跑能力目前不可用」 |
-| `FateWorld/Legacy/BridgeFinal.lean` | 包进 `namespace Fate` |
-| `FateWorld/Legacy/BridgeEquiv.lean` | 同上 |
-| `FateWorld.lean` | **回退**对 AxiomGate 的 import（原 1835 行不变） |
-| `FateWorld/GateAll.lean` | **删除**（依赖已坏的入口，无法构建） |
+### ② 扫描器两个假阳性（已修）
 
-## 当前能力矩阵（如实）
+| 假阳性 | 原因 | 修法 |
+|---|---|---|
+| `find` / `get` 各报 2 处 | 正则 `[\w'.]` 不含 `?`，把 `find?` / `get?` 截成 `find` / `get` | 改为 `[\w'.?!]` |
+| 5 处「同文件重复」 | 同名声明被算两次 | 分类时单列 |
 
-| 依赖 | 现状 |
-|---|---|
-| `import FateWorld` / `lake build FateWorld` | ❌ 不可用（157 处重名） |
-| `lake build FateWorld.FateV2.Meta.AxiomGate` | ✅ 可用（不走入口） |
-| 逐模块编译 1071 个 | ✅ 可用 |
-| 公理测绘 CSV 的**复跑** | ❌ 依赖 `import FateWorld`，暂不可用 |
-| 已产出的 CSV（11,923 行） | ✅ 仍有效（AxiomGate 独立重测 Core/Classical/Bridge 与之一致） |
+**修后：157 处真实跨模块重名**（154 FateV2↔Legacy + 3 Legacy 内部）。
 
-**「全库只用经典三条」目前无法用一条命令复现** —— 这是本轮登记的最大缺口。
+### ③ 新建 `FateWorld/FateV2All.lean`
 
-## 下一轮方案（已写入审计文档 §七）
+**1,073 条 import**（全部 FateV2 模块，不含 Legacy）。
 
-1. 修 3 处 FateV2 内部重名；
-2. 生成 `FateWorld/FateV2All.lean`（仅 1071 个 FateV2 模块，不含 Legacy）；
-3. 把全库闸门挂到 `FateV2All`，恢复可复跑性；
-4. 改 README 的构建口径（`lake build FateWorld` 不可达）。
+    lake build FateWorld.FateV2All
+    → Build completed successfully (9731 jobs)
+
+**这是本项目第一次让整个验证层（1072 模块）汇入单一 Lean 环境。**
+
+### ④ 新建 `FateWorld/AxiomGateAll.lean` —— 全库公理闸门
+
+    lake build FateWorld.AxiomGateAll
+    → FateV2: 按名字模式排除自动生成常量 7236 个
+    → FateV2: 按声明理由排除命名空间 FateV2.Core.Stage0（172 个常量）
+    → #assert_axioms_subset_in FateV2: OK — 15317 个手写命题未越界
+    → Build completed successfully (9732 jobs)
+
+**⟹「全库只用三条经典公理」从「一次性测量」变成「每次构建都强制」。**
+
+## 两条独立路径互相印证
+
+| 路径 | 方法 | 覆盖 | 结论 |
+|---|---|---|---|
+| 第 223 轮测绘 | 环境遍历 `collectAxioms` | 11,923 常量 | `with_other = 0` |
+| **第 227 轮闸门** | 构建期 `#assert_axioms_subset_in` | **15,317 手写命题** | **全部未越界** |
+
+口径不同但结论完全一致 —— **这是本项目最强的一处交叉验证**。
+
+## 能力矩阵更新
+
+| 依赖 | 第 225 轮 | 现在 |
+|---|---|---|
+| `import FateWorld` / `lake build FateWorld` | ❌ | ❌（154 处跨层重名仍在） |
+| `lake build FateWorld.FateV2All` | — | ✅ **9731 jobs** |
+| `lake build FateWorld.AxiomGateAll` | — | ✅ **9732 jobs** |
+| 公理测绘 CSV 的复跑 | ❌ | ✅ |
+| 全库公理闸门 | ❌ | ✅ **构建期强制** |
+
+## 文档更新
+
+- `_inventory/重名声明审计.md`：201 → **282 行**，新增 §八（实际进展 / 踩坑 / 能力矩阵）
+- `_inventory/公理测绘.md`：435 → **494 行**，新增 §八（复跑能力已恢复 / 交叉验证 / 复现命令）
+- `README.md`：373 → **389 行**
+  - 「快速开始」的 `lake build FateWorld` 改为 `lake build FateWorld.FateV2All`
+    （原命令在当前源码下不可达，9765 jobs → 9731 jobs）
+  - 编译期闸门一节补全库闸门与实测输出
+
+## 仍未解决（如实）
+
+**154 处 FateV2↔Legacy 跨层重名** —— `import FateWorld` 仍不可用。
+
+按路线 B 的判断，两层本应各自独立入口，故 `FateV2All` 已足够支撑
+FateV2 侧全部验证需求；Legacy 侧保持逐模块编译。
+若要彻底解决需走路线 A（给 Legacy 加统一前缀）。
 
 ## 验收
 
-    find_dup_decls.py → 157 真实重名（从 159 降到 157）
-    Legacy/BridgeFinal + Legacy/BridgeEquiv 构建通过
-    AxiomGate 构建通过（3077 jobs）
+    FateV2All.olean      存在，size=129048
+    AxiomGateAll.olean   存在，size=4944
+    FateV2All   → 9731 jobs ✅
+    AxiomGateAll → 9732 jobs ✅，15317 命题未越界
+    重名 157（154 跨层 + 3 Legacy 内部），FateV2 内部为 0
     Integration 零 sorry

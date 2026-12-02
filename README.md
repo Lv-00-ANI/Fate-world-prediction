@@ -122,13 +122,14 @@ cd Fate-world-prediction
 # ⚠ 必须禁用多线程，否则会撞 Mathlib 的 .olean 文件锁
 $env:LEAN_NUM_THREADS='1'
 
-lake build FateWorld
+# ⚠ 总入口当前不可构建（154 处跨层重名），改用：
+lake build FateWorld.FateV2All
 ```
 
 **预期输出**：
 
 ```
-Build completed successfully (9765 jobs)
+Build completed successfully (9731 jobs)
 ```
 
 首次构建约 5 小时（含 Mathlib 依赖）。增量构建很快（缓存复用）。
@@ -317,7 +318,22 @@ python _migration/axiom_report.py        # 逐层核验
 | 账本桥 `Bridge` | ✅ 结构性（`rfl`）；登记表 `_support_registry_D.csv` 缺失 ⚠ |
 | 「核内零公理」的精确含义 | ⚠ **需修正**：定理零公理；61 个编译产物常量（`mk.injEq` 等）依赖 `propext` / `Quot.sound` |
 
-**编译期闸门**：`FateV2/Meta/AxiomGate.lean` 已把上述核验做成**构建约束**
+**全库闸门**：`FateWorld/AxiomGateAll.lean`（第 227 轮）
+
+```powershell
+lake build FateWorld.AxiomGateAll
+```
+
+实测：`#assert_axioms_subset_in FateV2: OK — 15317 个手写命题未越界`，
+`Build completed successfully (9732 jobs)`。
+**⟹「全库只用三条经典公理」是构建期强制的，不是文档声明。**
+
+前置：`FateWorld/FateV2All.lean`（1,073 条 import，仅 FateV2，
+`9731 jobs` 通过）—— 这是**第一次让整个验证层汇入单一 Lean 环境**。
+
+⚠ **`lake build FateWorld`（总入口）仍不可用**：
+`FateV2/` 与 `Legacy/` 命名空间未隔离，有 154 处跨层重名。
+详见 [`_inventory/重名声明审计.md`](_inventory/重名声明审计.md)。
 （`#assert_axiomless_in` / `#assert_axioms_subset_in`），
 不满足则 `lake build` **失败** —— 不是文档声明，是机器强制。
 

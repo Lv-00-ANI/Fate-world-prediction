@@ -36,7 +36,7 @@ DECL_RE = re.compile(
     r'^\s*(?:@\[[^\]]*\]\s*)?'
     r'(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*'
     r'(theorem|lemma|def|abbrev|structure|inductive|class|instance|opaque|axiom)\s+'
-    r'([A-Za-z_][\w\'.]*)'
+    r'([A-Za-z_][\w\'.?!]*)'
 )
 NS_RE = re.compile(r'^\s*namespace\s+(\S+)')
 SEC_RE = re.compile(r'^\s*section(\s+(\S+))?\s*$')
