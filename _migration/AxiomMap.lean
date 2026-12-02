@@ -28,7 +28,7 @@ let axioms ← Lean.collectAxioms name      -- MetaM / CoreM NameSet
 
 ## 输出（CSV，stdout）
 
-    模块,常量名,公理数,公理列表
+    模块,常量名,是否命题,公理数,公理列表
 
 公理列表以 `;` 分隔；零公理写空。汇总写 stderr。
 -/
@@ -64,7 +64,7 @@ run_cmd do
   -- 2. 稳定排序
   let sorted := names.qsort (fun a b => a.toString < b.toString)
 
-  IO.println "模块,常量名,公理数,公理列表"
+  IO.println "模块,常量名,是否命题,公理数,公理列表"
 
   let mut total := 0
   let mut zeroAx := 0
@@ -87,7 +87,11 @@ run_cmd do
       if !odd.isEmpty then
         withOther := withOther + 1
         others := others.push s!"{nm} -> {odd}"
-    IO.println s!"{domainOf nm},{nm},{sortedAxs.length},{rendered}"
+    let isPropConst ← liftTermElabM do
+      let ci ← getConstInfo nm
+      Meta.isProp ci.type
+    let propTag := if isPropConst then "prop" else "data"
+    IO.println s!"{domainOf nm},{nm},{propTag},{sortedAxs.length},{rendered}"
 
   IO.eprintln s!"[SUMMARY] total={total} zero_axiom={zeroAx} \
 with_classical={withClassical} with_other={withOther}"

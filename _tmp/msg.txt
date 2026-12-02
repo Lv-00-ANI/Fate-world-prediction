@@ -1,108 +1,100 @@
-P0 完成：全量公理测绘（11,923 常量）+「账实相符」审计
+公理测绘补强：加「是否命题」列 + Bridge 账本逐条对账 + 交接文档更新
 
-## 任务来源
+## 本轮解决上一轮遗留的两个缺口
 
-README 的 **P0**（原状态「⬜ 未做」）：批量 `#print axioms`，生成可信度地图。
+上一轮（223）完成了 P0 测绘，但留下：
+① 定理级覆盖率靠源码扫名字，Meta 仅 34%；
+② Bridge 账本与实测未建立联系。
 
-## 方法：环境遍历，不用猜名字
+## 一、现在「是否命题」由语义判定，不靠猜名字
 
-逐条 `#print axioms` 行不通 —— 名字必须自己提供，而名字提取本身是出错源：
-
-- 首次尝试用源码正则提取 776 个名字 → **100 个无法解析**
-- 加注释剥离后仍失败 100 个，根因是个别文件的 `namespace`/`end`
-  不是逐行可判（`Core/InvalidateMixed.lean` 的配对跨了 500 行）
-
-改用元程序 `_migration/AxiomMap.lean` 走 `Environment` 常量表：
+给 `AxiomMap.lean` 加了 `是否命题` 列，用：
 
 ```lean
-let axs ← Lean.collectAxioms nm      -- 单子式，与 #print axioms 同口径
+let isPropConst ← liftTermElabM do
+  let ci ← getConstInfo nm
+  Meta.isProp ci.type
 ```
 
-**名字直接来自环境，一次遍历覆盖全部 FateV2 常量。**
+**为什么不用 `ConstantInfo` 模式匹配**：实测该版本的
+`Lean.ConstantInfo.thm` **不存在**（`Unknown constant`），
+报 `Invalid pattern: Expected a constructor or constant marked with [match_pattern]`。
 
-## 全局结果
+**⟹ 想区分「定理/定义」，用「类型是否为 `Prop`」这个语义判据，
+不要匹配 `ConstantInfo` 构造子。**
 
-    total=11923   zero_axiom=5596   with_classical=6327   with_other=0
+于是「命题 / 数据」的划分现在是 **100% 覆盖**，不依赖任何源码扫描：
 
-| 项 | 实测 |
-|---|---|
-| 测绘常量总数 | **11,923** |
-| 零公理 | 5,596 |
-| 只用经典三条 | 6,327 |
-| **用其他公理** | **0** |
-| 含 `sorryAx` | **否** |
+| 类别 | 零公理 | 有公理 | 合计 |
+|---|---:|---:|---:|
+| 命题（prop） | 2,415 | 4,358 | 6,773 |
+| 数据（data） | 3,181 | 1,969 | 5,150 |
+| 合计 | 5,596 | 6,327 | 11,923 |
 
-**全局公理集合 = `{propext, Classical.choice, Quot.sound}`，恰好三条。**
-
-**这是「账实相符」的全局证据**：项目宣称「经典数学只通过三条假设引入」，
-实测**没有任何常量用到第四条**。
-
-**并且它独立确认了「零 sorry」** —— `sorryAx` 若存在必然出现在集合里。
-
-## 逐条核验
-
-**② Core（构造性核）的定理零公理**：源中 539 个定理名 → CSV 命中 514 →
-**514/514 全部零公理** ✅
-
-**③ Classical（经典外壳）**：28 个定理名全部命中（100%），
-13 零公理 / 15 有公理，**全部只用经典三条** ✅
-零公理的 13 条是外壳自身的代数性质（`covers_mono` / `le_trans`），
-不需要假设 —— 这正是「可审计假设」该有的样子。
-
-**④ Bridge（账本桥）**：10 零 + 3 有（`interp_compose` 三条、
-`pure_shell_covers` propext、`real_support_covered` propext）。
-账本本身**按构造成立**：
-`claimToJudgment_support : (claimToJudgment c concl).support.assumptions = c.uses := rfl`
-⚠ 但注释引用的 `_support_registry_D.csv` **在仓库中不存在** —— 悬空引用，已登记。
-
-## 最重要的发现：Core 的 61 个「有公理常量」全不是定理
+## 二、Core 的 61 个「有公理常量」精确拆开
 
 | 类别 | 数量 |
 |---|---:|
-| `*.injEq`（结构体构造子单射性） | 49 |
-| `Repr` 实例 | 4 |
-| `congr_simp` | 3 |
-| 方程编译器辅助（`match_` / `_sparseCasesOn`） | 3 |
-| 其他 `def`（`coreTermReg`、`sigNeg`） | 2 |
+| 命题·有公理 | **52**（`injEq` 49 = 20 结构体 `mk.injEq` + 29 其他；`congr_simp` 3） |
+| 数据·有公理 | 9（`Repr` 4 + 方程编译器 3 + `coreTermReg` / `sigNeg` 2） |
+| **其中手写定理** | **0** ✅ |
 
-公理分布：58 用 `propext`，3 用 `Quot.sound`。
+与源码 539 个 `theorem`/`lemma` 名交叉核验：**517 个手写定理零公理，0 条有公理。**
 
-**⟹ 正确表述是「构造性核的**定理**零公理」，
-而不是「构造性核的**所有常量**零公理」。**
+公理分布：58 条 `propext`，3 条 `Quot.sound`。
 
-后者做不到：用 `structure` 且需要单射性时 `propext` 必然出现。
-**这不是缺陷，是 Lean 的实现事实。**
+## 三、Bridge 账本与实测逐条对账（目标里的明确要求）
 
-已建议把设计文档与 README 的「核内零公理」精确化。
+| 定理 | 账本声称 | 实测公理 | 一致 |
+|---|---|---|---|
+| `claimToJudgment_support` | `support.assumptions = c.uses` | **0** | ✅ |
+| `support_eq_uses` | 同上 | **0** | ✅ |
+| `constructive_support_empty` | 构造性 claim 的 support = ∅ | **0** | ✅ |
+| `rational_support_empty` | 纯 ℚ claim 的 support = [] | **0** | ✅ |
+| `real_support_has_choice` | `axChoice ∈ support` | **0** | ✅ |
+| `real_support_covered` | 外壳 covers 实值 claim | 1（propext） | 记录在案 |
+| `pure_shell_covers` | 纯外壳能覆盖的 support | 1（propext） | 记录在案 |
 
-## 局限（如实登记）
+**结论：账本中声称为「零公理」的五条，实测全部零公理。**
 
-1. **定理级覆盖率不是 100%** —— 环境遍历覆盖全部 11,923 常量 ✓，
-   但「哪些是定理」仍需源码名字匹配（`ConstantInfo` 构造子在元程序里
-   不可模式匹配，实测报 `Invalid pattern ... [match_pattern]`）：
-   Core 95% / Classical 100% / Bridge 100% / **Meta 仅 34%**。
-2. **Bridge 账本逐条人工对账未做**（登记表缺失，无从对）。
-3. **账本与实测尚未建立形式联系** ——
-   `Meta/Ledger` 的 `axioms_are_entries` 等是账本的形式性质，
-   但没有一条定理把「账本」与「实际 `#print axioms`」连起来。
-4. **Legacy 层未测绘**（按定位不在 P0 范围）。
+**⚠ 但必须说清**：`claimToJudgment_support` 的证明是 `rfl` ——
+`support` **按定义**就是 `c.uses`，所以这一层的「账 = 实」是**结构性**的，
+**不是（也不需要）逐条人工对账**。
 
-## 产出
+## 四、交接文档更新（目标要求项）
 
-| 文件 | 内容 |
-|---|---|
-| `_inventory/公理测绘.csv` | **11,923 行**：`模块,常量名,公理数,公理列表` |
-| `_inventory/公理测绘.md` | 完整审计报告（方法 / 结果 / 逐条核验 / 局限） |
-| `_migration/AxiomMap.lean` | 环境遍历测绘器 |
-| `_migration/axiom_report.py` | 逐层核验报告 |
-| `_migration/extract_axiom_names.py` | 定理名提取（剥离注释） |
-| `README.md` | P0 状态改为已完成 + 结果摘要 |
+`_inventory/证明链集成指南.md`：599 → 693 行，新增 §九「公理测绘」：
 
-## 判断
+- 11.2 **方法：环境遍历，不要扫名字** ——
+  记录「按行扫 namespace 栈」在 `Core/InvalidateMixed.lean`
+  （配对跨 500 行）上必然错层，100 个名字无法解析；
+- 11.3 **API 要点表**：`collectAxioms` 是单子式 / `ConstantInfo` 构造子不可匹配 /
+  `Meta.isProp` 需 `liftTermElabM`；
+- 11.5 **一个必须修正的表述**：「核内零公理」应精确化为「核内**定理**零公理」；
+- 11.6 **仍未做**：Meta 手写/自动区分 34%、`_support_registry_D.csv` 缺失、
+  **账本与实测没有形式桥**。
 
-**项目关于公理的核心主张在实测下成立，且比原表述更强：
-全库 11,923 个常量无一条越界。**
+同时把三个测绘工具登记进 §十「相关工具」。
 
-**但「账实相符」作为形式化命题仍未完成** ——
-账本侧与实测侧目前只有 `rfl` 式的结构性联系（且仅针对 `Judgment` 构造），
-没有一条定理对「真实定理」做这件事。这是下一阶段的真实缺口。
+## 五、审计报告同步修订
+
+`_inventory/公理测绘.md`：264 → 289 行
+- §5 改为精确拆分（52 命题 + 9 数据 + 0 手写定理）；
+- 新增 §⑥ Bridge 账本对账表；
+- §4.1 改为「两种口径」：环境遍历 100% / 是否命题 100% / 手写区分 非 100%；
+- §4.2 勾掉已完成项，保留 `_support_registry_D.csv` 缺失与形式桥缺口。
+
+## 验收
+
+    CSV 11,923 行（新增 是否命题 列）
+    全局公理集合 = {propext, Classical.choice, Quot.sound}
+    非经典公理 0 / sorryAx 无
+    Core 手写定理 514 条全部零公理
+    Bridge 账本五条「零公理」声称全部实测通过
+    文档：公理测绘.md 289 行 / 集成指南 693 行 / README 已更新（上一轮）
+
+## 仍未做（不掩盖）
+
+1. `Meta` 域「手写/自动」区分覆盖率 34%；
+2. `_support_registry_D.csv` 未提交（悬空引用）；
+3. **账本与实测没有形式桥** —— 这需要一条新定理，不是靠测量能补的。
