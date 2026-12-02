@@ -1,0 +1,4 @@
+﻿C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomMap.lean:80:10: error(lean.unknownIdentifier): Unknown constant `Lean.ConstantInfo.thm`
+
+Note: Inferred this name from the expected resulting type of `.thm`:
+  ConstantInfo

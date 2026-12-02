@@ -1,0 +1,630 @@
+﻿'FateV2.Core.toTerm_ofTerm' does not depend on any axioms
+'FateV2.Core.TermExt.numeric_bvar' does not depend on any axioms
+'FateV2.Core.TermExt.not_numeric_lam' does not depend on any axioms
+'FateV2.Core.TermExt.numeric_let' does not depend on any axioms
+'FateV2.Core.TermExt.numeric_lift' does not depend on any axioms
+'FateV2.Core.iterRen_id_at' does not depend on any axioms
+'FateV2.Core.TermExt.rename_id_iter' does not depend on any axioms
+'FateV2.Core.TermExt.rename_id' does not depend on any axioms
+'FateV2.Core.reusable_iff_not_dirty' does not depend on any axioms
+'FateV2.Core.cacheKey_deps_irrelevant' does not depend on any axioms
+'FateV2.Core.cacheKey_eq_of_body_eq' does not depend on any axioms
+'FateV2.Core.bodyHashOf_none_iff' does not depend on any axioms
+'FateV2.Core.nd_head' does not depend on any axioms
+'FateV2.Core.nd_tail' does not depend on any axioms
+'FateV2.Core.nd_cons' does not depend on any axioms
+'FateV2.Core.withoutAll_length_le' does not depend on any axioms
+'FateV2.Core.withoutAll_of_all_ne' does not depend on any axioms
+'FateV2.Core.tail_empty_of_all_eq' does not depend on any axioms
+'FateV2.Core.length_le_one_of_subset_singleton' does not depend on any axioms
+'FateV2.Core.mem_tail_of_subset' does not depend on any axioms
+'FateV2.Core.mmap_length' does not depend on any axioms
+'FateV2.Core.exists_source_of_mem_mmap' does not depend on any axioms
+'FateV2.Core.head_image_ne' does not depend on any axioms
+'FateV2.Core.nodup_mmap_of_inj' does not depend on any axioms
+'FateV2.Core.pigeonhole' does not depend on any axioms
+'FateV2.Core.mem_cons_cases' does not depend on any axioms
+'FateV2.Core.mem_append_cases' does not depend on any axioms
+'FateV2.Core.of_not_not_of_decidable' does not depend on any axioms
+'FateV2.Core.mem_of_memBool' does not depend on any axioms
+'FateV2.Core.memBool_of_mem' does not depend on any axioms
+'FateV2.Core.DeclGraph.find?_mem' does not depend on any axioms
+'FateV2.Core.DeclGraph.find?_val' does not depend on any axioms
+'FateV2.Core.DeclGraph.depsOf_some' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_depsOf_origin' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_nil' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_cons' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_step_origin' does not depend on any axioms
+'FateV2.Core.DeclGraph.subset_closureNAux' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_closureN_roots' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_closureN_of_aux' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_def' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureNAux_succ' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_succ_eq' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_of_memB' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.memB_of_mem' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.depsOfAll_nil' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.depsOfAll_cons_hit' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.depsOfAll_cons_miss' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_depsOfAll_some' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_depsOfAll_of' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.depsOf_subset_depsOfAll' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.stepAll_nil' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.stepAll_cons' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_stepAll_of_depsOfAll' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.stepAll_mem_cases' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.closureAll_def' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.subset_closureAllAux' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_closureAll_roots' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_closureAll_of_aux' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_auxAll_succ_of_step' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_closureAll_succ_of_step' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.closureAll_succ_eq' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_closureAll_one_of_depsOfAll' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.closureAll_one_mem_cases' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.closureAllAux_le_succ' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.closureAll_le_succ' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.bridge' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.deps_mem_of_dependsOn' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.mem_graph_of_mem_invalidateAll' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.deps_mem_of_mem_invalidateAll' does not depend on any axioms
+'FateV2.Core.DeclGraphAll.depsOfAll_edge' does not depend on any axioms
+'FateV2.Core.DeclGraph.lt_trichotomy'' does not depend on any axioms
+'FateV2.Core.DeclGraph.decEq_iff' does not depend on any axioms
+'FateV2.Core.DeclGraph.filter_cons_false'' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_of_iff' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_filter_le'' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_tail_of_mem' does not depend on any axioms
+'FateV2.Core.DeclGraph.cons_shape' does not depend on any axioms
+'FateV2.Core.DeclGraph.sub_cons_sub' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_le_succ_self' does not depend on any axioms
+'FateV2.Core.DeclGraph.add_one_le_of_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_le_succ_shift' does not depend on any axioms
+'FateV2.Core.DeclGraph.single_len_false' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_of_mem_filter'' does not depend on any axioms
+'FateV2.Core.DeclGraph.prop_of_mem_filter'' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_le_succ'' does not depend on any axioms
+'FateV2.Core.DeclGraph.le_trans'' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_sub_of_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_succ_split' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_succ_unsplit' does not depend on any axioms
+'FateV2.Core.DeclGraph.firstPos_unique' does not depend on any axioms
+'FateV2.Core.DeclGraph.firstPos_characterization' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_append'' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_cons_append_gt' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_map_cases' does not depend on any axioms
+'FateV2.Core.DeclGraph.filter_cons_true'' does not depend on any axioms
+'FateV2.Core.DeclGraph.filter_all_true' does not depend on any axioms
+'FateV2.Core.DeclGraph.and_swap_r' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_congr' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_mono'' does not depend on any axioms
+'FateV2.Core.DeclGraph.not_mem_of_eq_of_mem' does not depend on any axioms
+'FateV2.Core.DeclGraph.roots_sub_allKeys' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_depsAll_of' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_keysAll_of' does not depend on any axioms
+'FateV2.Core.DeclGraph.aux_origin' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_allKeys_of_deps' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureNAux_succ_at' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_succ_cases' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_entry' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_subset_allKeys'' does not depend on any axioms
+'FateV2.Core.DeclGraph.aux_subset_allKeys' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_mem_witness' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_mem_of' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_mem_sub' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_append_l'' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_append_r'' does not depend on any axioms
+'FateV2.Core.DeclGraph.sub_append_same' does not depend on any axioms
+'FateV2.Core.DeclGraph.append_cancel_left'' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureNAux_acc_mono' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureNAux_le_succ' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_le_succ' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_mono' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureNAux_one' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_fix_to_aux' does not depend on any axioms
+'FateV2.Core.DeclGraph.closureN_fix_iff_subset' does not depend on any axioms
+'FateV2.Core.DeclGraph.lf_cons_true' does not depend on any axioms
+'FateV2.Core.DeclGraph.lf_cons_false' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_filter_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_of_mem_filter' does not depend on any axioms
+'FateV2.Core.DeclGraph.prop_of_mem_filter' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_filter_of_mem' does not depend on any axioms
+'FateV2.Core.add_assoc'' does not depend on any axioms
+'FateV2.Core.one_add' does not depend on any axioms
+'FateV2.Core.add_one_swap' does not depend on any axioms
+'FateV2.Core.mem_inb_of_mem' does not depend on any axioms
+'FateV2.Core.mem_of_mem_inb' does not depend on any axioms
+'FateV2.Core.ne_of_decide_false' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_cons_split' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_of_ne_head' does not depend on any axioms
+'FateV2.Core.DeclGraph.take_succ_of_mem' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_take_add' does not depend on any axioms
+'FateV2.Core.DeclGraph.take_mono_len' does not depend on any axioms
+'FateV2.Core.DeclGraph.find_some_or_none' does not depend on any axioms
+'FateV2.Core.DeclGraph.step_mem_elim' does not depend on any axioms
+'FateV2.Core.DeclGraph.posRoots_head' does not depend on any axioms
+'FateV2.Core.DeclGraph.posRoots_tail' does not depend on any axioms
+'FateV2.Core.DeclGraph.lenRoots_head' does not depend on any axioms
+'FateV2.Core.DeclGraph.lenRoots_tail' does not depend on any axioms
+'FateV2.Core.DeclGraph.lenRoots_eq' does not depend on any axioms
+'FateV2.Core.DeclGraph.posRoots_le_lenRoots' does not depend on any axioms
+'FateV2.Core.DeclGraph.posRoots_succ_le_lenRoots_succ' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_take_posRoots' does not depend on any axioms
+'FateV2.Core.DeclGraph.posRoots_lt_lenRoots_succ' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_take_lenRoots' does not depend on any axioms
+'FateV2.Core.DeclGraph.preDeps_head' does not depend on any axioms
+'FateV2.Core.DeclGraph.preDeps_tail' does not depend on any axioms
+'FateV2.Core.DeclGraph.preKeys_head' does not depend on any axioms
+'FateV2.Core.DeclGraph.preKeys_tail' does not depend on any axioms
+'FateV2.Core.DeclGraph.preDeps_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.preKeys_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.nat_add_zero'' does not depend on any axioms
+'FateV2.Core.DeclGraph.add_one_add'' does not depend on any axioms
+'FateV2.Core.DeclGraph.not_add_one_le_self' does not depend on any axioms
+'FateV2.Core.DeclGraph.eq_zero_of_le_zero' does not depend on any axioms
+'FateV2.Core.DeclGraph.not_add_one_le_zero' does not depend on any axioms
+'FateV2.Core.DeclGraph.not_add_two_le_one' does not depend on any axioms
+'FateV2.Core.DeclGraph.nat_le_one_cases' does not depend on any axioms
+'FateV2.Core.DeclGraph.length_cons'' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_append''' does not depend on any axioms
+'FateV2.Core.DeclGraph.len_le_append_left' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_append_l2' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_append_r2' does not depend on any axioms
+'FateV2.Core.DeclGraph.cntNew_true' does not depend on any axioms
+'FateV2.Core.DeclGraph.cntNew_false' does not depend on any axioms
+'FateV2.Core.DeclGraph.cntNew_le_len' does not depend on any axioms
+'FateV2.Core.DeclGraph.cntNew_append_le' does not depend on any axioms
+'FateV2.Core.DeclGraph.cntNew_le_of_len_le_one' does not depend on any axioms
+'FateV2.Core.DeclGraph.inb_of_mem_roots' does not depend on any axioms
+'FateV2.Core.DeclGraph.inb_of_mem_deps' does not depend on any axioms
+'FateV2.Core.DeclGraph.expandable_witness' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:183:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.Stage0.isValid_discrete`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:184:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.Stage0.isValid_continuous`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:185:14: error(lean.unknownIdentifier): Unknown constant `WellFoundedDeps.self_not_mem_parents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:186:14: error(lean.unknownIdentifier): Unknown constant `WellFoundedDeps.rank_descends`
+'FateV2.Core.spreads_proof_any' does not depend on any axioms
+'FateV2.Core.spreads_theorem_proof' does not depend on any axioms
+'FateV2.Core.spreads_defn_body' does not depend on any axioms
+'FateV2.Core.spreads_opaque_body' does not depend on any axioms
+'FateV2.Core.spreads_metadata' does not depend on any axioms
+'FateV2.Core.spreads_signature' does not depend on any axioms
+'FateV2.Core.Decl.propagates_irrel_visibility' does not depend on any axioms
+'FateV2.Core.Decl.visibility_orthogonal' does not depend on any axioms
+'FateV2.Core.Decl.dependsOn_self' does not depend on any axioms
+'FateV2.Core.Module.empty_size' does not depend on any axioms
+'FateV2.Core.Module.empty_keys' does not depend on any axioms
+'FateV2.Core.DeclGraph.filter_eq_nil' does not depend on any axioms
+'FateV2.Core.DeclGraph.filter_eq_self' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_of_filter' does not depend on any axioms
+'FateV2.Core.DeclGraph.spreads_proof_false' does not depend on any axioms
+'FateV2.Core.DeclGraph.invalidate_proof_nil' does not depend on any axioms
+'FateV2.Core.DeclGraph.invalidate_body_of_defn' does not depend on any axioms
+'FateV2.Core.DeclGraph.invalidate_signature_eq_dependents' does not depend on any axioms
+'FateV2.Core.DeclGraph.invalidate_subset_dependents' does not depend on any axioms
+'FateV2.Core.DeclGraph.mem_closure_of_mem_roots' does not depend on any axioms
+'FateV2.Core.DeclGraph.topo_dep_first_of_acyclic' does not depend on any axioms
+'FateV2.Core.DeclGraph.no_self_loop_of_acyclic' does not depend on any axioms
+'FateV2.Core.not_true_eq_false' does not depend on any axioms
+'FateV2.Core.any_true_of_mem_true' does not depend on any axioms
+'FateV2.Core.any_eq_true_witness' does not depend on any axioms
+'FateV2.Core.prop_of_filter' does not depend on any axioms
+'FateV2.Core.T8.mem_dependents_of_mem_invalidate' does not depend on any axioms
+'FateV2.Core.T8.mem_graph_of_mem_invalidate' does not depend on any axioms
+'FateV2.Core.T8.dependsOn_of_mem_invalidate' does not depend on any axioms
+'FateV2.Core.T8.deps_mem_of_dependsOn' does not depend on any axioms
+'FateV2.Core.T8.not_mem_invalidate_self' does not depend on any axioms
+'FateV2.Core.T8.mem_step_of_deps' does not depend on any axioms
+'FateV2.Core.T8.step_mem_cases' does not depend on any axioms
+'FateV2.Core.T8.mem_aux_succ_of_step' does not depend on any axioms
+'FateV2.Core.T8.mem_closureN_succ_of_step' does not depend on any axioms
+'FateV2.Core.T8.mem_closureN_one_of_deps' does not depend on any axioms
+'FateV2.Core.T8.closureN_one_mem_cases' does not depend on any axioms
+'FateV2.Core.T8.closureN_one_mem_cases_aux' does not depend on any axioms
+'FateV2.Core.T8.closureNAux_le_succ_of_fixed' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.depsOfAll_eq_of_key_eq' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.depsOfAll_eq_of_mem_key' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.mem_depsOfAll_of_key' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.closureAll_congr_singleton' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.mem_closureAll_transfer' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.mem_cons_of_key_eq' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.mem_closureAll_of_invalidate_aux' does not depend on any axioms
+'FateV2.Core.DeclGraphT14All.invalidate_keys_in_closureAll' does not depend on any axioms
+'closureAll_from_zero_1' does not depend on any axioms
+'closureAll_from_zero_2' does not depend on any axioms
+'depsOfAll_one' does not depend on any axioms
+'key_one_not_in_val' does not depend on any axioms
+'FateV2.Core.InvalidateMixed.propagatesOn_eq_spreads' does not depend on any axioms
+'FateV2.Core.InvalidateMixed.invalidate_mixed_is_invalidate' does not depend on any axioms
+'FateV2.Core.InvalidateMixed.invalidate_is_invalidateMixed' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:241:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_cons`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:242:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_cons_of_true`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:243:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_cons_of_false`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:244:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterH_eq_filterHs`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:245:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.mem_filterHs_cons_or`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:246:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.mem_of_filterHs`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:247:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.prop_of_mem_filterHs`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:248:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.mem_filterHs_of_mem`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:249:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.mem_filterHs_iff`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:250:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_eq_nil`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:251:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_eq_self`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:252:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_congr`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:253:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.list_filter_cons_true`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:254:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.list_filter_cons_false`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:255:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterH_eq_filter`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:256:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.filterHs_eq_filter`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:257:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.declKind_beq_self`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:258:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.kindMemAux_cons_self`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:259:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.kindMem_cons_self`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:260:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.dependentsOfKind_pred`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:261:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.dependentsOfKindOne_defn_eq_dependents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:262:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_eq_filterHs`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:263:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_proof_nil`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:264:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidate_proof_nil_mixed`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:265:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_signature_eq_dependents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:266:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_metadata_nil`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:267:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.spreadsOn_eq_true_iff`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:268:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_body_eq_expanding_dependents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:269:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_subset_dependents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:270:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidateMixed_propagates`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:271:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.lowerD_dependsOn`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:272:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.mem_invalidateMixed_body_lower`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:273:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.exists_mem_invalidateMixed_body`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:274:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.lower_member_in_both`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:275:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.strictD_mem`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:276:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.strictD_dependsOn`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:277:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.strictD_mem_dependents`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:278:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.strictD_not_mem_invalidateMixed`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:279:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.invalidate_body_ne_dependents_strict`
+'FateV2.Core.Support.subset_union_left' does not depend on any axioms
+'FateV2.Core.Support.subset_union_right' does not depend on any axioms
+'FateV2.Core.Support.subset_refl' does not depend on any axioms
+'FateV2.Core.Support.subset_trans' does not depend on any axioms
+'FateV2.Core.Status.weaker_proven_proven' does not depend on any axioms
+'FateV2.Core.Judgment.compose_support_subset_left' does not depend on any axioms
+'FateV2.Core.Judgment.compose_support_subset_right' does not depend on any axioms
+'FateV2.Core.univEqTheorem' does not depend on any axioms
+'FateV2.Core.univEq_self' does not depend on any axioms
+'FateV2.Core.LawRef.decl_forgets_pred' does not depend on any axioms
+'FateV2.Core.allowedFormula_eq' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decodeArgs0_four' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decode_ext' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decodeExt_self' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decodeExt_none' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decode_encode' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decode_encode_law' does not depend on any axioms
+'FateV2.Core.AllowedWitness.decode_encode_ctx_val' does not depend on any axioms
+'FateV2.Core.AllowedWitness.dist_is_fourth' does not depend on any axioms
+'FateV2.Core.sliceOf_sliceTerm' does not depend on any axioms
+'FateV2.Core.fam_roundtrip' does not depend on any axioms
+'FateV2.Core.decl_roundtrip' does not depend on any axioms
+'FateV2.Core.decl_roundtrip'' does not depend on any axioms
+'FateV2.Core.lawJudgment_concl' does not depend on any axioms
+'FateV2.Core.lawJudgment_compose_support' does not depend on any axioms
+'FateV2.Core.LawCtx.interpret_nonempty' does not depend on any axioms
+'FateV2.Core.interpret_lawKey' does not depend on any axioms
+'FateV2.Core.decode_nonExt' does not depend on any axioms
+'FateV2.Core.decode_wrongPred' does not depend on any axioms
+'FateV2.Core.sliceOf_var' does not depend on any axioms
+'FateV2.Core.sliceOf_add' does not depend on any axioms
+'FateV2.Core.sliceOf_mul' does not depend on any axioms
+'FateV2.Core.sliceOf_neg' does not depend on any axioms
+'FateV2.Core.sliceOf_ext' does not depend on any axioms
+'FateV2.Core.decode_overwrites_tag' does not depend on any axioms
+'FateV2.Core.det_example' does not depend on any axioms
+'FateV2.Core.det_decl' does not depend on any axioms
+'FateV2.Core.det_decl_spreads' does not depend on any axioms
+'FateV2.Core.det_fam_roundtrip' does not depend on any axioms
+'FateV2.Core.det_slice' does not depend on any axioms
+'FateV2.Core.MonoConv.nat_zero_le' does not depend on any axioms
+'FateV2.Core.MonoConv.nat_le_of_lt' does not depend on any axioms
+'FateV2.Core.MonoConv.nat_le_of_not_lt' does not depend on any axioms
+'FateV2.Core.MonoConv.nat_witness_point' does not depend on any axioms
+'FateV2.Core.MonoConv.nat_witness_ne_zero' does not depend on any axioms
+'FateV2.Core.MonoConv.MonoConv.approach' does not depend on any axioms
+'FateV2.Core.MonoConv.MonoConv.bot_le_apply' does not depend on any axioms
+'FateV2.Core.MonoConv.ldiv_step' does not depend on any axioms
+'FateV2.Core.MonoConv.ldiv_zero_of_lt' does not depend on any axioms
+'FateV2.Core.MonoConv.ldiv_le_self' does not depend on any axioms
+'FateV2.Core.MonoConv.le_add_mul' does not depend on any axioms
+'FateV2.Core.MonoConv.le_mul_succ' does not depend on any axioms
+'FateV2.Core.MonoConv.lt_add_two' does not depend on any axioms
+'FateV2.Core.MonoConv.witness_bound' does not depend on any axioms
+'FateV2.Core.MonoConv.scaled_approach' does not depend on any axioms
+'FateV2.Core.MonoConv.natZero_zero' does not depend on any axioms
+'FateV2.Core.MonoConv.natZero_antitone' does not depend on any axioms
+'FateV2.Core.MonoConv.mf_zero' does not depend on any axioms
+'FateV2.Core.MonoConv.mf_succ' does not depend on any axioms
+'FateV2.Core.MonoConv.zero_add_one' does not depend on any axioms
+'FateV2.Core.MonoConv.const_fails_reach' does not depend on any axioms
+'FateV2.Core.MonoConv.bounded_fails_antitone' does not depend on any axioms
+'FateV2.Core.MonoConv.core_bound' does not depend on any axioms
+'FateV2.Core.MonoConv.ldiv_zero_at' does not depend on any axioms
+'FateV2.Core.MonoConv.natScaled_reach' does not depend on any axioms
+'FateV2.Core.MonoConv.BotApproach.approach' does not depend on any axioms
+'FateV2.Core.MonoConv.no_bot_impossible' does not depend on any axioms
+'FateV2.Core.counterexample' does not depend on any axioms
+'FateV2.Core.nodup_two_mem_is_false' does not depend on any axioms
+'FateV2.Core.nodup_cons_not_mem' does not depend on any axioms
+'FateV2.Core.nodup_two_positions' does not depend on any axioms
+'FateV2.Core.Support.list_append_nil' does not depend on any axioms
+'FateV2.Core.Support.subset_addAssumptions' does not depend on any axioms
+'FateV2.Core.Support.addAssumptions_nil' does not depend on any axioms
+'FateV2.Core.supportMonotone_id' does not depend on any axioms
+'FateV2.Core.supportMonotone_comp' does not depend on any axioms
+'FateV2.Core.gamma_supportMonotone' does not depend on any axioms
+'FateV2.Core.upsilon_supportMonotone' does not depend on any axioms
+'FateV2.Core.composeOp_supportMonotone' does not depend on any axioms
+'FateV2.Core.gamma_upsilon_supportMonotone' does not depend on any axioms
+'FateV2.Core.pipeline_supportMonotone' does not depend on any axioms
+'FateV2.Core.alpha_support_eq' does not depend on any axioms
+'FateV2.Core.monotone_of_addAssumptions' does not depend on any axioms
+'FateV2.Core.Support.list_append_assoc' does not depend on any axioms
+'FateV2.Core.Support.union_assoc' does not depend on any axioms
+'FateV2.Core.Support.addAssumptions_append' does not depend on any axioms
+'FateV2.Core.Status.weaker_assoc' does not depend on any axioms
+'FateV2.Core.Status.weaker_comm' does not depend on any axioms
+'FateV2.Core.Status.weaker_self' does not depend on any axioms
+'FateV2.Core.Judgment.compose_hyp_eq' does not depend on any axioms
+'FateV2.Core.Judgment.compose_concl_eq' does not depend on any axioms
+'FateV2.Core.Judgment.compose_support_eq_union' does not depend on any axioms
+'FateV2.Core.Judgment.compose_status_eq' does not depend on any axioms
+'FateV2.Core.Judgment.eq_of_fields' does not depend on any axioms
+'FateV2.Core.Judgment.compose_assoc' does not depend on any axioms
+'FateV2.Core.Judgment.compose_status_comm' does not depend on any axioms
+'FateV2.Core.Judgment.compose_comm_imp_hyp' does not depend on any axioms
+'FateV2.Core.gamma_upsilon_swap_imp' does not depend on any axioms
+'FateV2.Core.gamma_status_fixed' does not depend on any axioms
+'FateV2.Core.upsilon_status_fixed' does not depend on any axioms
+'FateV2.Core.gamma_equal_iff' does not depend on any axioms
+'FateV2.Core.upsilon_hyp' does not depend on any axioms
+'FateV2.Core.upsilon_equal_iff' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:383:14: error(lean.unknownIdentifier): Unknown constant `composeOp_comp_apply`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:384:14: error(lean.unknownIdentifier): Unknown constant `composeOp_id_right`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:385:14: error(lean.unknownIdentifier): Unknown constant `four_ops_support_monotone`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:386:14: error(lean.unknownIdentifier): Unknown constant `alpha_support_determined_by_extract`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:387:14: error(lean.unknownIdentifier): Unknown constant `alpha_inj_iff_extract_inj`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:388:14: error(lean.unknownIdentifier): Unknown constant `alpha_supportMonotone_iff`
+'FateV2.Core.Pointwise.State.update_comm_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.State.update_eq_self_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Traj.trajGen_deterministic_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Traj.trajGen_unique_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Traj.trajGen_is_unique_solution_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Alter.alter_alter_same_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Alter.alter_comm_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Temporal.rebase_base_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Temporal.rebase_gaze_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.TemporalAction.act_pointwise' does not depend on any axioms
+'FateV2.Core.Pointwise.Predict.predict_congr_pointwise' does not depend on any axioms
+'FateV2.Core.decode_encode_core' does not depend on any axioms
+'FateV2.Core.decode_encode_hyp' does not depend on any axioms
+'FateV2.Core.decode_encode_concl' does not depend on any axioms
+'FateV2.Core.encode_core_iff' does not depend on any axioms
+'FateV2.Core.encode_eq_imp_core' does not depend on any axioms
+'FateV2.Core.Term.fold_lit' does not depend on any axioms
+'FateV2.Core.Term.fold_var' does not depend on any axioms
+'FateV2.Core.Term.fold_add' does not depend on any axioms
+'FateV2.Core.Term.fold_mul' does not depend on any axioms
+'FateV2.Core.Term.fold_neg' does not depend on any axioms
+'FateV2.Core.Term.fold_ext' does not depend on any axioms
+'FateV2.Core.Term.fold_congr' does not depend on any axioms
+'FateV2.Core.Formula.fold_congr' does not depend on any axioms
+'FateV2.Core.Data.fold_congr' does not depend on any axioms
+'FateV2.Core.Term.foldIsVar_var' does not depend on any axioms
+'FateV2.Core.Term.foldIsVar_lit' does not depend on any axioms
+'FateV2.Core.Registry.lookup_register_ne' does not depend on any axioms
+'FateV2.Core.Registry.lookup_register_eq' does not depend on any axioms
+'FateV2.Core.eval_stable_of_absent' does not depend on any axioms
+'FateV2.Core.RevClosure.keysOf_filter_keys' does not depend on any axioms
+'FateV2.Core.RevClosure.mem_depsOfBack_of' does not depend on any axioms
+'FateV2.Core.RevClosure.mem_depsOfBack_cases' does not depend on any axioms
+'FateV2.Core.RevClosure.depsOfBack_eq_keysOf_dependents' does not depend on any axioms
+'FateV2.Core.RevClosure.depsOfBack_eq_of_key_eq' does not depend on any axioms
+'FateV2.Core.RevClosure.revStep_eq_dependents_keys' does not depend on any axioms
+'FateV2.Core.RevClosure.revStep_mem_cases' does not depend on any axioms
+'FateV2.Core.RevClosure.mem_revStep_of' does not depend on any axioms
+'FateV2.Core.RevClosure.revClosureAux_zero' does not depend on any axioms
+'FateV2.Core.RevClosure.revClosureAux_nil' does not depend on any axioms
+'FateV2.Core.RevClosure.revClosureAux_succ_cons' does not depend on any axioms
+'FateV2.Core.RevClosure.revClosure_zero_self' does not depend on any axioms
+'FateV2.Core.RevClosure.revClosure_one_singleton' does not depend on any axioms
+'FateV2.Core.RevClosure.invalidate_subset_dependents_mixed' does not depend on any axioms
+'FateV2.Core.RevClosure.invalidate_keys_subset_revStep' does not depend on any axioms
+'FateV2.Core.RevClosure.invalidate_subset_revClosure' does not depend on any axioms
+'FateV2.Core.RevClosure.invalidate_keys_eq_revStep_filtered' does not depend on any axioms
+'FateV2.Core.RevClosure.multiD2_dependsOn' does not depend on any axioms
+'FateV2.Core.RevClosure.multiD2_mem' does not depend on any axioms
+'FateV2.Core.RevClosure.multi_revStep_both' does not depend on any axioms
+'FateV2.Core.RevClosure.multi_both_in_revClosure' does not depend on any axioms
+'reduceSelf_test' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_step' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_zero_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_le_self' does not depend on any axioms
+'FateV2.Core.SampleBounds.lt_succ_of_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.lt_of_succ_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.succ_le_of_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.lt_of_one_le' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_le_ediv' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_zero_of_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.exists_ediv_lt' does not depend on any axioms
+'FateV2.Core.SampleBounds.ediv_le_ediv_succ' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:452:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.SetLemmas.sub_union_left`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:453:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Core.SetLemmas.sub_union_right`
+'FateV2.Core.lifts_zero' does not depend on any axioms
+'FateV2.Core.lifts_succ' does not depend on any axioms
+'FateV2.Core.lifts_var_at' does not depend on any axioms
+'FateV2.Core.subst_var_var' does not depend on any axioms
+'FateV2.Core.subst_var_add' does not depend on any axioms
+'FateV2.Core.subst_var_mul' does not depend on any axioms
+'FateV2.Core.subst_var_neg' does not depend on any axioms
+'FateV2.Core.term_substList_id' does not depend on any axioms
+'FateV2.Core.data_substList_id' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:463:14: error(lean.unknownIdentifier): Unknown constant `Term.numeric_var`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:464:14: error(lean.unknownIdentifier): Unknown constant `Term.numeric_add`
+'FateV2.Core.Unified.add_one_add' does not depend on any axioms
+'FateV2.Core.Unified.exists_eq_add_succ_of_lt' does not depend on any axioms
+'FateV2.Core.Unified.take_nil' does not depend on any axioms
+'FateV2.Core.Unified.take_cons_zero' does not depend on any axioms
+'FateV2.Core.Unified.take_cons_succ' does not depend on any axioms
+'FateV2.Core.Unified.length_take_le' does not depend on any axioms
+'FateV2.Core.Unified.mem_of_mem_take' does not depend on any axioms
+'FateV2.Core.Unified.mem_take_mono' does not depend on any axioms
+'FateV2.Core.Unified.mem_append_l' does not depend on any axioms
+'FateV2.Core.Unified.mem_append_r' does not depend on any axioms
+'FateV2.Core.Unified.not_mem_append_of' does not depend on any axioms
+'FateV2.Core.Unified.nd_head' does not depend on any axioms
+'FateV2.Core.Unified.nd_tail' does not depend on any axioms
+'FateV2.Core.Unified.mem_append_single' does not depend on any axioms
+'FateV2.Core.Unified.nodup_append_single' does not depend on any axioms
+'FateV2.Core.Unified.mem_mapFin' does not depend on any axioms
+'FateV2.Core.Unified.nodup_mapFin' does not depend on any axioms
+'FateV2.Core.Unified.mem_enumFin' does not depend on any axioms
+'FateV2.Core.Unified.carrier_pos_of_inhabited' does not depend on any axioms
+'FateV2.Core.Unified.mem_tail_of_ne' does not depend on any axioms
+'FateV2.Core.Unified.eq_false_of_eq' does not depend on any axioms
+'FateV2.Core.Unified.idxOf_cons' does not depend on any axioms
+'FateV2.Core.Unified.idxOf_head' does not depend on any axioms
+'FateV2.Core.Unified.idxOf_tail' does not depend on any axioms
+'FateV2.Core.Unified.idxOf_ne_none' does not depend on any axioms
+'FateV2.Core.Unified.mem_mapFin_of_mem' does not depend on any axioms
+'FateV2.Core.Unified.cover_mapFin_self' does not depend on any axioms
+'FateV2.Core.stronger_refl' does not depend on any axioms
+'FateV2.Core.stronger_trans' does not depend on any axioms
+'FateV2.Core.stronger_preorder' does not depend on any axioms
+'FateV2.Core.and_is_glb_upper' does not depend on any axioms
+'FateV2.Core.and_is_glb_greatest' does not depend on any axioms
+'FateV2.Core.and_glb_iff' does not depend on any axioms
+'FateV2.Core.or_is_lub_lower' does not depend on any axioms
+'FateV2.Core.or_is_lub_least' does not depend on any axioms
+'FateV2.Core.or_lub_iff' does not depend on any axioms
+'FateV2.Core.and_is_glb' does not depend on any axioms
+'FateV2.Core.or_is_lub' does not depend on any axioms
+'FateV2.Core.and_idem' does not depend on any axioms
+'FateV2.Core.or_idem' does not depend on any axioms
+'FateV2.Core.absorb_and_or' does not depend on any axioms
+'FateV2.Core.absorb_or_and' does not depend on any axioms
+'FateV2.Core.and_distrib_or' does not depend on any axioms
+'FateV2.Core.or_distrib_and' does not depend on any axioms
+'FateV2.Core.stronger_true' does not depend on any axioms
+'FateV2.Core.false_stronger' does not depend on any axioms
+'FateV2.Core.refuted_of_witness' does not depend on any axioms
+'FateV2.Core.abstractsFit' does not depend on any axioms
+'FateV2.Core.absC_iff_fullC' does not depend on any axioms
+'FateV2.Core.nat_five_ne_four' does not depend on any axioms
+'FateV2.Core.nat_one_le_zero_absurd' does not depend on any axioms
+'FateV2.Core.Edrop0_zero' does not depend on any axioms
+'FateV2.Core.Edrop0_one' does not depend on any axioms
+'FateV2.Core.fullW_drop_refuted' does not depend on any axioms
+'FateV2.Core.fullW_const_five_four_refuted' does not depend on any axioms
+'FateV2.Core.pt_refuted_full' does not depend on any axioms
+'FateV2.Core.band_refuted_full' does not depend on any axioms
+'FateV2.Core.full_stronger_band0' does not depend on any axioms
+'FateV2.Core.full_stronger_band' does not depend on any axioms
+'FateV2.Core.verdict_spectrum' does not depend on any axioms
+'FateV2.Core.spectrum_witnesses' does not depend on any axioms
+'FateV2.Core.bandExists_iff_band' does not depend on any axioms
+'FateV2.Core.bandSomewhere_at' does not depend on any axioms
+'FateV2.Core.band_exists_iff_band' does not depend on any axioms
+'FateV2.Core.uniform_band_stronger_band' does not depend on any axioms
+'FateV2.Core.band_between' does not depend on any axioms
+'FateV2.Core.Edrop_zero' does not depend on any axioms
+'FateV2.Core.Edrop_one' does not depend on any axioms
+'FateV2.Core.Edrop_one_not_le' does not depend on any axioms
+'FateV2.Core.Edrop_band' does not depend on any axioms
+'FateV2.Core.band_not_uniform' does not depend on any axioms
+'FateV2.Core.bandSomewhere_not_band' does not depend on any axioms
+'FateV2.Core.accepts_presentation_forced' does not depend on any axioms
+'FateV2.Core.verdictAxioms_correspond' does not depend on any axioms
+'FateV2.Core.verdictAxioms_correspond_back' does not depend on any axioms
+'FateV2.Core.verdictAxioms_equivalent' does not depend on any axioms
+'FateV2.Core.verdictAxioms_mutual' does not depend on any axioms
+'FateV2.Core.axioms_closed_under_equiv' does not depend on any axioms
+'FateV2.Core.axioms_position' does not depend on any axioms
+'FateV2.Core.axioms_iff_fullC' does not depend on any axioms
+'FateV2.Classical.carrier_axiom_cost' does not depend on any axioms
+'FateV2.Classical.carrier_cost_subset_classical' depends on axioms: [propext]
+'FateV2.Classical.core_discipline_placeholder' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:548:14: error(lean.unknownIdentifier): Unknown constant `real_available`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:549:14: error(lean.unknownIdentifier): Unknown constant `measure_available`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:550:14: error(lean.unknownIdentifier): Unknown constant `topology_available`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:551:14: error(lean.unknownIdentifier): Unknown constant `constructive_real_not_yet`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:552:14: error(lean.unknownIdentifier): Unknown constant `real_cost_nonempty_now`
+'FateV2.Classical.Shell.covers_pure_iff' does not depend on any axioms
+'FateV2.Classical.Shell.covers_classical_of_subset' does not depend on any axioms
+'FateV2.Classical.propext_demo' depends on axioms: [propext]
+'FateV2.Classical.em_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FateV2.Classical.quot_sound_demo' depends on axioms: [Quot.sound]
+'FateV2.Classical.propext_em_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FateV2.Classical.Shell.le_union_left' does not depend on any axioms
+'FateV2.Classical.Shell.le_union_right' does not depend on any axioms
+'FateV2.Classical.Shell.union_le' depends on axioms: [propext]
+'FateV2.Classical.Shell.le_refl' does not depend on any axioms
+'FateV2.Classical.Shell.le_trans' does not depend on any axioms
+'FateV2.Classical.Shell.le_antisymm' does not depend on any axioms
+'FateV2.Classical.Shell.covers_mono' does not depend on any axioms
+'FateV2.Classical.Shell.covers_self' does not depend on any axioms
+'FateV2.Classical.Shell.covers_empty' depends on axioms: [propext]
+'FateV2.Classical.Shell.pure_le' depends on axioms: [propext]
+'FateV2.Classical.Shell.pure_covers_iff_self' does not depend on any axioms
+'FateV2.Classical.classical_covers_axioms' depends on axioms: [propext]
+'FateV2.Classical.pure_not_covers_propext' depends on axioms: [propext]
+'FateV2.Classical.union_covers_union' depends on axioms: [propext]
+'FateV2.Bridge.claimToJudgment_support' does not depend on any axioms
+'FateV2.Bridge.real_support_has_choice' does not depend on any axioms
+'FateV2.Bridge.rational_support_empty' does not depend on any axioms
+'FateV2.Bridge.real_support_covered' depends on axioms: [propext]
+'FateV2.Bridge.pure_not_covers_of_nonempty' does not depend on any axioms
+'FateV2.Bridge.interp_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FateV2.Bridge.interp_support_monotone' does not depend on any axioms
+'FateV2.Bridge.interp_support_unchanged' does not depend on any axioms
+'FateV2.Bridge.support_eq_uses' does not depend on any axioms
+'FateV2.Bridge.constructive_support_empty' does not depend on any axioms
+'FateV2.Bridge.classical_support_nonempty' does not depend on any axioms
+'FateV2.Bridge.classical_shell_covers' does not depend on any axioms
+'FateV2.Bridge.pure_shell_covers' depends on axioms: [propext]
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:586:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.currentA8Layer_eq_T0`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:587:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.oq1_resolved`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:588:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.oq1_adopted_candidate`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:589:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.mainLine_outputs_differ_in_type`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:590:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.oq2_not_implemented`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:591:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.oq3_not_resolved`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:592:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.oq4_not_resolved`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:593:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.currentDataLayer_eq_family`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:594:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.extendedDataLayer_nontrivial`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:595:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.invariance_free`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:596:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.invariance_True_no_content`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:597:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.envCount_free`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:598:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.dataLayer_extended_not_single`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:599:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.jointShared_subset_left`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:600:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.jointShared_subset_right`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:601:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.gain_iff`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:602:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.Φc_local`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:603:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.Ψc_local`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:604:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.jointShared_eq`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:605:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.shared_gain_holds`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:606:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.shared_gain_not_from_Φ`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:607:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.shared_gain_not_from_Ψ`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:608:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.assembly_gain_shared`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:609:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.assembly_gain_shared_set`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:610:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.gain_iff_applied`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:611:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.Θc_not_local_supp₁`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:612:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.Θc_not_local_supp₂`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:613:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.sum_marginal_eq`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:614:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.sum_no_gain_for_local_theta`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:615:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyGainShared.shared_gain_not_contradicted_by_no_gain`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:616:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.pair_restr`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:617:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.assembly_no_gain`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:618:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.no_new_information`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:619:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.joint_of_tautology_is_full`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:620:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.assembly_no_gain_needs_psi_nonempty`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:621:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.c_depends_only_on_c`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:622:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.AssemblyMeta.joint_free_and_c_bound`
+'FateV2.Meta.Step.comp_left_inv' does not depend on any axioms
+'FateV2.Meta.Ctx.undo_apply' does not depend on any axioms
+'FateV2.Meta.Ctx.recover_apply' does not depend on any axioms
+'FateV2.Meta.Ctx.apply_undo_apply' does not depend on any axioms
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:627:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.DeadPremiseAudit.tautologicallyTrue_iff`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:628:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.DeadPremiseAudit.TautologicallyTrue.elim`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:629:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.DeadPremiseAudit.tautologicallyTrue_intro`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:630:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.DeadPremiseAudit.imp_iff_right_of_tautologicallyTrue`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:631:14: error(lean.unknownIdentifier): Unknown constant `FateV2.Meta.DeadPremiseAudit.eliminate_dead_premise`
+C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomAudit.lean:632:14: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

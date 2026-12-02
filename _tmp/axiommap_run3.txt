@@ -1,0 +1,1 @@
+﻿C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\_migration\AxiomMap.lean:80:10: error: Invalid pattern: Expected a constructor or constant marked with `[match_pattern]`

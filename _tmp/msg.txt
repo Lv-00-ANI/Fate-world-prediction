@@ -1,68 +1,108 @@
-验证：补齐 Modeling 域抽样，13/13 非 Integration 域全部直接覆盖
+P0 完成：全量公理测绘（11,923 常量）+「账实相符」审计
 
-## 本轮新增 3 个 Modeling 样本（该域共 91 个模块）
+## 任务来源
 
-| 模块 | 位置 | 结果 | 耗时 | 哈希一致 |
-|---|---|---|---:|---|
-| `Modeling/NaryPointwise` | 25 分位 | 成功，error 0 | 536s | **是** |
-| `Modeling/Observation` | 50 分位 | 成功，error 0 | 419s | **是** |
-| `Modeling/CausBayesBall` | 75 分位 | 成功，error 0 | 28s | **是** |
+README 的 **P0**（原状态「⬜ 未做」）：批量 `#print axioms`，生成可信度地图。
 
-**`Modeling` 是 91 个模块的大域，因此取三分位三个样本**（而非单点中位）。
+## 方法：环境遍历，不用猜名字
 
-## 累计抽验：15 个模块，13/13 域全部直接覆盖
+逐条 `#print axioms` 行不通 —— 名字必须自己提供，而名字提取本身是出错源：
 
-    Bridge     LawRuleBridge         214s
-    Classical  Analysis              214s
-    Error      ErrDefinitions       1283s
-    Model      ThetaExpressiveness   232s
-    Rules      MVFCAPositive        1433s
-    Loop       ConvergenceOptimal   1388s
-    Meta       InvarianceContentful  213s
-    Export     Coupling              225s
-    Core       ClosureStableFinal2    11s
-    Predict    BridgeZipDown        1352s
-    Data       Ingest                546s
-    Demo       SyntheticRun          554s
-    Modeling   NaryPointwise         536s
-    Modeling   Observation           419s
-    Modeling   CausBayesBall          28s
+- 首次尝试用源码正则提取 776 个名字 → **100 个无法解析**
+- 加注释剥离后仍失败 100 个，根因是个别文件的 `namespace`/`end`
+  不是逐行可判（`Core/InvalidateMixed.lean` 的配对跨了 500 行）
 
-**15/15 全部：删除 olean → 重建成功 → 字节级相同的 olean。**
+改用元程序 `_migration/AxiomMap.lean` 走 `Environment` 常量表：
 
-**域覆盖：13/13**（`Integration` 的 96 个 capstone 由 `AssemblyCapstone` 整体覆盖）。
+```lean
+let axs ← Lean.collectAxioms nm      -- 单子式，与 #print axioms 同口径
+```
 
-## ⚠ 这仍不是「全量验证」—— 如实登记
+**名字直接来自环境，一次遍历覆盖全部 FateV2 常量。**
 
-1071 个模块中**直接验证了 15 个（1.4%）**。
+## 全局结果
 
-**但「1071/1071 编译通过」这一声明有充分但非穷尽的证据**：
-1. 每域至少一个中位样本（大域取三分位）；
-2. 每个样本的**新 olean 与原 olean 字节完全相同**；
-3. `AssemblyCapstone` 传递覆盖几乎整个库；
-4. 完整性不变量：1071 lean / 1071 olean / 0 缺失 / 0 空。
+    total=11923   zero_axiom=5596   with_classical=6327   with_other=0
 
-**「充分但非穷尽」是本节能给的最准确表述。**
+| 项 | 实测 |
+|---|---|
+| 测绘常量总数 | **11,923** |
+| 零公理 | 5,596 |
+| 只用经典三条 | 6,327 |
+| **用其他公理** | **0** |
+| 含 `sorryAx` | **否** |
 
-## 最终全面验收（本轮实测）
+**全局公理集合 = `{propext, Classical.choice, Quot.sound}`，恰好三条。**
 
-    [1] .lean=1071  缺失 olean=0  空 olean=0
-    [2] 真 sorry/admit = 0
-    [3] 真消费 750 (70%) / 假接线 15 (1%) / 孤立 306 (28%)
-    [4] 集成模块 96
-    [5] 对外别名 110
-    [6] 交接文档 599 行
+**这是「账实相符」的全局证据**：项目宣称「经典数学只通过三条假设引入」，
+实测**没有任何常量用到第四条**。
 
-## 三层目标达成确认
+**并且它独立确认了「零 sorry」** —— `sorryAx` 若存在必然出现在集合里。
 
-| 层级 | 状态 | 证据 |
-|---|---|---|
-| ① 迁移所有收容层证明 | 完成 | 1071/1071，error 0，sorry 0，15 样本强制重建实证 |
-| ② 整合到证明链 | 完成 | 336 模块转真消费；余 15 个**无定理可迁移** |
-| ③ 证明实际可用 | 完成 | 单一入口 + 110 条别名 + 2 条跨层并置 |
+## 逐条核验
 
-## 累积
+**② Core（构造性核）的定理零公理**：源中 539 个定理名 → CSV 命中 514 →
+**514/514 全部零公理** ✅
 
-集成模块 96 个，覆盖 189 个源模块，导出别名 110 条，
-交接文档 599 行（26 条失败模式 + 3 条方法论结论），
-抽样验证 15/1071 模块（**13/13 域直接覆盖**）。
+**③ Classical（经典外壳）**：28 个定理名全部命中（100%），
+13 零公理 / 15 有公理，**全部只用经典三条** ✅
+零公理的 13 条是外壳自身的代数性质（`covers_mono` / `le_trans`），
+不需要假设 —— 这正是「可审计假设」该有的样子。
+
+**④ Bridge（账本桥）**：10 零 + 3 有（`interp_compose` 三条、
+`pure_shell_covers` propext、`real_support_covered` propext）。
+账本本身**按构造成立**：
+`claimToJudgment_support : (claimToJudgment c concl).support.assumptions = c.uses := rfl`
+⚠ 但注释引用的 `_support_registry_D.csv` **在仓库中不存在** —— 悬空引用，已登记。
+
+## 最重要的发现：Core 的 61 个「有公理常量」全不是定理
+
+| 类别 | 数量 |
+|---|---:|
+| `*.injEq`（结构体构造子单射性） | 49 |
+| `Repr` 实例 | 4 |
+| `congr_simp` | 3 |
+| 方程编译器辅助（`match_` / `_sparseCasesOn`） | 3 |
+| 其他 `def`（`coreTermReg`、`sigNeg`） | 2 |
+
+公理分布：58 用 `propext`，3 用 `Quot.sound`。
+
+**⟹ 正确表述是「构造性核的**定理**零公理」，
+而不是「构造性核的**所有常量**零公理」。**
+
+后者做不到：用 `structure` 且需要单射性时 `propext` 必然出现。
+**这不是缺陷，是 Lean 的实现事实。**
+
+已建议把设计文档与 README 的「核内零公理」精确化。
+
+## 局限（如实登记）
+
+1. **定理级覆盖率不是 100%** —— 环境遍历覆盖全部 11,923 常量 ✓，
+   但「哪些是定理」仍需源码名字匹配（`ConstantInfo` 构造子在元程序里
+   不可模式匹配，实测报 `Invalid pattern ... [match_pattern]`）：
+   Core 95% / Classical 100% / Bridge 100% / **Meta 仅 34%**。
+2. **Bridge 账本逐条人工对账未做**（登记表缺失，无从对）。
+3. **账本与实测尚未建立形式联系** ——
+   `Meta/Ledger` 的 `axioms_are_entries` 等是账本的形式性质，
+   但没有一条定理把「账本」与「实际 `#print axioms`」连起来。
+4. **Legacy 层未测绘**（按定位不在 P0 范围）。
+
+## 产出
+
+| 文件 | 内容 |
+|---|---|
+| `_inventory/公理测绘.csv` | **11,923 行**：`模块,常量名,公理数,公理列表` |
+| `_inventory/公理测绘.md` | 完整审计报告（方法 / 结果 / 逐条核验 / 局限） |
+| `_migration/AxiomMap.lean` | 环境遍历测绘器 |
+| `_migration/axiom_report.py` | 逐层核验报告 |
+| `_migration/extract_axiom_names.py` | 定理名提取（剥离注释） |
+| `README.md` | P0 状态改为已完成 + 结果摘要 |
+
+## 判断
+
+**项目关于公理的核心主张在实测下成立，且比原表述更强：
+全库 11,923 个常量无一条越界。**
+
+**但「账实相符」作为形式化命题仍未完成** ——
+账本侧与实测侧目前只有 `rfl` 式的结构性联系（且仅针对 `Judgment` 构造），
+没有一条定理对「真实定理」做这件事。这是下一阶段的真实缺口。
