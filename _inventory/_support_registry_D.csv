@@ -1,0 +1,5 @@
+﻿通道,声明,实测公理,账本登记,一致
+real,FateV2.Bridge.real_support_covered,propext,propext,是
+real,FateV2.Bridge.real_support_has_choice,(零),(零),是
+rational,FateV2.Bridge.rational_support_empty,(零),(零),是
+measure,FateV2.Bridge.interp_compose,Classical.choice;Quot.sound;propext,Classical.choice;Quot.sound;propext,是

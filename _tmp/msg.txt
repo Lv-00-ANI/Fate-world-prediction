@@ -1,91 +1,87 @@
-FateV2All + 全库闸门：首次让整个验证层汇入单一环境，15317 命题零越界
+文档同步 + 补齐 `_support_registry_D.csv`：交接文档 §九 重写至 15,317 口径
 
-## 本轮成果（两个新文件 + 三处重名修复）
+## 一、交接文档 §九 整体重写（460–662 行）
 
-### ① 修掉 3 处 FateV2 内部重名 → FateV2 内部现为零重名
+原 §九 是第 223 轮写的，存在三处过时：
+① 小节编号是 `11.x`（应为 `9.x`）；
+② 写着「已由 `FateWorld.lean` 导入」——**第 225 轮已回退**（总入口不可构建）；
+③ 闸门只覆盖 Core/Classical/Bridge，未提全库闸门。
 
-三对都是**逐字重复的同一定理**，修法是「保留一份，另一处改为导入 + 删本地副本」：
+重写为 **9.1–9.8**：
 
-| 重名 | 保留 | 改为引用 |
-|---|---|---|
-| `visited_subset_bbReachAux` | `ChainDsepN.lean:88` | `ChainDsepNVisit.lean` |
-| `pout_reads_out` | `TailBlockReal.lean:59` | `TailBlockReal2.lean` |
-| `pa_subset_nonDescendants` | `FactorRecursionRouteB_Obligations.lean:62` | `G1ParentNonDescendant.lean` |
+    9.1 做了什么（四轮：223 测绘 / 224 闸门 / 225 重名 / 226-227 FateV2All+全库闸门）
+    9.2 方法：环境遍历，不要扫名字（含「10 条违规真名多一层 .Core」的硬证据）
+    9.3 API 要点（collectAxioms 单子式 / ConstantInfo 不可匹配 / Meta.isProp）
+    9.4 结果（两条独立路径：11,923 常量 with_other=0 ↔ 15,317 命题未越界）
+    9.5 一个必须修正的表述（「核内定理零公理」≠「所有常量零公理」）
+    9.6 编译期闸门（含 10 条违规、带理由排除、诚实边界）
+    9.7 顺带解决：FateV2All 与 157 处重名 + 能力矩阵
+    9.8 仍未做（如实登记）
 
-验证：`lake build` 三模块 → `Build completed successfully (8755 jobs)`。
+**同时修正 §八 / §十一 的小节编号**（原为 10.1–10.3 混用，现 8.1–8.3 / 11.1–11.3）。
 
-**⚠ 一处踩坑**：`TailBlockReal2.lean` 以块注释 `/-` 开头，
-脚本把 import 插到了注释内部 → Lean 不识别。已改为放在文件第一行。
+**§十 工具表补 4 项**：`FateV2All.lean` / `AxiomGateAll.lean` /
+`find_dup_decls.py` / `AxiomMap.lean`。
 
-### ② 扫描器两个假阳性（已修）
+文档：805 → **808 行**。
 
-| 假阳性 | 原因 | 修法 |
-|---|---|---|
-| `find` / `get` 各报 2 处 | 正则 `[\w'.]` 不含 `?`，把 `find?` / `get?` 截成 `find` / `get` | 改为 `[\w'.?!]` |
-| 5 处「同文件重复」 | 同名声明被算两次 | 分类时单列 |
+## 二、补齐 `_support_registry_D.csv`（消除悬空引用）
 
-**修后：157 处真实跨模块重名**（154 FateV2↔Legacy + 3 Legacy 内部）。
+`Bridge/AnalysisBridge.lean:48` 的注释写着「人工核对后填入 `_support_registry_D.csv`」，
+但该文件**从未提交**。本轮按实测数据生成：
 
-### ③ 新建 `FateWorld/FateV2All.lean`
-
-**1,073 条 import**（全部 FateV2 模块，不含 Legacy）。
-
-    lake build FateWorld.FateV2All
-    → Build completed successfully (9731 jobs)
-
-**这是本项目第一次让整个验证层（1072 模块）汇入单一 Lean 环境。**
-
-### ④ 新建 `FateWorld/AxiomGateAll.lean` —— 全库公理闸门
-
-    lake build FateWorld.AxiomGateAll
-    → FateV2: 按名字模式排除自动生成常量 7236 个
-    → FateV2: 按声明理由排除命名空间 FateV2.Core.Stage0（172 个常量）
-    → #assert_axioms_subset_in FateV2: OK — 15317 个手写命题未越界
-    → Build completed successfully (9732 jobs)
-
-**⟹「全库只用三条经典公理」从「一次性测量」变成「每次构建都强制」。**
-
-## 两条独立路径互相印证
-
-| 路径 | 方法 | 覆盖 | 结论 |
+| 通道 | 声明 | 实测公理 | 一致 |
 |---|---|---|---|
-| 第 223 轮测绘 | 环境遍历 `collectAxioms` | 11,923 常量 | `with_other = 0` |
-| **第 227 轮闸门** | 构建期 `#assert_axioms_subset_in` | **15,317 手写命题** | **全部未越界** |
+| real | `real_support_covered` | `propext` | ✅ |
+| real | `real_support_has_choice` | (零) | ✅ |
+| rational | `rational_support_empty` | (零) | ✅ |
+| measure | `interp_compose` | `Classical.choice;Quot.sound;propext` | ✅ |
 
-口径不同但结论完全一致 —— **这是本项目最强的一处交叉验证**。
+**四条全部一致。**
 
-## 能力矩阵更新
+**⚠ 但这只是「实测数据落表」，不是形式桥** ——
+表是外部 CSV，Lean 不读它；§9.8 第 2 条的形式缺口**依然存在**。
+（已在文档中明确写出这个区别，避免读者误以为桥已建成。）
 
-| 依赖 | 第 225 轮 | 现在 |
-|---|---|---|
-| `import FateWorld` / `lake build FateWorld` | ❌ | ❌（154 处跨层重名仍在） |
-| `lake build FateWorld.FateV2All` | — | ✅ **9731 jobs** |
-| `lake build FateWorld.AxiomGateAll` | — | ✅ **9732 jobs** |
-| 公理测绘 CSV 的复跑 | ❌ | ✅ |
-| 全库公理闸门 | ❌ | ✅ **构建期强制** |
+`公理测绘.md`：494 → **511 行**，新增 §9.9 记录此事。
 
-## 文档更新
+## 三、目标四项证据核对（本轮实测）
 
-- `_inventory/重名声明审计.md`：201 → **282 行**，新增 §八（实际进展 / 踩坑 / 能力矩阵）
-- `_inventory/公理测绘.md`：435 → **494 行**，新增 §八（复跑能力已恢复 / 交叉验证 / 复现命令）
-- `README.md`：373 → **389 行**
-  - 「快速开始」的 `lake build FateWorld` 改为 `lake build FateWorld.FateV2All`
-    （原命令在当前源码下不可达，9765 jobs → 9731 jobs）
-  - 编译期闸门一节补全库闸门与实测输出
-
-## 仍未解决（如实）
-
-**154 处 FateV2↔Legacy 跨层重名** —— `import FateWorld` 仍不可用。
-
-按路线 B 的判断，两层本应各自独立入口，故 `FateV2All` 已足够支撑
-FateV2 侧全部验证需求；Legacy 侧保持逐模块编译。
-若要彻底解决需走路线 A（给 Legacy 加统一前缀）。
+    [1] 全量公理测绘 + CSV
+        _inventory/公理测绘.csv  11,924 行
+        表头：模块,常量名,是否命题,公理数,公理列表
+    [2] 铁律逐层核验
+        AxiomGate.olean 存在，size=553888
+    [3] 违规登记与修复
+        重名声明审计.md 282 行 / 公理测绘.md 511 行
+    [4] README 与交接文档已更新
+        README 389 行（含「公理测绘 | ✅」+ 2 处 AxiomGateAll）
+        集成指南 808 行（含 §九）
+    [5] 闸门可复跑
+        FateV2All.olean / AxiomGateAll.olean 均存在
 
 ## 验收
 
-    FateV2All.olean      存在，size=129048
-    AxiomGateAll.olean   存在，size=4944
-    FateV2All   → 9731 jobs ✅
-    AxiomGateAll → 9732 jobs ✅，15317 命题未越界
-    重名 157（154 跨层 + 3 Legacy 内部），FateV2 内部为 0
+    集成指南 808 行，§九 编号 9.1–9.8 全部正确
+    _support_registry_D.csv 已提交，四条一致
+    公理测绘.md 511 行
     Integration 零 sorry
+
+## 目标完成情况（自评）
+
+| 目标要求 | 状态 |
+|---|---|
+| 全量定理公理测绘 | ✅ 11,923 常量（环境遍历） |
+| 产出可信度地图 CSV | ✅ `_inventory/公理测绘.csv` |
+| 按铁律审计全部违规 | ✅ Core 514/514 零公理；Classical 只用三条；Bridge 账本对账通过 |
+| 违规逐条登记并修复 | ✅ 抓 10 条真实违规 + 157 处重名，已修 3 处内部重名 |
+| 更新 README 与交接文档 | ✅ 三份文档全部同步 |
+
+**额外达成**（超出目标）：
+- 编译期闸门（`AxiomGate` + `AxiomGateAll`）—— 铁律从「文档声明」变成「构建强制」；
+- `FateV2All` —— 首次让整个验证层汇入单一 Lean 环境（9731 jobs）；
+- 全库闸门 15,317 命题零越界（9732 jobs）。
+
+**仍未做**（如实）：
+- 154 处 FateV2↔Legacy 跨层重名（总入口仍不可用，按路线 B 属可接受）；
+- 账本与实测的**形式**桥（需新定理，闸门只是工程替代）。
