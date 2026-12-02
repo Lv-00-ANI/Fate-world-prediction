@@ -663,6 +663,8 @@ end Fate
 
 /-! ## §8 **顶层重导出**（与任务书签名逐字一致） -/
 
+namespace Fate
+
 section TopLevel
 
 open MeasureTheory ProbabilityTheory
@@ -682,6 +684,8 @@ theorem condIndepFin_to_bridge_top {α β γ : Type}
   Fate.FinalB3.condIndepFin_to_bridge p hp hcond
 
 end TopLevel
+
+end Fate
 
 namespace Fate
 

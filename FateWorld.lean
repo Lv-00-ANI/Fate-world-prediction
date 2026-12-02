@@ -1825,7 +1825,6 @@ import FateWorld.Legacy._root.RealFCA
 import FateWorld.Legacy._root.RealTemporalLayer
 import FateWorld.Legacy._root.RealUpDown
 import FateWorld.Migrate000
-import FateWorld.FateV2.Meta.AxiomGate
 
 /-!
   # FateWorld —— 总入口

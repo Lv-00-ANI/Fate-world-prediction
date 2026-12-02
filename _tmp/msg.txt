@@ -1,106 +1,104 @@
-Meta/AxiomGate：把「账实相符」做成编译期闸门，首次运行即抓到 10 条真实违规
+重名声明审计：发现 157 处跨模块重名，`import FateWorld` 结构性不可用
 
-## 为什么这座桥不能是一条定理（本轮核心判断）
+## 怎么发现的
 
-`Meta/Gate.lean` 自己写明了这个缺口：
+第 224 轮我把 `import FateWorld.FateV2.Meta.AxiomGate` 加进 `FateWorld.lean`
+（想让闸门进默认构建）。lake 判定入口失效并重建，立刻报错：
 
-> 本模块**不检查真实代码**……把形式化的 `Gate.Verdict` 接上真实检查，
-> 是 `_gate.ps1` 的任务。
+    error: import FateWorld.Legacy.BridgeFinal failed,
+    environment already contains 'condIndepFin_to_bridge_top'
+    from FateWorld.FateV2.Modeling.BridgeFinal
 
-**它做不到的原因是范畴性的**：
+## 关键判断：缺陷一直存在，被陈旧 olean 掩盖
 
-「某个证明用了哪些公理」是**元层事实** —— 它谈的是**证明项**，
-不是被证明的命题。对象逻辑里的定理形如 `h₁ → … → hₙ → 结论`，
-每个 `hᵢ` 必须是 `Prop`；而「`Foo.bar` 不依赖任何公理」
-**不是 `Prop` 的实例**，它是 `Lean.collectAxioms` 的返回值。
+- 只要 `FateWorld.olean` 在，`import FateWorld` 加载它、不触发重建 → 看起来正常
+- 一旦入口源码变动，lake 重建 → **必然撞上重名**
+- 所以 README 写的「`lake build FateWorld` → 9765 jobs」**在当前源码下不可能成立**
 
-**⟹ 唯一可靠的接法：编译期真的跑 `collectAxioms`，不满足就让构建失败。**
+⚠ 第 223 轮的公理测绘正是靠那份陈旧 olean 跑通的。
+**`FateWorld.olean` 现已不存在**（本轮重建失败后删除），
+⟹ `import FateWorld` 目前不可用。这是既有缺陷的显式化，不是新增回归。
 
-**这比写成定理更强**：定理只能陈述，闸门会**阻止构建**。
+## 量化：162 处跨模块重名（157 真实）
 
-## 新增：FateWorld/FateV2/Meta/AxiomGate.lean（已进构建）
+新工具 `_migration/find_dup_decls.py`——名称栈**同时跟踪 `namespace` 与 `section`**
+（只跟踪 namespace 会在 `section`…`end` 处错层，这正是
+`Core/InvalidateMixed.lean` 上踩过的坑）。
 
-三个命令：
+    声明总数（去重前）: 31544
+    不同声明名:       31382
+    跨模块重名:        162
 
-    #assert_axiomless_in FateV2.Core
-    #assert_axioms_subset_in FateV2.Classical "propext Classical.choice Quot.sound"
-    #assert_axiomless <Bridge 账本 10 条关键声明>
+| 类别 | 数量 |
+|---|---:|
+| **FateV2 ↔ Legacy** | **154** |
+| FateV2 内部 | 3 |
+| Legacy 内部 | 3 |
+| 扫描器重复条目（非真实） | 5 |
 
-已由 `FateWorld.lean` 导入 ⟹ **它们是构建的一部分**。
+**根因**：迁移时只把外层 `Fate.` 改成 `FateV2.`，
+**内层命名空间原样保留**，于是两侧在同一名字上撞车
+（如 `AlphaData.*` / `Contrast.*` / `Counterexample.*`）。
 
-### 当前构建输出（全部通过）
+## 本轮已修 2 处
 
-    FateV2.Core: 按名字模式排除自动生成常量 549 个
-    FateV2.Core: 按声明理由排除命名空间 FateV2.Core.Stage0（172 个常量）
-                 —— 理由：阶段 0 签名冻结（SDE 正则性 / Lipschitz / 测度），
-                          语义属 Modeling，非构造性核
-    #assert_axiomless_in FateV2.Core: OK — 362 个手写命题全部零公理
-    FateV2.Classical: 按名字模式排除自动生成常量 35 个
-    #assert_axioms_subset_in FateV2.Classical: OK — 44 个手写命题未越界
-    #assert_axiomless: OK — 10 条声明零公理
-    Build completed successfully (3077 jobs)
+`condIndepFin_to_bridge_top` 与 `condIndepFin_iff_bridge`：
+Legacy 侧的 `section TopLevel` 是 **section 而非 namespace**，
+所以那些定理落在**根命名空间**。
 
-## ⚠ 闸门第一次运行 FAIL，抓到 10 条真实违规
+**修法**：把 Legacy 侧整段包进 `namespace Fate`，
+名字变为 `Fate.condIndepFin_*` —— 语义更正确（Legacy 内容本就属 `Fate.*`），
+且**代码中无引用**（两文件各 3 处提及全在注释里）。
 
-    FateV2.Core.Stage0.Core.isValid_continuous      -> [propext, Classical.choice, Quot.sound]
-    FateV2.Core.Stage0.Core.isValid_discrete        -> [三条]
-    ... （共 10 条，全部在 FateV2.Core.Stage0.Core.*，全部用满三条）
+验证：
+    lake build FateWorld.Legacy.BridgeFinal   → Build completed successfully (2978 jobs)
+    lake build FateWorld.Legacy.BridgeEquiv   → Build completed successfully (2979 jobs)
 
-**为什么之前没被发现**：第 223 轮的源码名字扫描把它们记成了
-`FateV2.Core.Stage0.isValid_discrete`，而真名多一层 `.Core`，
-于是**全部落入「100 个无法解析」**，从未被审计到。
+## 3 处 FateV2 内部重名（未修，需逐个确认限定名）
 
-**⟹ 这是「环境遍历」胜过「源码扫名字」的直接证据：前者不可能猜错名字。**
+| 重名 | 模块 A | 模块 B |
+|---|---|---|
+| `visited_subset_bbReachAux` | `ChainDsepN.lean:88` | `ChainDsepNVisit.lean:30` |
+| `pa_subset_nonDescendants` | `FactorRecursionRouteB_Obligations.lean:62` | `G1ParentNonDescendant.lean:81` |
+| `pout_reads_out` | `TailBlockReal.lean:59` | `TailBlockReal2.lean:95` |
 
-## 处置：带理由排除，而不是改判据
+**这 3 处不影响逐模块编译** —— 每个模块单独 build 都能过。
+这正是「1071/1071 编译通过」成立、而「全库汇入一个环境」不成立的原因。
 
-`Core/Core.lean` 自述（逐字）：
+## 新增/修改文件
 
-> 本文件**从零创建**，给出阶段 0 的**核心定义**，**不证任何定理**。
-> **迁移登记（诚实的现状）**：存在两套定义是一件**债务**，不是资产。
-
-其 `SDERegularity` / `LipschitzData` / `WellFoundedDeps` 谈的是
-`ℝ` / `Measure` / 秩函数 —— **语义属 Modeling**，必然依赖经典三条。
-
-**所以正确处置不是「要求它也零公理」，而是明确它不属于构造性核。**
-
-闸门因此有**必须写明理由**的排除机制：
-
-    structure Exclusion where
-      ns  : Name
-      why : String      -- 必填，会被 logInfo 打印
-
-**理由必须打印**——否则闸门会退化成「把范围调到全绿」的自欺。
-
-**建议（未做）**：把 `Core/Core.lean` 移到 `Modeling/Stage0Core.lean`，
-使目录与语义一致，届时该排除可删。
-
-## 闸门的诚实边界
-
-| 项 | 说明 |
+| 文件 | 内容 |
 |---|---|
-| 「手写 vs 自动」区分 | **启发式**（名字模式）；漏判会**误报失败**而非漏报，故不掩盖违规 |
-| 覆盖域 | 仅 Core / Classical / Bridge；其余域未加闸门 |
-| 不是定理 | 它不出现在 `#print axioms` 里 —— 是**构建约束**，不是数学命题 |
+| `_migration/find_dup_decls.py` | **重名扫描器**（名称栈含 section，退出码 1 表示有重名） |
+| `_inventory/重名声明审计.md` | **201 行**：发现过程 / 量化 / 根因 / 三条修复路线 / 下一轮方案 |
+| `_inventory/公理测绘.md` | 289 → **435 行**，新增 §7.7「复跑能力目前不可用」 |
+| `FateWorld/Legacy/BridgeFinal.lean` | 包进 `namespace Fate` |
+| `FateWorld/Legacy/BridgeEquiv.lean` | 同上 |
+| `FateWorld.lean` | **回退**对 AxiomGate 的 import（原 1835 行不变） |
+| `FateWorld/GateAll.lean` | **删除**（依赖已坏的入口，无法构建） |
 
-## 文档更新
+## 当前能力矩阵（如实）
 
-- `_inventory/公理测绘.md`：289 → **401 行**，新增 §七「编译期闸门」
-  （含 7.1 为什么不能是定理 / 7.4 第一起真实违规 / 7.5 处置 / 7.6 边界）
-- `_inventory/证明链集成指南.md`：693 → **768 行**，新增 §11.7，工具表补 AxiomGate
-- `README.md`：364 → **373 行**，公理测绘结果下补「编译期闸门」一段
-- `FateWorld.lean`：加入 `import FateWorld.FateV2.Meta.AxiomGate`
+| 依赖 | 现状 |
+|---|---|
+| `import FateWorld` / `lake build FateWorld` | ❌ 不可用（157 处重名） |
+| `lake build FateWorld.FateV2.Meta.AxiomGate` | ✅ 可用（不走入口） |
+| 逐模块编译 1071 个 | ✅ 可用 |
+| 公理测绘 CSV 的**复跑** | ❌ 依赖 `import FateWorld`，暂不可用 |
+| 已产出的 CSV（11,923 行） | ✅ 仍有效（AxiomGate 独立重测 Core/Classical/Bridge 与之一致） |
+
+**「全库只用经典三条」目前无法用一条命令复现** —— 这是本轮登记的最大缺口。
+
+## 下一轮方案（已写入审计文档 §七）
+
+1. 修 3 处 FateV2 内部重名；
+2. 生成 `FateWorld/FateV2All.lean`（仅 1071 个 FateV2 模块，不含 Legacy）；
+3. 把全库闸门挂到 `FateV2All`，恢复可复跑性；
+4. 改 README 的构建口径（`lake build FateWorld` 不可达）。
 
 ## 验收
 
-    AxiomGate.olean 存在，size=553888
-    Build completed successfully (3077 jobs)
-    三域闸门全部 OK
+    find_dup_decls.py → 157 真实重名（从 159 降到 157）
+    Legacy/BridgeFinal + Legacy/BridgeEquiv 构建通过
+    AxiomGate 构建通过（3077 jobs）
     Integration 零 sorry
-
-## 仍未做
-
-1. `Meta` 域「手写/自动」区分覆盖率 34%（不影响闸门，闸门走环境遍历）；
-2. `_support_registry_D.csv` 未提交（悬空引用）；
-3. 闸门未覆盖 `Predict` / `Error` / `Loop` 等其余域（它们本就允许经典数学，
-   加闸门的意义是「限定在三条之内」，可后续扩展）。

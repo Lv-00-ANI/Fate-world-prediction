@@ -194,6 +194,8 @@ end Fate
 
 /-! ## §顶层 **任务书要求的等价定理** -/
 
+namespace Fate
+
 section TopLevel
 
 open MeasureTheory ProbabilityTheory
@@ -233,3 +235,5 @@ theorem condIndepFin_iff_bridge [Fintype α] [Fintype β] [Fintype γ]
     exact Fate.GenC2.bridge_to_condIndepFin p hp hz hb
 
 end TopLevel
+
+end Fate
