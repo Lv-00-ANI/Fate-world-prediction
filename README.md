@@ -317,6 +317,15 @@ python _migration/axiom_report.py        # 逐层核验
 | 账本桥 `Bridge` | ✅ 结构性（`rfl`）；登记表 `_support_registry_D.csv` 缺失 ⚠ |
 | 「核内零公理」的精确含义 | ⚠ **需修正**：定理零公理；61 个编译产物常量（`mk.injEq` 等）依赖 `propext` / `Quot.sound` |
 
+**编译期闸门**：`FateV2/Meta/AxiomGate.lean` 已把上述核验做成**构建约束**
+（`#assert_axiomless_in` / `#assert_axioms_subset_in`），
+不满足则 `lake build` **失败** —— 不是文档声明，是机器强制。
+
+闸门首次运行即抓到一起真实违规：`FateV2.Core.Stage0.Core.*` 的 10 条定理
+依赖全部三条经典公理（源码扫名字时因多一层 `.Core` 而被漏掉）。
+该命名空间是「阶段 0 签名冻结」（SDE 正则性 / Lipschitz / 测度，语义属 `Modeling`），
+故以**写明理由的方式排除**，并登记建议：把它移到 `Modeling/`。
+
 **完整报告**：[`_inventory/公理测绘.md`](_inventory/公理测绘.md)
 （含局限登记：`Meta` 域定理级覆盖率仅 34%；账本与实测尚未建立形式联系）
 
