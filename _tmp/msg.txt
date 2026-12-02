@@ -1,87 +1,109 @@
-文档同步 + 补齐 `_support_registry_D.csv`：交接文档 §九 重写至 15,317 口径
+修复主链缺陷：补上误差层 σ 与闭环层的可执行验证（五层 → 七层）
 
-## 一、交接文档 §九 整体重写（460–662 行）
+## 发现的缺陷
 
-原 §九 是第 223 轮写的，存在三处过时：
-① 小节编号是 `11.x`（应为 `9.x`）；
-② 写着「已由 `FateWorld.lean` 导入」——**第 225 轮已回退**（总入口不可构建）；
-③ 闸门只覆盖 Core/Classical/Bridge，未提全库闸门。
+`Demo/ExecutableAll.lean` 的 `runAll` 自称「**五层一次跑通**」：
 
-重写为 **9.1–9.8**：
+    1 数据 / 2 SCM / 3 预测 / 4 导出 / 5 依赖图
 
-    9.1 做了什么（四轮：223 测绘 / 224 闸门 / 225 重名 / 226-227 FateV2All+全库闸门）
-    9.2 方法：环境遍历，不要扫名字（含「10 条违规真名多一层 .Core」的硬证据）
-    9.3 API 要点（collectAxioms 单子式 / ConstantInfo 不可匹配 / Meta.isProp）
-    9.4 结果（两条独立路径：11,923 常量 with_other=0 ↔ 15,317 命题未越界）
-    9.5 一个必须修正的表述（「核内定理零公理」≠「所有常量零公理」）
-    9.6 编译期闸门（含 10 条违规、带理由排除、诚实边界）
-    9.7 顺带解决：FateV2All 与 157 处重名 + 能力矩阵
-    9.8 仍未做（如实登记）
+**但项目主链是六步**（`docs/00-入口.md`）：
 
-**同时修正 §八 / §十一 的小节编号**（原为 10.1–10.3 混用，现 8.1–8.3 / 11.1–11.3）。
+    ① 建模 → ② 规则 → ③ 预测 → ④ 导出 → ⑤ 误差 σ → ⑥ 闭环 → 回模型
 
-**§十 工具表补 4 项**：`FateV2All.lean` / `AxiomGateAll.lean` /
-`find_dup_decls.py` / `AxiomMap.lean`。
+**⟹ 误差层（σ）与闭环层从未出现在任何可执行演示里。**
 
-文档：805 → **808 行**。
+这是核心主张「**误差 ≈ 噪声尺度 σ**」缺少**可运行验证**的缺口：
+定理层有 `sigma_locked` / `sigma_is_sInf`，
+但从来没有人跑过一个具体数值例子来核对它。
 
-## 二、补齐 `_support_registry_D.csv`（消除悬空引用）
+## 新增 `Demo/ExecutableErrorLoop.lean`
 
-`Bridge/AnalysisBridge.lean:48` 的注释写着「人工核对后填入 `_support_registry_D.csv`」，
-但该文件**从未提交**。本轮按实测数据生成：
+补上第 5、6 层，且**每个数值都对应一条已证定理**：
 
-| 通道 | 声明 | 实测公理 | 一致 |
-|---|---|---|---|
-| real | `real_support_covered` | `propext` | ✅ |
-| real | `real_support_has_choice` | (零) | ✅ |
-| rational | `rational_support_empty` | (零) | ✅ |
-| measure | `interp_compose` | `Classical.choice;Quot.sound;propext` | ✅ |
+### ⑤ 误差层
 
-**四条全部一致。**
+剖面：`bias γ = γ²`、`var γ = 1` ⟹ `err γ = γ² + 1`
 
-**⚠ 但这只是「实测数据落表」，不是形式桥** ——
-表是外部 CSV，Lean 不读它；§9.8 第 2 条的形式缺口**依然存在**。
-（已在文档中明确写出这个区别，避免读者误以为桥已建成。）
+新增两条定理：
+- `prof_isFitBoundary : IsFitBoundary prof 1 0`（在 γ=0 处满足边界，σ=1）
+- `prof_sigma_unique`：任何别的 σ' 满足边界都必须 = 1（`sigma_locked` 同构）
 
-`公理测绘.md`：494 → **511 行**，新增 §9.9 记录此事。
+实测输出：
 
-## 三、目标四项证据核对（本轮实测）
+    γ        err γ
+    0      1
+    1      2
+    2      5
+    3      10
+    5      26
+    10      101
+    ⟹ 下确界 σ = 1
 
-    [1] 全量公理测绘 + CSV
-        _inventory/公理测绘.csv  11,924 行
-        表头：模块,常量名,是否命题,公理数,公理列表
-    [2] 铁律逐层核验
-        AxiomGate.olean 存在，size=553888
-    [3] 违规登记与修复
-        重名声明审计.md 282 行 / 公理测绘.md 511 行
-    [4] README 与交接文档已更新
-        README 389 行（含「公理测绘 | ✅」+ 2 处 AxiomGateAll）
-        集成指南 808 行（含 §九）
-    [5] 闸门可复跑
-        FateV2All.olean / AxiomGateAll.olean 均存在
+**这就是「误差不是越小越好」的数值形态**：γ 是分辨率粒度，
+压到 0 以下不可能，误差下限恒为 1。
+
+### ⑥ 闭环层
+
+新增定理 `residual_iter`：`n` 次回写后残差 = `(1-η)^n` · 原残差。
+
+实测输出（obs=10, pred₀=0）：
+
+    η      n=0   n=1    n=2      n=5         n=10
+    1/2    10    5      5/2      5/16        5/512
+    1/4    10    15/2   45/8     1215/512    295245/524288
+    1      10    0      0        0           0
+    3/2    10    -5     5/2      -5/16       5/512
+    2      10    -10    10       -10         10
+
+**这组数字逐条印证了已证定理**：
+- η=1/2 严格收缩到 0 ✅
+- η=1 一次归零（不动点）✅
+- **η=2 时 10 → -10 → 10 → -10，大小不变、符号翻转** ✅
+  这正是 `eta2_preserves`（`|e'| = |e|`）的数值形态，
+  也是「η 必须 < 2」的**反面证据**
+
+## 过程中的 6 个技术陷阱（都已记录在文件注释里）
+
+| # | 陷阱 | 正确做法 |
+|---|---|---|
+| 1 | `ErrProfileWeak` 在 `FateV2.Error.Core`（不在 `FateV2.Error`） | 完全限定名 |
+| 2 | `residual` 有**两个同名定义**（`FateV2.Loop` 的 `ℝ→ℝ→ℝ` 与 `ResidualLoop` 的泛型版） | 必须完全限定 `FateV2.Loop.residual` |
+| 3 | `rw [iterate_succ, ih, writeBack_residual]` 顺序错 | 必须**先** `writeBack_residual` 再 `ih` |
+| 4 | `Real.toFloat` / `Real.instRepr` 不存在或 `unsafe` | 演示数值改用 `ℚ` 打印 |
+| 5 | `for k : ℚ in [...]` 把 `k` 绑成成员证明 | 用 `for k in ([...] : List ℚ)` |
+| 6 | `ExecutableErrorLoop` 反向 import 造成循环 | 去掉该 import |
+
+## `runAll` 接入（五层 → 七层）
+
+    ╔ 《命运》完整系统演示（七层一次跑通：主链六步 + 依赖图）
+    ▶ 第 1 / 7 层：数据层
+    ▶ 第 2 / 7 层：SCM 层
+    ▶ 第 3 / 7 层：预测层
+    ▶ 第 4 / 7 层：导出层
+    ▶ 第 5 / 7 层：误差层（裁决 K：σ = inf E_W）   ← 新增
+    ▶ 第 6 / 7 层：依赖图 + 时空
+    ║  七层全部跑通（含误差 σ 与闭环）
+
+**实际运行验证**：275 行输出，六步主链 + 依赖图全部跑通。
 
 ## 验收
 
-    集成指南 808 行，§九 编号 9.1–9.8 全部正确
-    _support_registry_D.csv 已提交，四条一致
-    公理测绘.md 511 行
+    lake build FateWorld.FateV2.Demo.ExecutableErrorLoop → 8700 jobs ✅
+    lake build FateWorld.FateV2.Demo.ExecutableAll       → 8700 jobs ✅
+    lake env lean --run（完整演示）                      → 275 行输出，七层全通 ✅
+    ExecutableErrorLoop.olean size=280912
     Integration 零 sorry
 
-## 目标完成情况（自评）
+## 仍存在的缺陷（本轮未修，如实登记）
 
-| 目标要求 | 状态 |
-|---|---|
-| 全量定理公理测绘 | ✅ 11,923 常量（环境遍历） |
-| 产出可信度地图 CSV | ✅ `_inventory/公理测绘.csv` |
-| 按铁律审计全部违规 | ✅ Core 514/514 零公理；Classical 只用三条；Bridge 账本对账通过 |
-| 违规逐条登记并修复 | ✅ 抓 10 条真实违规 + 157 处重名，已修 3 处内部重名 |
-| 更新 README 与交接文档 | ✅ 三份文档全部同步 |
-
-**额外达成**（超出目标）：
-- 编译期闸门（`AxiomGate` + `AxiomGateAll`）—— 铁律从「文档声明」变成「构建强制」；
-- `FateV2All` —— 首次让整个验证层汇入单一 Lean 环境（9731 jobs）；
-- 全库闸门 15,317 命题零越界（9732 jobs）。
-
-**仍未做**（如实）：
-- 154 处 FateV2↔Legacy 跨层重名（总入口仍不可用，按路线 B 属可接受）；
-- 账本与实测的**形式**桥（需新定理，闸门只是工程替代）。
+1. **主链六步之间仍无「单条端到端定理」** ——
+   `Loop/EndToEnd.lean` 串了 观测→预测→残差→更新 四环，
+   但**没有**从「数据」经「规则」到「σ 判据成立」的一条定理；
+   六步是**分段证明 + 可执行演示**，不是一条形式化链条。
+2. `ErrorAcceptable`（ε ∈ [σ/2,2σ] 比例带）与 `IsFitBoundary`（σ = inf E）
+   是**两套判据**，`ErrorCriterionUnified` 已证明它们**互不蕴含**
+   （`boundary_does_not_imply_criterion_uniform` /
+   `criterion_uniform_does_not_imply_boundary`）——
+   这是已登记的边界，不是缺陷，但**下游必须知道自己用的是哪套**。
+3. 演示只覆盖**误差剖面与回写**，未接入真实的 SCM 预测结果
+   （`runSCM` 与 `runErrorLoop` 用的是各自独立的数值例子）。

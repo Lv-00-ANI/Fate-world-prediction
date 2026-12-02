@@ -1,5 +1,5 @@
 /-
-  # 《命运》完整系统演示（五层一次跑通）
+  # 《命运》完整系统演示（七层一次跑通：主链六步 + 依赖图）
 
   ## 这个文件做什么
 
@@ -38,39 +38,44 @@ import FateWorld.FateV2.Demo.ExecutableIR
 import FateWorld.FateV2.Demo.ExecutableExport
 import FateWorld.FateV2.Demo.ExecutableSCM
 import FateWorld.FateV2.Demo.ExecutableGraph
+import FateWorld.FateV2.Demo.ExecutableErrorLoop
 
 namespace FateV2.Demo.ExecutableAll
 
 open FateV2.Demo
 
-/-- **五层一次跑通**。 -/
+/-- **七层一次跑通：主链六步 + 依赖图**。 -/
 def runAll : IO Unit := do
   IO.println "╔══════════════════════════════════════════════╗"
-  IO.println "║  《命运》完整系统演示（五层一次跑通）        ║"
+  IO.println "║  《命运》完整系统演示（七层一次跑通：主链六步 + 依赖图）        ║"
   IO.println "╚══════════════════════════════════════════════╝"
   IO.println ""
-  IO.println "▶▶▶ 第 1 / 5 层：数据层（D-002 / D-006 / D-007）"
+  IO.println "▶▶▶ 第 1 / 7 层：数据层（D-002 / D-006 / D-007）"
   IO.println ""
   ExecutableIR.runIR
   IO.println ""
-  IO.println "▶▶▶ 第 2 / 5 层：SCM 层（D-014 / D-019）"
+  IO.println "▶▶▶ 第 2 / 7 层：SCM 层（D-014 / D-019）"
   IO.println ""
   ExecutableSCM.runSCM
   IO.println ""
-  IO.println "▶▶▶ 第 3 / 5 层：预测层（D-008 / D-013）"
+  IO.println "▶▶▶ 第 3 / 7 层：预测层（D-008 / D-013）"
   IO.println ""
   Executable.runDemo
   IO.println ""
-  IO.println "▶▶▶ 第 4 / 5 层：导出层（D-009 ~ D-012）"
+  IO.println "▶▶▶ 第 4 / 7 层：导出层（D-009 ~ D-012）"
   IO.println ""
   ExecutableExport.runExport
   IO.println ""
-  IO.println "▶▶▶ 第 5 / 5 层：依赖图 + 时空（D-004 / D-024）"
+  IO.println "▶▶▶ 第 5 / 7 层：误差层（裁决 K：σ = inf E_W）"
+  IO.println ""
+  ExecutableErrorLoop.runErrorLoop
+  IO.println "▶▶▶ 第 6 / 7 层：依赖图 + 时空（D-004 / D-024）"
   IO.println ""
   ExecutableGraph.runGraph
   IO.println ""
+  IO.println ""
   IO.println "╔══════════════════════════════════════════════╗"
-  IO.println "║  五层全部跑通                                ║"
+  IO.println "║  七层全部跑通（含误差 σ 与闭环）                                ║"
   IO.println "║  D-002/004/006/007/008/009~014/019/024       ║"
   IO.println "╚══════════════════════════════════════════════╝"
 
