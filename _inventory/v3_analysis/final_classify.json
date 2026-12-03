@@ -1,0 +1,1037 @@
+[
+ {
+  "file": "AICDataPath.lean",
+  "base": "AICDataPath",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 18
+ },
+ {
+  "file": "AcceptsGeneral.lean",
+  "base": "AcceptsGeneral",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "th": 24
+ },
+ {
+  "file": "AdjudicationKUnified.lean",
+  "base": "AdjudicationKUnified",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "lead: Boundary（裁决层谱）",
+  "ns": "FateV2.Error",
+  "th": 17
+ },
+ {
+  "file": "AttrAcceptable.lean",
+  "base": "AttrAcceptable",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 17
+ },
+ {
+  "file": "AudUnivLayer2.lean",
+  "base": "AudUnivLayer2",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "**偏离 lead**：内容为 univ_* 边界定理，比照 v3 UniversalBoundary 归 Boundary",
+  "ns": "FateV2.Error",
+  "th": 11
+ },
+ {
+  "file": "AudUnivLayer2b.lean",
+  "base": "AudUnivLayer2b",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "**偏离 lead**：同上",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "BlockLayerLowerBound.lean",
+  "base": "BlockLayerLowerBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "lead: Bound",
+  "ns": "FateV2.Error.BlockLayerLowerBound",
+  "th": 6
+ },
+ {
+  "file": "BridgeNW.lean",
+  "base": "BridgeNW",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 34
+ },
+ {
+  "file": "CfNecessity.lean",
+  "base": "CfNecessity",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "**偏离 lead**：反事实必要性=因果可辨识，且跨 Predict",
+  "ns": "FateV2.Error",
+  "th": 31
+ },
+ {
+  "file": "ChainBudgetBound.lean",
+  "base": "ChainBudgetBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 21
+ },
+ {
+  "file": "ChainErrorBudget.lean",
+  "base": "ChainErrorBudget",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 19
+ },
+ {
+  "file": "ChainErrorBudgetBound.lean",
+  "base": "ChainErrorBudgetBound",
+  "sub": "Bound",
+  "grp": "Chain",
+  "note": "链式误差预算",
+  "ns": "FateV2.Error",
+  "th": 18
+ },
+ {
+  "file": "ChainErrorBudgetGrounded.lean",
+  "base": "ChainErrorBudgetGrounded",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 24
+ },
+ {
+  "file": "ChainErrorBudgetPredN.lean",
+  "base": "ChainErrorBudgetPredN",
+  "sub": "Bound",
+  "grp": "Chain",
+  "note": "链式误差预算",
+  "ns": "FateV2.Error",
+  "th": 8
+ },
+ {
+  "file": "ChainErrorBudgetPredNGen.lean",
+  "base": "ChainErrorBudgetPredNGen",
+  "sub": "Bound",
+  "grp": "Chain",
+  "note": "链式误差预算",
+  "ns": "FateV2.Error",
+  "th": 8
+ },
+ {
+  "file": "ChainErrorBudgetPredNTight.lean",
+  "base": "ChainErrorBudgetPredNTight",
+  "sub": "Bound",
+  "grp": "Chain",
+  "note": "链式误差预算",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "ChainErrorBudgetTightWiring.lean",
+  "base": "ChainErrorBudgetTightWiring",
+  "sub": "Bound",
+  "grp": "Chain",
+  "note": "链式误差预算",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "ContinuousEvalQ.lean",
+  "base": "ContinuousEvalQ",
+  "sub": "Bound",
+  "grp": "",
+  "note": "**偏离 lead**：ℚ 值 thetaN 递推求值，属上界计算",
+  "ns": "FateV2.Error",
+  "th": 7
+ },
+ {
+  "file": "Decomposition.lean",
+  "base": "Decomposition",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "Dimensions.lean",
+  "base": "Dimensions",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.Dimensions",
+  "th": 9
+ },
+ {
+  "file": "EndToEndError.lean",
+  "base": "EndToEndError",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "ErrBandLink.lean",
+  "base": "ErrBandLink",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 27
+ },
+ {
+  "file": "ErrBandLinkConsumer.lean",
+  "base": "ErrBandLinkConsumer",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "ErrDefinitions.lean",
+  "base": "ErrDefinitions",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 21
+ },
+ {
+  "file": "ErrProfile.lean",
+  "base": "ErrProfile",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 0
+ },
+ {
+  "file": "ErrProfileFromData.lean",
+  "base": "ErrProfileFromData",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.ErrProfileFromData",
+  "th": 14
+ },
+ {
+  "file": "ErrProfileN.lean",
+  "base": "ErrProfileN",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 3
+ },
+ {
+  "file": "ErrorBand.lean",
+  "base": "ErrorBand",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "ErrorBound.lean",
+  "base": "ErrorBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 32
+ },
+ {
+  "file": "ErrorBoundChain.lean",
+  "base": "ErrorBoundChain",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 31
+ },
+ {
+  "file": "ErrorBoundChainConsumer.lean",
+  "base": "ErrorBoundChainConsumer",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "ErrorBoundE1.lean",
+  "base": "ErrorBoundE1",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE1",
+  "th": 7
+ },
+ {
+  "file": "ErrorBoundE1Euler.lean",
+  "base": "ErrorBoundE1Euler",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE1Euler",
+  "th": 6
+ },
+ {
+  "file": "ErrorBoundE2.lean",
+  "base": "ErrorBoundE2",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2",
+  "th": 8
+ },
+ {
+  "file": "ErrorBoundE2b.lean",
+  "base": "ErrorBoundE2b",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2b",
+  "th": 5
+ },
+ {
+  "file": "ErrorBoundE2cFull.lean",
+  "base": "ErrorBoundE2cFull",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Predict.Stage2.ErrorBoundE2cFull",
+  "th": 10
+ },
+ {
+  "file": "ErrorBoundE2d.lean",
+  "base": "ErrorBoundE2d",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2d",
+  "th": 3
+ },
+ {
+  "file": "ErrorBoundE2f.lean",
+  "base": "ErrorBoundE2f",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2f",
+  "th": 3
+ },
+ {
+  "file": "ErrorBoundE3.lean",
+  "base": "ErrorBoundE3",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE3",
+  "th": 4
+ },
+ {
+  "file": "ErrorBoundE4.lean",
+  "base": "ErrorBoundE4",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE4",
+  "th": 4
+ },
+ {
+  "file": "ErrorBoundE4Full.lean",
+  "base": "ErrorBoundE4Full",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE4Full",
+  "th": 5
+ },
+ {
+  "file": "ErrorBoundE5.lean",
+  "base": "ErrorBoundE5",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE5",
+  "th": 3
+ },
+ {
+  "file": "ErrorBoundE6.lean",
+  "base": "ErrorBoundE6",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage0.ErrorBoundE6",
+  "th": 21
+ },
+ {
+  "file": "ErrorBoundE78.lean",
+  "base": "ErrorBoundE78",
+  "sub": "Bound",
+  "grp": "E",
+  "note": "误差界 E 系列",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE78",
+  "th": 5
+ },
+ {
+  "file": "ErrorCriterion.lean",
+  "base": "ErrorCriterion",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 19
+ },
+ {
+  "file": "ErrorCriterionImpliesBound.lean",
+  "base": "ErrorCriterionImpliesBound",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 32
+ },
+ {
+  "file": "ErrorCriterionUnified.lean",
+  "base": "ErrorCriterionUnified",
+  "sub": "Composition",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 38
+ },
+ {
+  "file": "ErrorDimUnified.lean",
+  "base": "ErrorDimUnified",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 8
+ },
+ {
+  "file": "ErrorGraph.lean",
+  "base": "ErrorGraph",
+  "sub": "Dimension",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 18
+ },
+ {
+  "file": "ErrorMagnitude.lean",
+  "base": "ErrorMagnitude",
+  "sub": "Dimension",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 29
+ },
+ {
+  "file": "ErrorQuadruple.lean",
+  "base": "ErrorQuadruple",
+  "sub": "Bound",
+  "grp": "",
+  "note": "lea: Bound",
+  "ns": "FateV2.Error.Stage2",
+  "th": 16
+ },
+ {
+  "file": "EstimateErrorBound.lean",
+  "base": "EstimateErrorBound",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "估计侧误差界",
+  "ns": "FateV2.Error",
+  "th": 10
+ },
+ {
+  "file": "EtaMaxFromData.lean",
+  "base": "EtaMaxFromData",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 4
+ },
+ {
+  "file": "FinCondIndepSymm.lean",
+  "base": "FinCondIndepSymm",
+  "sub": "Composition",
+  "grp": "",
+  "note": "自含；lead: Composition/顶层",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "FirstLayerBound.lean",
+  "base": "FirstLayerBound",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 20
+ },
+ {
+  "file": "FirstLayerCapstone.lean",
+  "base": "FirstLayerCapstone",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 23
+ },
+ {
+  "file": "FirstLayerExpectation.lean",
+  "base": "FirstLayerExpectation",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 9
+ },
+ {
+  "file": "FirstLayerExpected.lean",
+  "base": "FirstLayerExpected",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 10
+ },
+ {
+  "file": "FirstLayerExpectedFinal.lean",
+  "base": "FirstLayerExpectedFinal",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "FirstLayerExpectedFinalRedundant.lean",
+  "base": "FirstLayerExpectedFinalRedundant",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "FirstLayerExpectedGeneral.lean",
+  "base": "FirstLayerExpectedGeneral",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "FirstLayerUnified.lean",
+  "base": "FirstLayerUnified",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "note": "第一层误差界",
+  "ns": "FateV2.Error",
+  "th": 4
+ },
+ {
+  "file": "FitBoundary.lean",
+  "base": "FitBoundary",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 42
+ },
+ {
+  "file": "FitBoundaryLowerBound.lean",
+  "base": "FitBoundaryLowerBound",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 23
+ },
+ {
+  "file": "FitBoundaryLowerBoundConsumer.lean",
+  "base": "FitBoundaryLowerBoundConsumer",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 15
+ },
+ {
+  "file": "FitBoundaryN.lean",
+  "base": "FitBoundaryN",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 8
+ },
+ {
+  "file": "GaussMarkovScalar.lean",
+  "base": "GaussMarkovScalar",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.GaussMarkovScalar",
+  "th": 9
+ },
+ {
+  "file": "GaussMarkovScalarSymm.lean",
+  "base": "GaussMarkovScalarSymm",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "Gauss-Markov 对称",
+  "ns": "FateV2.Error.GaussMarkovScalarSymm",
+  "th": 5
+ },
+ {
+  "file": "GaussMarkovVector.lean",
+  "base": "GaussMarkovVector",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.GaussMarkovVector",
+  "th": 12
+ },
+ {
+  "file": "GridGeometry.lean",
+  "base": "GridGeometry",
+  "sub": "Geometry",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.GridGeometry",
+  "th": 6
+ },
+ {
+  "file": "H3LowerBound.lean",
+  "base": "H3LowerBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 12
+ },
+ {
+  "file": "H5AdjudicationK.lean",
+  "base": "H5AdjudicationK",
+  "sub": "Bound",
+  "grp": "",
+  "note": "lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "InfoCompleteness.lean",
+  "base": "InfoCompleteness",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 17
+ },
+ {
+  "file": "Layer1NoisyChain.lean",
+  "base": "Layer1NoisyChain",
+  "sub": "Bound",
+  "grp": "",
+  "note": "跨域 Loop，lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 20
+ },
+ {
+  "file": "LipschitzFromFinite.lean",
+  "base": "LipschitzFromFinite",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 3
+ },
+ {
+  "file": "LipschitzTransfer.lean",
+  "base": "LipschitzTransfer",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.LipschitzTransfer",
+  "th": 8
+ },
+ {
+  "file": "LoopBound.lean",
+  "base": "LoopBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "跨域 Rules，lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 6
+ },
+ {
+  "file": "LoopBoundReal.lean",
+  "base": "LoopBoundReal",
+  "sub": "Bound",
+  "grp": "",
+  "note": "跨域 Loop，lead: Bound",
+  "ns": "FateV2.Error.MainLoop",
+  "th": 19
+ },
+ {
+  "file": "Loss.lean",
+  "base": "Loss",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 4
+ },
+ {
+  "file": "MainLoopSupportBridge.lean",
+  "base": "MainLoopSupportBridge",
+  "sub": "Composition",
+  "grp": "",
+  "note": "跨域 Loop 桥接，lead: Composition",
+  "ns": "FateV2.Error",
+  "th": 11
+ },
+ {
+  "file": "MonoConvReal.lean",
+  "base": "MonoConvReal",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.MonoConvReal",
+  "th": 3
+ },
+ {
+  "file": "NoiseIdentifiability.lean",
+  "base": "NoiseIdentifiability",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "噪声可辨识",
+  "ns": "FateV2.Error",
+  "th": 7
+ },
+ {
+  "file": "ObsErrorRandom.lean",
+  "base": "ObsErrorRandom",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "估计",
+  "ns": "FateV2.Error",
+  "th": 4
+ },
+ {
+  "file": "ObsEstSharp.lean",
+  "base": "ObsEstSharp",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "估计",
+  "ns": "FateV2.Error",
+  "th": 7
+ },
+ {
+  "file": "ObsEstimationStrongG4Link.lean",
+  "base": "ObsEstimationStrongG4Link",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "估计",
+  "ns": "FateV2.Error",
+  "th": 1
+ },
+ {
+  "file": "ObsEstimationWeakConsumer.lean",
+  "base": "ObsEstimationWeakConsumer",
+  "sub": "Estimation",
+  "grp": "",
+  "note": "估计",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "OptimalFit.lean",
+  "base": "OptimalFit",
+  "sub": "Basic",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.Core",
+  "th": 10
+ },
+ {
+  "file": "OptimalityGapTheory.lean",
+  "base": "OptimalityGapTheory",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 12
+ },
+ {
+  "file": "OptimalityPattern.lean",
+  "base": "OptimalityPattern",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 19
+ },
+ {
+  "file": "OptimalityThirdInstance.lean",
+  "base": "OptimalityThirdInstance",
+  "sub": "Bound",
+  "grp": "",
+  "note": "跨域 Predict，lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 15
+ },
+ {
+  "file": "PipelineLipschitz.lean",
+  "base": "PipelineLipschitz",
+  "sub": "Bound",
+  "grp": "",
+  "note": "lead: Bound",
+  "ns": "FateV2.Error",
+  "th": 8
+ },
+ {
+  "file": "R44SigmaAssembly.lean",
+  "base": "R44SigmaAssembly",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "σ 组合装配",
+  "ns": "FateV2.Error.R44SigmaAssembly",
+  "th": 6
+ },
+ {
+  "file": "Resolution.lean",
+  "base": "Resolution",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "ScoreBound.lean",
+  "base": "ScoreBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 1
+ },
+ {
+  "file": "ScoreK.lean",
+  "base": "ScoreK",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 5
+ },
+ {
+  "file": "ShellEscrow.lean",
+  "base": "ShellEscrow",
+  "sub": "Composition",
+  "grp": "",
+  "note": "预算托管组合，lead: Composition",
+  "ns": "FateV2.Error.Stage2.Escrow",
+  "th": 9
+ },
+ {
+  "file": "SigmaDataDependence.lean",
+  "base": "SigmaDataDependence",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 6
+ },
+ {
+  "file": "SigmaEstimation.lean",
+  "base": "SigmaEstimation",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SigmaEstimation",
+  "th": 13
+ },
+ {
+  "file": "SigmaFeasible.lean",
+  "base": "SigmaFeasible",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SigmaFeasible",
+  "th": 8
+ },
+ {
+  "file": "SigmaFromAIC.lean",
+  "base": "SigmaFromAIC",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 26
+ },
+ {
+  "file": "SigmaFromDomain.lean",
+  "base": "SigmaFromDomain",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "SigmaFromInfoGain.lean",
+  "base": "SigmaFromInfoGain",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SigmaFromInfoGain",
+  "th": 13
+ },
+ {
+  "file": "SigmaGammaFromData.lean",
+  "base": "SigmaGammaFromData",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 12
+ },
+ {
+  "file": "SigmaLandscape.lean",
+  "base": "SigmaLandscape",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SigmaLandscape",
+  "th": 27
+ },
+ {
+  "file": "SigmaProvider.lean",
+  "base": "SigmaProvider",
+  "sub": "Identifiability",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 1
+ },
+ {
+  "file": "SigmaToVerdict.lean",
+  "base": "SigmaToVerdict",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SigmaToVerdict",
+  "th": 20
+ },
+ {
+  "file": "SigmaUnified.lean",
+  "base": "SigmaUnified",
+  "sub": "Sigma",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "SteadyErrEstimate.lean",
+  "base": "SteadyErrEstimate",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.SteadyErrEstimate",
+  "th": 14
+ },
+ {
+  "file": "SupportBound.lean",
+  "base": "SupportBound",
+  "sub": "Bound",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 13
+ },
+ {
+  "file": "TightCells.lean",
+  "base": "TightCells",
+  "sub": "Geometry",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error.TightCells",
+  "th": 14
+ },
+ {
+  "file": "UnattainedInfeasible.lean",
+  "base": "UnattainedInfeasible",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.Error",
+  "th": 1
+ },
+ {
+  "file": "VerdictFull.lean",
+  "base": "VerdictFull",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 41
+ },
+ {
+  "file": "VerdictGeneral.lean",
+  "base": "VerdictGeneral",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 38
+ },
+ {
+  "file": "VerdictTheory.lean",
+  "base": "VerdictTheory",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 33
+ },
+ {
+  "file": "VerdictUniversal.lean",
+  "base": "VerdictUniversal",
+  "sub": "Boundary",
+  "grp": "",
+  "note": "v3 实际归类",
+  "ns": "FateV2.ErrorN",
+  "th": 69
+ }
+]

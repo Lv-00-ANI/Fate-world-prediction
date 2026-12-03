@@ -1,0 +1,339 @@
+{
+ "ext_edges_by_domain": {
+  "Core": 1,
+  "Demo": 3,
+  "GroupA.lean": 65,
+  "GroupD.lean": 1,
+  "Integration": 42,
+  "Loop": 36,
+  "Modeling": 2,
+  "Predict": 12
+ },
+ "ext_distinct_importers": 73,
+ "ext_edge_total": 162,
+ "intra_error_edges": 142,
+ "error_modules_ext_ref": {
+  "Error/VerdictGeneral.lean": [
+   "Core/VerdictAlgebra.lean",
+   "GroupA.lean"
+  ],
+  "Error/FitBoundaryN.lean": [
+   "Demo/EdgeCases.lean",
+   "GroupA.lean",
+   "Loop/Convergence.lean",
+   "Modeling/Construction.lean",
+   "Predict/Correctness.lean"
+  ],
+  "Error/FitBoundary.lean": [
+   "Demo/ExecutableErrorLoop.lean",
+   "GroupA.lean",
+   "Loop/EndToEndSigma.lean",
+   "Loop/WorldModelCompleteV2.lean",
+   "Loop/WorldModelCompleteV2NonDeg.lean"
+  ],
+  "Error/Loss.lean": [
+   "Demo/SyntheticRun.lean",
+   "GroupA.lean",
+   "Loop/Residual.lean"
+  ],
+  "Error/AcceptsGeneral.lean": [
+   "GroupA.lean",
+   "Integration/CondMassAcceptsCapstone.lean"
+  ],
+  "Error/AICDataPath.lean": [
+   "GroupA.lean",
+   "Integration/BVTradeoffDoWorldCapstone.lean"
+  ],
+  "Error/AttrAcceptable.lean": [
+   "GroupA.lean"
+  ],
+  "Error/AudUnivLayer2.lean": [
+   "GroupA.lean",
+   "Integration/PointwiseUnivCapstone.lean"
+  ],
+  "Error/BridgeNW.lean": [
+   "GroupA.lean"
+  ],
+  "Error/ChainBudgetBound.lean": [
+   "GroupA.lean",
+   "Integration/RulesErrorBatch1.lean",
+   "Loop/CapstoneDriftFromObs.lean"
+  ],
+  "Error/ChainErrorBudget.lean": [
+   "GroupA.lean",
+   "Predict/CondMassTower.lean"
+  ],
+  "Error/ChainErrorBudgetGrounded.lean": [
+   "GroupA.lean",
+   "Integration/ChainBudgetGroundedCapstone.lean",
+   "Loop/WorldModelSynthesis.lean"
+  ],
+  "Error/Decomposition.lean": [
+   "GroupA.lean",
+   "Integration/DecompositionCapstone.lean"
+  ],
+  "Error/Dimensions.lean": [
+   "GroupA.lean",
+   "Integration/DimensionsDomainCapstone.lean"
+  ],
+  "Error/EndToEndError.lean": [
+   "GroupA.lean",
+   "Loop/EndToEnd.lean"
+  ],
+  "Error/ErrBandLink.lean": [
+   "GroupA.lean",
+   "Integration/ErrorBatch1.lean"
+  ],
+  "Error/ErrBandLinkConsumer.lean": [
+   "GroupA.lean",
+   "Integration/BandLinkAxiomCapstone.lean"
+  ],
+  "Error/ErrDefinitions.lean": [
+   "GroupA.lean",
+   "Integration/ErrDefClosureCapstone.lean"
+  ],
+  "Error/ErrorBand.lean": [
+   "GroupA.lean"
+  ],
+  "Error/ErrorBound.lean": [
+   "GroupA.lean",
+   "Integration/ErrorBatch1.lean"
+  ],
+  "Error/ErrorBoundChain.lean": [
+   "GroupA.lean"
+  ],
+  "Error/ErrorBoundChainConsumer.lean": [
+   "GroupA.lean",
+   "Integration/CLMGcViewBoundCapstone.lean"
+  ],
+  "Error/ErrorCriterion.lean": [
+   "GroupA.lean",
+   "Integration/ErrorCriterionCapstone.lean",
+   "Loop/EndToEndSigma.lean",
+   "Modeling/Construction.lean"
+  ],
+  "Error/ErrorCriterionImpliesBound.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean"
+  ],
+  "Error/ErrorCriterionUnified.lean": [
+   "GroupA.lean",
+   "Integration/ErrorCriterionUnifiedCapstone.lean",
+   "Loop/EndToEndSigmaGeneral.lean"
+  ],
+  "Error/ErrorDimUnified.lean": [
+   "GroupA.lean"
+  ],
+  "Error/ErrorGraph.lean": [
+   "GroupA.lean",
+   "Integration/SepGateCapstone.lean"
+  ],
+  "Error/ErrorMagnitude.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelSynthesis.lean"
+  ],
+  "Error/ErrProfile.lean": [
+   "GroupA.lean",
+   "Integration/DocumentationRegistry.lean"
+  ],
+  "Error/ErrProfileFromData.lean": [
+   "GroupA.lean",
+   "Integration/ErrProfileCellsCapstone.lean"
+  ],
+  "Error/ErrProfileN.lean": [
+   "GroupA.lean"
+  ],
+  "Error/EtaMaxFromData.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean"
+  ],
+  "Error/FitBoundaryLowerBound.lean": [
+   "GroupA.lean"
+  ],
+  "Error/FitBoundaryLowerBoundConsumer.lean": [
+   "GroupA.lean",
+   "Integration/FitBoundaryAlphaCapstone.lean"
+  ],
+  "Error/GaussMarkovScalar.lean": [
+   "GroupA.lean",
+   "Loop/SharedThetaChain.lean"
+  ],
+  "Error/GaussMarkovVector.lean": [
+   "GroupA.lean",
+   "Integration/ShellGaussCapstone.lean"
+  ],
+  "Error/GridGeometry.lean": [
+   "GroupA.lean",
+   "Integration/PlumbingLayerCapstone.lean"
+  ],
+  "Error/InfoCompleteness.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelSynthesis.lean"
+  ],
+  "Error/LipschitzFromFinite.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean"
+  ],
+  "Error/LipschitzTransfer.lean": [
+   "GroupA.lean",
+   "Integration/LipschitzClosureCapstone.lean"
+  ],
+  "Error/MainLoopSupportBridge.lean": [
+   "GroupA.lean",
+   "Integration/SupportInvarianceCapstone.lean"
+  ],
+  "Error/MonoConvReal.lean": [
+   "GroupA.lean",
+   "GroupD.lean",
+   "Integration/MonoBackdoorCapstone.lean"
+  ],
+  "Error/OptimalFit.lean": [
+   "GroupA.lean",
+   "Integration/FormalContextOptimalCapstone.lean"
+  ],
+  "Error/OptimalityGapTheory.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelSynthesis.lean"
+  ],
+  "Error/OptimalityPattern.lean": [
+   "GroupA.lean"
+  ],
+  "Error/Resolution.lean": [
+   "GroupA.lean",
+   "Integration/FiveModulesCapstone.lean"
+  ],
+  "Error/ScoreBound.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean"
+  ],
+  "Error/ScoreK.lean": [
+   "GroupA.lean",
+   "Integration/ScoreKBatch1.lean"
+  ],
+  "Error/SigmaDataDependence.lean": [
+   "GroupA.lean",
+   "Integration/LoopSigmaDissolveCapstone.lean"
+  ],
+  "Error/SigmaEstimation.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelAssembly.lean",
+   "Loop/WorldModelCapstone.lean",
+   "Loop/WorldModelCapstoneConsumer.lean",
+   "Loop/WorldModelMainTheorem.lean"
+  ],
+  "Error/SigmaFeasible.lean": [
+   "GroupA.lean",
+   "Integration/SigmaFeasibleBridgeCapstone.lean"
+  ],
+  "Error/SigmaFromAIC.lean": [
+   "GroupA.lean",
+   "Integration/SigmaFromAICCapstone.lean"
+  ],
+  "Error/SigmaFromDomain.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean",
+   "Loop/WorldModelCompleteV2.lean",
+   "Loop/WorldModelCompleteV2NonDeg.lean",
+   "Loop/WorldModelCompleteV2W.lean"
+  ],
+  "Error/SigmaFromInfoGain.lean": [
+   "GroupA.lean"
+  ],
+  "Error/SigmaGammaFromData.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean"
+  ],
+  "Error/SigmaLandscape.lean": [
+   "GroupA.lean",
+   "Integration/SigmaLandscapeCapstone.lean",
+   "Loop/WorldModelSynthesis.lean"
+  ],
+  "Error/SigmaProvider.lean": [
+   "GroupA.lean",
+   "Integration/NineModulesCapstone.lean"
+  ],
+  "Error/SigmaToVerdict.lean": [
+   "GroupA.lean",
+   "Integration/SigmaToVerdictCapstone.lean"
+  ],
+  "Error/SigmaUnified.lean": [
+   "GroupA.lean",
+   "Integration/SigmaTopoCapstone.lean"
+  ],
+  "Error/SteadyErrEstimate.lean": [
+   "GroupA.lean",
+   "Loop/WorldModelCapstone.lean",
+   "Loop/WorldModelCapstoneConsumer.lean",
+   "Loop/WorldModelMainTheorem.lean"
+  ],
+  "Error/SupportBound.lean": [
+   "GroupA.lean"
+  ],
+  "Error/TightCells.lean": [
+   "GroupA.lean",
+   "Integration/ErrProfileCellsCapstone.lean"
+  ],
+  "Error/VerdictFull.lean": [
+   "GroupA.lean",
+   "Loop/OptimalStop.lean"
+  ],
+  "Error/VerdictTheory.lean": [
+   "GroupA.lean",
+   "Integration/ErrorBatch1.lean"
+  ],
+  "Error/VerdictUniversal.lean": [
+   "GroupA.lean",
+   "Integration/DocumentationRegistry.lean"
+  ],
+  "Error/CfNecessity.lean": [
+   "Integration/CfNecessityCapstone.lean",
+   "Predict/CfPartialIdent.lean",
+   "Predict/CfPartialIdentConsumer.lean"
+  ],
+  "Error/FirstLayerBound.lean": [
+   "Integration/FirstLayerBoundCapstone.lean"
+  ],
+  "Error/ErrorBoundE4.lean": [
+   "Integration/FiveModules2Capstone.lean"
+  ],
+  "Error/FirstLayerExpectedFinal.lean": [
+   "Integration/FiveModules2Capstone.lean"
+  ],
+  "Error/Layer1NoisyChain.lean": [
+   "Integration/Layer1FourOpsCapstone.lean",
+   "Predict/Layer1NoisyExpected.lean"
+  ],
+  "Error/LoopBound.lean": [
+   "Integration/LoopSigmaDissolveCapstone.lean",
+   "Predict/QuotientCardinality.lean"
+  ],
+  "Error/PipelineLipschitz.lean": [
+   "Loop/CapstoneLipschitzLink.lean"
+  ],
+  "Error/FirstLayerCapstone.lean": [
+   "Loop/MainChainConsumer.lean"
+  ],
+  "Error/OptimalityThirdInstance.lean": [
+   "Loop/MainChainConsumer.lean"
+  ],
+  "Error/LoopBoundReal.lean": [
+   "Loop/MarginSizeIrrelevant.lean"
+  ],
+  "Error/ContinuousEvalQ.lean": [
+   "Predict/ContinuousEvalQBridge.lean"
+  ],
+  "Error/ErrorBoundE2.lean": [
+   "Predict/ErrorBoundE2c.lean",
+   "Predict/ErrorBoundE2e.lean"
+  ],
+  "Error/ErrorBoundE2b.lean": [
+   "Predict/ErrorBoundE2c.lean"
+  ],
+  "Error/ErrorBoundE3.lean": [
+   "Predict/ErrorBoundE3Full.lean"
+  ],
+  "Error/ErrorBoundE5.lean": [
+   "Predict/ErrorBoundE5Full.lean"
+  ]
+ }
+}

@@ -1,0 +1,1132 @@
+[
+ {
+  "rel": "Basic/Basic.lean",
+  "area": "Basic",
+  "dom": "Modeling",
+  "target": "Modeling/",
+  "status": "追加(非Error域)",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Modeling",
+  "thm": 0
+ },
+ {
+  "rel": "Basic/CoreBasics.lean",
+  "area": "Basic",
+  "dom": "Modeling",
+  "target": "Modeling/",
+  "status": "追加(非Error域)",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Modeling",
+  "thm": 0
+ },
+ {
+  "rel": "Basic/OptimalFit.lean",
+  "area": "Basic",
+  "dom": "Error",
+  "target": "Error/Basic/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 10
+ },
+ {
+  "rel": "Bound/BridgeNW.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 35
+ },
+ {
+  "rel": "Bound/ChainBudgetBound.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ChainBudgetBound",
+  "ns": "FateV2.Error.ChainBudgetBound",
+  "thm": 25
+ },
+ {
+  "rel": "Bound/ChainErrorBudget.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ChainErrorBudget.ChainBudget",
+  "ns": "FateV2.Error.ChainErrorBudget.ChainBudget",
+  "thm": 19
+ },
+ {
+  "rel": "Bound/ChainErrorBudgetGrounded.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ChainErrorBudgetGrounded",
+  "ns": "FateV2.Error.ChainErrorBudgetGrounded",
+  "thm": 24
+ },
+ {
+  "rel": "Bound/ErrorBound.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.R250ErrorBound",
+  "ns": "FateV2.Error.R250ErrorBound",
+  "thm": 32
+ },
+ {
+  "rel": "Bound/ErrorBoundChain.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorBoundChain",
+  "ns": "FateV2.Error.ErrorBoundChain",
+  "thm": 31
+ },
+ {
+  "rel": "Bound/ErrorBoundChainConsumer.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorBoundChainConsumer",
+  "ns": "FateV2.Error.ErrorBoundChainConsumer",
+  "thm": 5
+ },
+ {
+  "rel": "Bound/FitBoundaryN.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 8
+ },
+ {
+  "rel": "Bound/LipschitzFromFinite.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.LipschitzFromFinite",
+  "ns": "FateV2.Error.LipschitzFromFinite",
+  "thm": 3
+ },
+ {
+  "rel": "Bound/LipschitzTransfer.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.LipschitzTransfer",
+  "ns": "FateV2.Error.LipschitzTransfer",
+  "thm": 15
+ },
+ {
+  "rel": "Bound/LipschitzTransferGap.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Bound/",
+  "status": "新增",
+  "v3ns": "ProperFit.LipschitzTransfer",
+  "ns": "FateV2.Error.LipschitzTransfer",
+  "thm": 9
+ },
+ {
+  "rel": "Bound/LipschitzTransferSup.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Bound/",
+  "status": "新增",
+  "v3ns": "ProperFit.LipschitzTransferSup",
+  "ns": "FateV2.Error.LipschitzTransferSup",
+  "thm": 16
+ },
+ {
+  "rel": "Bound/Loss.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 4
+ },
+ {
+  "rel": "Bound/MonoConvReal.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.MonoConvReal",
+  "ns": "FateV2.Error.MonoConvReal",
+  "thm": 3
+ },
+ {
+  "rel": "Bound/MultiClass.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Bound/",
+  "status": "新增",
+  "v3ns": "ProperFit.R250MultiClass",
+  "ns": "FateV2.Error.R250MultiClass",
+  "thm": 27
+ },
+ {
+  "rel": "Bound/OptimalityGapTheory.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.OptimalityGapTheory",
+  "ns": "FateV2.Error.OptimalityGapTheory",
+  "thm": 13
+ },
+ {
+  "rel": "Bound/OptimalityPattern.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.GaussMarkovInstance",
+  "ns": "FateV2.Error.GaussMarkovInstance",
+  "thm": 19
+ },
+ {
+  "rel": "Bound/Resolution.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Error",
+  "thm": 0
+ },
+ {
+  "rel": "Bound/ResolutionBudget.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Bound/",
+  "status": "新增",
+  "v3ns": "ProperFit.ResolutionBudget",
+  "ns": "FateV2.Error.ResolutionBudget",
+  "thm": 6
+ },
+ {
+  "rel": "Bound/ScoreBound.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ScoreBound",
+  "ns": "FateV2.Error.ScoreBound",
+  "thm": 1
+ },
+ {
+  "rel": "Bound/ScoreK.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ScoreK",
+  "ns": "FateV2.Error.ScoreK",
+  "thm": 5
+ },
+ {
+  "rel": "Bound/SteadyErrEstimate.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SteadyErrEstimate",
+  "ns": "FateV2.Error.SteadyErrEstimate",
+  "thm": 14
+ },
+ {
+  "rel": "Bound/SupportBound.lean",
+  "area": "Bound",
+  "dom": "Error",
+  "target": "Error/Bound/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.R_SupportBound.SuppProfile",
+  "ns": "FateV2.Error.R_SupportBound.SuppProfile",
+  "thm": 13
+ },
+ {
+  "rel": "Boundary/BoundaryStrictBoth.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 9
+ },
+ {
+  "rel": "Boundary/CarrierBridge.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 25
+ },
+ {
+  "rel": "Boundary/ConstraintMonotone.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 1
+ },
+ {
+  "rel": "Boundary/Decidability.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Decidability",
+  "ns": "FateV2.Error.Decidability",
+  "thm": 22
+ },
+ {
+  "rel": "Boundary/Decomposition.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Decomposition",
+  "ns": "FateV2.Error.Decomposition",
+  "thm": 13
+ },
+ {
+  "rel": "Boundary/FitBoundary.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Core.ErrProfileWeak",
+  "ns": "FateV2.Error.Core.ErrProfileWeak",
+  "thm": 42
+ },
+ {
+  "rel": "Boundary/FitBoundaryLowerBound.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.FitBoundaryLowerBound",
+  "ns": "FateV2.Error.FitBoundaryLowerBound",
+  "thm": 23
+ },
+ {
+  "rel": "Boundary/FitBoundaryLowerBoundConsumer.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.FitBoundaryLowerBoundConsumer",
+  "ns": "FateV2.Error.FitBoundaryLowerBoundConsumer",
+  "thm": 15
+ },
+ {
+  "rel": "Boundary/InfoCompleteness.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.InfoCompleteness",
+  "ns": "FateV2.Error.InfoCompleteness",
+  "thm": 17
+ },
+ {
+  "rel": "Boundary/ProfileDetermined.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 2
+ },
+ {
+  "rel": "Boundary/ScaleTheory.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 37
+ },
+ {
+  "rel": "Boundary/ScaleTheoryImage.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 10
+ },
+ {
+  "rel": "Boundary/Spectrum.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Spectrum",
+  "ns": "FateV2.Error.Spectrum",
+  "thm": 47
+ },
+ {
+  "rel": "Boundary/Stability.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.Core",
+  "ns": "FateV2.Error.Core",
+  "thm": 33
+ },
+ {
+  "rel": "Boundary/UnattainedInfeasible.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Error",
+  "thm": 1
+ },
+ {
+  "rel": "Boundary/UniversalBoundary.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Boundary/",
+  "status": "新增",
+  "v3ns": "ProperFit.UniversalBoundary",
+  "ns": "FateV2.Error.UniversalBoundary",
+  "thm": 2
+ },
+ {
+  "rel": "Boundary/VerdictFull.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 41
+ },
+ {
+  "rel": "Boundary/VerdictGeneral.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 38
+ },
+ {
+  "rel": "Boundary/VerdictTheory.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 33
+ },
+ {
+  "rel": "Boundary/VerdictUniversal.lean",
+  "area": "Boundary",
+  "dom": "Error",
+  "target": "Error/Boundary/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN",
+  "ns": "FateV2.ErrorN",
+  "thm": 69
+ },
+ {
+  "rel": "Composition/AcceptsGeneral.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 24
+ },
+ {
+  "rel": "Composition/AttrAcceptable.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.AttrAcceptable",
+  "ns": "FateV2.Error.AttrAcceptable",
+  "thm": 17
+ },
+ {
+  "rel": "Composition/BandComposition.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 9
+ },
+ {
+  "rel": "Composition/BandCompositionGeneral.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 7
+ },
+ {
+  "rel": "Composition/BandCompositionIndexed.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 7
+ },
+ {
+  "rel": "Composition/BandMinimalHypotheses.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral.PP",
+  "ns": "FateV2.Error.AcceptsGeneral.PP",
+  "thm": 10
+ },
+ {
+  "rel": "Composition/BandScale.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 6
+ },
+ {
+  "rel": "Composition/BandToleranceSharp.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Composition/",
+  "status": "新增",
+  "v3ns": "ProperFit.AcceptsGeneral",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "thm": 5
+ },
+ {
+  "rel": "Composition/BoundWriteBack.lean",
+  "area": "Composition",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.BoundWriteBack",
+  "ns": "FateV2.Loop.BoundWriteBack",
+  "thm": 40
+ },
+ {
+  "rel": "Composition/EndToEnd.lean",
+  "area": "Composition",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.EndToEnd",
+  "ns": "FateV2.Loop.EndToEnd",
+  "thm": 15
+ },
+ {
+  "rel": "Composition/EndToEndBoundFixed.lean",
+  "area": "Composition",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.EndToEndBoundFixed",
+  "ns": "FateV2.Loop.EndToEndBoundFixed",
+  "thm": 26
+ },
+ {
+  "rel": "Composition/EndToEndError.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.EndToEndError",
+  "ns": "FateV2.Error.EndToEndError",
+  "thm": 13
+ },
+ {
+  "rel": "Composition/ErrBandLink.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrBandLink",
+  "ns": "FateV2.Error.ErrBandLink",
+  "thm": 27
+ },
+ {
+  "rel": "Composition/ErrBandLinkConsumer.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrBandLinkConsumer.R49",
+  "ns": "FateV2.Error.ErrBandLinkConsumer.R49",
+  "thm": 15
+ },
+ {
+  "rel": "Composition/ErrDefinitions.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.ErrDefinitions",
+  "ns": "FateV2.Error.ErrDefinitions",
+  "thm": 21
+ },
+ {
+  "rel": "Composition/ErrProfile.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error",
+  "ns": "FateV2.Error",
+  "thm": 0
+ },
+ {
+  "rel": "Composition/ErrProfileFromData.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrProfileFromData",
+  "ns": "FateV2.Error.ErrProfileFromData",
+  "thm": 14
+ },
+ {
+  "rel": "Composition/ErrProfileN.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN.ErrProfileN",
+  "ns": "FateV2.ErrorN.ErrProfileN",
+  "thm": 3
+ },
+ {
+  "rel": "Composition/ErrorBand.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorBand",
+  "ns": "FateV2.Error.ErrorBand",
+  "thm": 5
+ },
+ {
+  "rel": "Composition/ErrorCriterion.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorCriterion",
+  "ns": "FateV2.Error.ErrorCriterion",
+  "thm": 19
+ },
+ {
+  "rel": "Composition/ErrorCriterionImpliesBound.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorCriterionImpliesBound",
+  "ns": "FateV2.Error.ErrorCriterionImpliesBound",
+  "thm": 32
+ },
+ {
+  "rel": "Composition/ErrorCriterionUnified.lean",
+  "area": "Composition",
+  "dom": "Error",
+  "target": "Error/Composition/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorCriterionUnified",
+  "ns": "FateV2.Error.ErrorCriterionUnified",
+  "thm": 38
+ },
+ {
+  "rel": "Constructive.lean",
+  "area": "(root)",
+  "dom": "Error",
+  "target": "Error/",
+  "status": "新增",
+  "v3ns": "ProperFit.Constructive",
+  "ns": "FateV2.Error.Constructive",
+  "thm": 13
+ },
+ {
+  "rel": "Dimension/ErrorGraph.lean",
+  "area": "Dimension",
+  "dom": "Error",
+  "target": "Error/Dimension/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrGraph",
+  "ns": "FateV2.Error.ErrGraph",
+  "thm": 18
+ },
+ {
+  "rel": "Dimension/ErrorMagnitude.lean",
+  "area": "Dimension",
+  "dom": "Error",
+  "target": "Error/Dimension/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorMagnitude",
+  "ns": "FateV2.Error.ErrorMagnitude",
+  "thm": 33
+ },
+ {
+  "rel": "Estimation/GaussMarkovScalar.lean",
+  "area": "Estimation",
+  "dom": "Error",
+  "target": "Error/Estimation/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.GaussMarkovScalar",
+  "ns": "FateV2.Error.GaussMarkovScalar",
+  "thm": 9
+ },
+ {
+  "rel": "Estimation/GaussMarkovVector.lean",
+  "area": "Estimation",
+  "dom": "Error",
+  "target": "Error/Estimation/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.GaussMarkovVector",
+  "ns": "FateV2.Error.GaussMarkovVector",
+  "thm": 12
+ },
+ {
+  "rel": "Estimation/ObsEstimationStrong.lean",
+  "area": "Estimation",
+  "dom": "Modeling",
+  "target": "Modeling/",
+  "status": "追加(非Error域)",
+  "v3ns": "ProperFit.RA14Strong",
+  "ns": "FateV2.Modeling.RA14Strong",
+  "thm": 27
+ },
+ {
+  "rel": "Estimation/ObsEstimationWeak.lean",
+  "area": "Estimation",
+  "dom": "Modeling",
+  "target": "Modeling/",
+  "status": "追加(非Error域)",
+  "v3ns": "ProperFit.ObsEstimationWeak.ObsModel",
+  "ns": "FateV2.Modeling.ObsEstimationWeak.ObsModel",
+  "thm": 25
+ },
+ {
+  "rel": "Founding/Frame.lean",
+  "area": "Founding",
+  "dom": "Model",
+  "target": "Model/",
+  "status": "覆盖",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Model",
+  "thm": 15
+ },
+ {
+  "rel": "Founding/TrajGenDeterministic.lean",
+  "area": "Founding",
+  "dom": "Model",
+  "target": "Model/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.TrajGenDeterministic",
+  "ns": "FateV2.Model.TrajGenDeterministic",
+  "thm": 14
+ },
+ {
+  "rel": "Founding/WiringConvergence.lean",
+  "area": "Founding",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.WiringConvergence",
+  "ns": "FateV2.Loop.WiringConvergence",
+  "thm": 17
+ },
+ {
+  "rel": "Founding/WorldModel.lean",
+  "area": "Founding",
+  "dom": "Predict",
+  "target": "Predict/",
+  "status": "覆盖",
+  "v3ns": "ProperFit",
+  "ns": "FateV2.Predict",
+  "thm": 6
+ },
+ {
+  "rel": "Founding/WorldScenario.lean",
+  "area": "Founding",
+  "dom": "Predict",
+  "target": "Predict/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.WorldScenario",
+  "ns": "FateV2.Predict.WorldScenario",
+  "thm": 3
+ },
+ {
+  "rel": "Geometry/FCA.lean",
+  "area": "Geometry",
+  "dom": "Rules",
+  "target": "Rules/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.FormalCtx",
+  "ns": "FateV2.Rules.FormalCtx",
+  "thm": 14
+ },
+ {
+  "rel": "Geometry/FormalContext.lean",
+  "area": "Geometry",
+  "dom": "Rules",
+  "target": "Rules/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.FormalContext",
+  "ns": "FateV2.Rules.FormalContext",
+  "thm": 11
+ },
+ {
+  "rel": "Geometry/GridGeometry.lean",
+  "area": "Geometry",
+  "dom": "Rules",
+  "target": "Rules/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.GridGeometry",
+  "ns": "FateV2.Rules.GridGeometry",
+  "thm": 6
+ },
+ {
+  "rel": "Geometry/TightCells.lean",
+  "area": "Geometry",
+  "dom": "Rules",
+  "target": "Rules/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.TightCells",
+  "ns": "FateV2.Rules.TightCells",
+  "thm": 14
+ },
+ {
+  "rel": "Identifiability/Dimensions.lean",
+  "area": "Identifiability",
+  "dom": "Error",
+  "target": "Error/Identifiability/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Dimensions.Dim",
+  "ns": "FateV2.Error.Dimensions.Dim",
+  "thm": 9
+ },
+ {
+  "rel": "Identifiability/ErrorDimUnified.lean",
+  "area": "Identifiability",
+  "dom": "Error",
+  "target": "Error/Identifiability/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorDimUnified",
+  "ns": "FateV2.Error.ErrorDimUnified",
+  "thm": 8
+ },
+ {
+  "rel": "Identifiability/SigmaDataDependence.lean",
+  "area": "Identifiability",
+  "dom": "Error",
+  "target": "Error/Identifiability/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaDataDependence",
+  "ns": "FateV2.Error.SigmaDataDependence",
+  "thm": 6
+ },
+ {
+  "rel": "Identifiability/SigmaFeasible.lean",
+  "area": "Identifiability",
+  "dom": "Error",
+  "target": "Error/Identifiability/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaFeasible",
+  "ns": "FateV2.Error.SigmaFeasible",
+  "thm": 8
+ },
+ {
+  "rel": "Identifiability/SigmaProvider.lean",
+  "area": "Identifiability",
+  "dom": "Error",
+  "target": "Error/Identifiability/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaDataDependence",
+  "ns": "FateV2.Error.SigmaDataDependence",
+  "thm": 1
+ },
+ {
+  "rel": "Loop/ClosedLoopNoisy.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ClosedLoopNoisy",
+  "ns": "FateV2.Loop.ClosedLoopNoisy",
+  "thm": 26
+ },
+ {
+  "rel": "Loop/Convergence.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.Convergence",
+  "ns": "FateV2.Loop.Convergence",
+  "thm": 34
+ },
+ {
+  "rel": "Loop/ConvergenceOptimal.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.ConvergenceOptimal",
+  "ns": "FateV2.Loop.ConvergenceOptimal",
+  "thm": 13
+ },
+ {
+  "rel": "Loop/MainLoop.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.MainLoop",
+  "ns": "FateV2.Loop.MainLoop",
+  "thm": 25
+ },
+ {
+  "rel": "Loop/MainLoopSupportBridge.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.MainLoopSupport",
+  "ns": "FateV2.Loop.MainLoopSupport",
+  "thm": 11
+ },
+ {
+  "rel": "Loop/OptimalEta.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.OptimalEta",
+  "ns": "FateV2.Loop.OptimalEta",
+  "thm": 24
+ },
+ {
+  "rel": "Loop/OptimalStop.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.OptimalStop",
+  "ns": "FateV2.Loop.OptimalStop",
+  "thm": 28
+ },
+ {
+  "rel": "Loop/OptimalityChain.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.OptimalityChain",
+  "ns": "FateV2.Loop.OptimalityChain",
+  "thm": 13
+ },
+ {
+  "rel": "Loop/Residual.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop",
+  "ns": "FateV2.Loop",
+  "thm": 3
+ },
+ {
+  "rel": "Loop/ResidualLoop.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ResidualLoop",
+  "ns": "FateV2.Loop.ResidualLoop",
+  "thm": 21
+ },
+ {
+  "rel": "Loop/TauParametric.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop.TauParametric",
+  "ns": "FateV2.Loop.TauParametric",
+  "thm": 5
+ },
+ {
+  "rel": "Loop/WriteBack.lean",
+  "area": "Loop",
+  "dom": "Loop",
+  "target": "Loop/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Loop",
+  "ns": "FateV2.Loop",
+  "thm": 6
+ },
+ {
+  "rel": "Sigma/AICDataPath.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.ErrorN.BVTradeoff",
+  "ns": "FateV2.ErrorN.BVTradeoff",
+  "thm": 18
+ },
+ {
+  "rel": "Sigma/EtaMaxFromData.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.EtaMaxFromData",
+  "ns": "FateV2.Error.EtaMaxFromData",
+  "thm": 4
+ },
+ {
+  "rel": "Sigma/SigmaEstimation.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaEstimation",
+  "ns": "FateV2.Error.SigmaEstimation",
+  "thm": 13
+ },
+ {
+  "rel": "Sigma/SigmaFromAIC.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.SigmaFromAIC",
+  "ns": "FateV2.Error.SigmaFromAIC",
+  "thm": 26
+ },
+ {
+  "rel": "Sigma/SigmaFromDomain.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaFromDomain.SigmaSource",
+  "ns": "FateV2.Error.SigmaFromDomain.SigmaSource",
+  "thm": 13
+ },
+ {
+  "rel": "Sigma/SigmaFromInfoGain.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaFromInfoGain",
+  "ns": "FateV2.Error.SigmaFromInfoGain",
+  "thm": 13
+ },
+ {
+  "rel": "Sigma/SigmaFromSequence.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Sigma/",
+  "status": "新增",
+  "v3ns": "ProperFit.SigmaFromSequence",
+  "ns": "FateV2.Error.SigmaFromSequence",
+  "thm": 11
+ },
+ {
+  "rel": "Sigma/SigmaGammaFromData.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaGammaFromData",
+  "ns": "FateV2.Error.SigmaGammaFromData",
+  "thm": 18
+ },
+ {
+  "rel": "Sigma/SigmaLandscape.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaLandscape",
+  "ns": "FateV2.Error.SigmaLandscape",
+  "thm": 27
+ },
+ {
+  "rel": "Sigma/SigmaNotEndpointDetermined.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Sigma/",
+  "status": "新增",
+  "v3ns": "ProperFit.SigmaFromSequence",
+  "ns": "FateV2.Error.SigmaFromSequence",
+  "thm": 8
+ },
+ {
+  "rel": "Sigma/SigmaToVerdict.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.SigmaToVerdict",
+  "ns": "FateV2.Error.SigmaToVerdict",
+  "thm": 20
+ },
+ {
+  "rel": "Sigma/SigmaUnified.lean",
+  "area": "Sigma",
+  "dom": "Error",
+  "target": "Error/Sigma/",
+  "status": "覆盖",
+  "v3ns": "ProperFit.Error.SigmaUnified",
+  "ns": "FateV2.Error.SigmaUnified",
+  "thm": 7
+ }
+]

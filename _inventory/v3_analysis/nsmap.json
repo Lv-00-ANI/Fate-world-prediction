@@ -1,0 +1,441 @@
+{
+ "ProperFit": {
+  "FateV2.Modeling": [
+   "Modeling"
+  ],
+  "FateV2.Error": [
+   "Error"
+  ],
+  "FateV2.Model": [
+   "Model"
+  ],
+  "FateV2.Predict": [
+   "Predict"
+  ]
+ },
+ "ProperFit.Core": {
+  "FateV2.Error.Core": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorN": {
+  "FateV2.ErrorN": [
+   "Error"
+  ]
+ },
+ "ProperFit.ChainBudgetBound": {
+  "FateV2.Error.ChainBudgetBound": [
+   "Error"
+  ]
+ },
+ "ProperFit.ChainErrorBudget.ChainBudget": {
+  "FateV2.Error.ChainErrorBudget.ChainBudget": [
+   "Error"
+  ]
+ },
+ "ProperFit.ChainErrorBudgetGrounded": {
+  "FateV2.Error.ChainErrorBudgetGrounded": [
+   "Error"
+  ]
+ },
+ "ProperFit.R250ErrorBound": {
+  "FateV2.Error.R250ErrorBound": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorBoundChain": {
+  "FateV2.Error.ErrorBoundChain": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorBoundChainConsumer": {
+  "FateV2.Error.ErrorBoundChainConsumer": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.LipschitzFromFinite": {
+  "FateV2.Error.LipschitzFromFinite": [
+   "Error"
+  ]
+ },
+ "ProperFit.LipschitzTransfer": {
+  "FateV2.Error.LipschitzTransfer": [
+   "Error"
+  ]
+ },
+ "ProperFit.LipschitzTransferSup": {
+  "FateV2.Error.LipschitzTransferSup": [
+   "Error"
+  ]
+ },
+ "ProperFit.MonoConvReal": {
+  "FateV2.Error.MonoConvReal": [
+   "Error"
+  ]
+ },
+ "ProperFit.R250MultiClass": {
+  "FateV2.Error.R250MultiClass": [
+   "Error"
+  ]
+ },
+ "ProperFit.OptimalityGapTheory": {
+  "FateV2.Error.OptimalityGapTheory": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.GaussMarkovInstance": {
+  "FateV2.Error.GaussMarkovInstance": [
+   "Error"
+  ]
+ },
+ "ProperFit.ResolutionBudget": {
+  "FateV2.Error.ResolutionBudget": [
+   "Error"
+  ]
+ },
+ "ProperFit.ScoreBound": {
+  "FateV2.Error.ScoreBound": [
+   "Error"
+  ]
+ },
+ "ProperFit.ScoreK": {
+  "FateV2.Error.ScoreK": [
+   "Error"
+  ]
+ },
+ "ProperFit.SteadyErrEstimate": {
+  "FateV2.Error.SteadyErrEstimate": [
+   "Error"
+  ]
+ },
+ "ProperFit.R_SupportBound.SuppProfile": {
+  "FateV2.Error.R_SupportBound.SuppProfile": [
+   "Error"
+  ]
+ },
+ "ProperFit.Decidability": {
+  "FateV2.Error.Decidability": [
+   "Error"
+  ]
+ },
+ "ProperFit.Decomposition": {
+  "FateV2.Error.Decomposition": [
+   "Error"
+  ]
+ },
+ "ProperFit.Core.ErrProfileWeak": {
+  "FateV2.Error.Core.ErrProfileWeak": [
+   "Error"
+  ]
+ },
+ "ProperFit.FitBoundaryLowerBound": {
+  "FateV2.Error.FitBoundaryLowerBound": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.FitBoundaryLowerBoundConsumer": {
+  "FateV2.Error.FitBoundaryLowerBoundConsumer": [
+   "Error"
+  ]
+ },
+ "ProperFit.InfoCompleteness": {
+  "FateV2.Error.InfoCompleteness": [
+   "Error"
+  ]
+ },
+ "ProperFit.Spectrum": {
+  "FateV2.Error.Spectrum": [
+   "Error"
+  ]
+ },
+ "ProperFit.UniversalBoundary": {
+  "FateV2.Error.UniversalBoundary": [
+   "Error"
+  ]
+ },
+ "ProperFit.AcceptsGeneral": {
+  "FateV2.Error.AcceptsGeneral": [
+   "Error"
+  ]
+ },
+ "ProperFit.AttrAcceptable": {
+  "FateV2.Error.AttrAcceptable": [
+   "Error"
+  ]
+ },
+ "ProperFit.AcceptsGeneral.PP": {
+  "FateV2.Error.AcceptsGeneral.PP": [
+   "Error"
+  ]
+ },
+ "ProperFit.BoundWriteBack": {
+  "FateV2.Loop.BoundWriteBack": [
+   "Loop"
+  ]
+ },
+ "ProperFit.EndToEnd": {
+  "FateV2.Loop.EndToEnd": [
+   "Loop"
+  ]
+ },
+ "ProperFit.EndToEndBoundFixed": {
+  "FateV2.Loop.EndToEndBoundFixed": [
+   "Loop"
+  ]
+ },
+ "ProperFit.EndToEndError": {
+  "FateV2.Error.EndToEndError": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrBandLink": {
+  "FateV2.Error.ErrBandLink": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrBandLinkConsumer.R49": {
+  "FateV2.Error.ErrBandLinkConsumer.R49": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.ErrDefinitions": {
+  "FateV2.Error.ErrDefinitions": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error": {
+  "FateV2.Error": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrProfileFromData": {
+  "FateV2.Error.ErrProfileFromData": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorN.ErrProfileN": {
+  "FateV2.ErrorN.ErrProfileN": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorBand": {
+  "FateV2.Error.ErrorBand": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorCriterion": {
+  "FateV2.Error.ErrorCriterion": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorCriterionImpliesBound": {
+  "FateV2.Error.ErrorCriterionImpliesBound": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorCriterionUnified": {
+  "FateV2.Error.ErrorCriterionUnified": [
+   "Error"
+  ]
+ },
+ "ProperFit.Constructive": {
+  "FateV2.Error.Constructive": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrGraph": {
+  "FateV2.Error.ErrGraph": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorMagnitude": {
+  "FateV2.Error.ErrorMagnitude": [
+   "Error"
+  ]
+ },
+ "ProperFit.GaussMarkovScalar": {
+  "FateV2.Error.GaussMarkovScalar": [
+   "Error"
+  ]
+ },
+ "ProperFit.GaussMarkovVector": {
+  "FateV2.Error.GaussMarkovVector": [
+   "Error"
+  ]
+ },
+ "ProperFit.RA14Strong": {
+  "FateV2.Modeling.RA14Strong": [
+   "Modeling"
+  ]
+ },
+ "ProperFit.ObsEstimationWeak.ObsModel": {
+  "FateV2.Modeling.ObsEstimationWeak.ObsModel": [
+   "Modeling"
+  ]
+ },
+ "ProperFit.TrajGenDeterministic": {
+  "FateV2.Model.TrajGenDeterministic": [
+   "Model"
+  ]
+ },
+ "ProperFit.WiringConvergence": {
+  "FateV2.Loop.WiringConvergence": [
+   "Loop"
+  ]
+ },
+ "ProperFit.WorldScenario": {
+  "FateV2.Predict.WorldScenario": [
+   "Predict"
+  ]
+ },
+ "ProperFit.FormalCtx": {
+  "FateV2.Rules.FormalCtx": [
+   "Rules"
+  ]
+ },
+ "ProperFit.FormalContext": {
+  "FateV2.Rules.FormalContext": [
+   "Rules"
+  ]
+ },
+ "ProperFit.GridGeometry": {
+  "FateV2.Rules.GridGeometry": [
+   "Rules"
+  ]
+ },
+ "ProperFit.TightCells": {
+  "FateV2.Rules.TightCells": [
+   "Rules"
+  ]
+ },
+ "ProperFit.Dimensions.Dim": {
+  "FateV2.Error.Dimensions.Dim": [
+   "Error"
+  ]
+ },
+ "ProperFit.ErrorDimUnified": {
+  "FateV2.Error.ErrorDimUnified": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaDataDependence": {
+  "FateV2.Error.SigmaDataDependence": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaFeasible": {
+  "FateV2.Error.SigmaFeasible": [
+   "Error"
+  ]
+ },
+ "ProperFit.ClosedLoopNoisy": {
+  "FateV2.Loop.ClosedLoopNoisy": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.Convergence": {
+  "FateV2.Loop.Convergence": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.ConvergenceOptimal": {
+  "FateV2.Loop.ConvergenceOptimal": [
+   "Loop"
+  ]
+ },
+ "ProperFit.MainLoop": {
+  "FateV2.Loop.MainLoop": [
+   "Loop"
+  ]
+ },
+ "ProperFit.MainLoopSupport": {
+  "FateV2.Loop.MainLoopSupport": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.OptimalEta": {
+  "FateV2.Loop.OptimalEta": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.OptimalStop": {
+  "FateV2.Loop.OptimalStop": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.OptimalityChain": {
+  "FateV2.Loop.OptimalityChain": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop": {
+  "FateV2.Loop": [
+   "Loop"
+  ]
+ },
+ "ProperFit.ResidualLoop": {
+  "FateV2.Loop.ResidualLoop": [
+   "Loop"
+  ]
+ },
+ "ProperFit.Loop.TauParametric": {
+  "FateV2.Loop.TauParametric": [
+   "Loop"
+  ]
+ },
+ "ProperFit.ErrorN.BVTradeoff": {
+  "FateV2.ErrorN.BVTradeoff": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.EtaMaxFromData": {
+  "FateV2.Error.EtaMaxFromData": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaEstimation": {
+  "FateV2.Error.SigmaEstimation": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.SigmaFromAIC": {
+  "FateV2.Error.SigmaFromAIC": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaFromDomain.SigmaSource": {
+  "FateV2.Error.SigmaFromDomain.SigmaSource": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaFromInfoGain": {
+  "FateV2.Error.SigmaFromInfoGain": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaFromSequence": {
+  "FateV2.Error.SigmaFromSequence": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaGammaFromData": {
+  "FateV2.Error.SigmaGammaFromData": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaLandscape": {
+  "FateV2.Error.SigmaLandscape": [
+   "Error"
+  ]
+ },
+ "ProperFit.SigmaToVerdict": {
+  "FateV2.Error.SigmaToVerdict": [
+   "Error"
+  ]
+ },
+ "ProperFit.Error.SigmaUnified": {
+  "FateV2.Error.SigmaUnified": [
+   "Error"
+  ]
+ }
+}

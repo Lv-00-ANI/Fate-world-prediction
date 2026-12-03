@@ -1,0 +1,1152 @@
+[
+ {
+  "file": "AICDataPath.lean",
+  "base": "AICDataPath",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 18,
+  "title": "Error · AICDataPath —— 从 AIC 的**偏差-方差权衡**推出 ",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "AcceptsGeneral.lean",
+  "base": "AcceptsGeneral",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error.AcceptsGeneral",
+  "th": 24,
+  "title": "Error · AcceptsGeneral —— 把裁决 K 的**带宽判据** `a",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "AdjudicationKUnified.lean",
+  "base": "AdjudicationKUnified",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 17,
+  "title": "Error · AdjudicationKUnified",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "AttrAcceptable.lean",
+  "base": "AttrAcceptable",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 17,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "AudUnivLayer2.lean",
+  "base": "AudUnivLayer2",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 11,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "AudUnivLayer2b.lean",
+  "base": "AudUnivLayer2b",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "Error · AudUnivLayer2b",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "BlockLayerLowerBound.lean",
+  "base": "BlockLayerLowerBound",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error.BlockLayerLowerBound",
+  "th": 6,
+  "title": "Error · BlockLayerLowerBound",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "BridgeNW.lean",
+  "base": "BridgeNW",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 34,
+  "title": "Error · BridgeNW —— 离散剖面 `ErrProfileN` ↔ 连续剖",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "CfNecessity.lean",
+  "base": "CfNecessity",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 31,
+  "title": "# 0 问题",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "ChainBudgetBound.lean",
+  "base": "ChainBudgetBound",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 22,
+  "title": "# 迁移登记",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudget.lean",
+  "base": "ChainErrorBudget",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 19,
+  "title": "# 迁移登记",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetBound.lean",
+  "base": "ChainErrorBudgetBound",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 18,
+  "title": "# ⚠ 第 214 轮修复登记（编译 4 个 error 的处置，读前必看）",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetGrounded.lean",
+  "base": "ChainErrorBudgetGrounded",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 24,
+  "title": "# 迁移登记",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetPredN.lean",
+  "base": "ChainErrorBudgetPredN",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 8,
+  "title": "# 任务 G5：把 `ChainErrorBudgetBound` 的 `Measure",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetPredNGen.lean",
+  "base": "ChainErrorBudgetPredNGen",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 8,
+  "title": "# 任务 T2.3 / D：G5 `n` 步误差界 **`ℝ` → 任意范数空间**",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetPredNTight.lean",
+  "base": "ChainErrorBudgetPredNTight",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "# ⚠⚠ 任务 B 结论：原「学习项消去」目标**是假命题**（相关定理已删除）",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ChainErrorBudgetTightWiring.lean",
+  "base": "ChainErrorBudgetTightWiring",
+  "sub": "Bound",
+  "grp": "Chain",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "# ⚠ 五次失败的教训（第 679 / 680 轮）",
+  "why": "链式误差预算（族内细分 Bound/Chain/）"
+ },
+ {
+  "file": "ContinuousEvalQ.lean",
+  "base": "ContinuousEvalQ",
+  "sub": "Loop",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 7,
+  "title": "Error · ContinuousEvalQ",
+  "why": "闭环/主循环支撑/噪声链，对应 v3 Loop/"
+ },
+ {
+  "file": "Decomposition.lean",
+  "base": "Decomposition",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "Dimensions.lean",
+  "base": "Dimensions",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error.Dimensions",
+  "th": 9,
+  "title": "# 迁移登记",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "EndToEndError.lean",
+  "base": "EndToEndError",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrBandLink.lean",
+  "base": "ErrBandLink",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 27,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrBandLinkConsumer.lean",
+  "base": "ErrBandLinkConsumer",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrDefinitions.lean",
+  "base": "ErrDefinitions",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 21,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrProfile.lean",
+  "base": "ErrProfile",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 0,
+  "title": "Error · ErrProfile —— 指向 `ErrProfileN`",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrProfileFromData.lean",
+  "base": "ErrProfileFromData",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error.ErrProfileFromData",
+  "th": 14,
+  "title": "Error · ErrProfileFromData —— 把**样本数 `n`** 接",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrProfileN.lean",
+  "base": "ErrProfileN",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 3,
+  "title": "Error · ErrProfileN —— 离散误差剖面 `E_W(γ) = b(γ)",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrorBand.lean",
+  "base": "ErrorBand",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrorBound.lean",
+  "base": "ErrorBound",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 32,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ErrorBoundChain.lean",
+  "base": "ErrorBoundChain",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 32,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ErrorBoundChainConsumer.lean",
+  "base": "ErrorBoundChainConsumer",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ErrorBoundE1.lean",
+  "base": "ErrorBoundE1",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE1",
+  "th": 7,
+  "title": "print axioms`）。",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE1Euler.lean",
+  "base": "ErrorBoundE1Euler",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE1Euler",
+  "th": 6,
+  "title": "Error · ErrorBoundE1Euler",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE2.lean",
+  "base": "ErrorBoundE2",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2",
+  "th": 8,
+  "title": "Error · ErrorBoundE2",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE2b.lean",
+  "base": "ErrorBoundE2b",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2b",
+  "th": 5,
+  "title": "print axioms 验证无 sorryAx）：",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE2cFull.lean",
+  "base": "ErrorBoundE2cFull",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Predict.Stage2.ErrorBoundE2cFull",
+  "th": 10,
+  "title": "# 与 `ErrorBoundE2c` 的关系",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE2d.lean",
+  "base": "ErrorBoundE2d",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2d",
+  "th": 3,
+  "title": "# 证明思路",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE2f.lean",
+  "base": "ErrorBoundE2f",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE2f",
+  "th": 3,
+  "title": "Error · ErrorBoundE2f",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE3.lean",
+  "base": "ErrorBoundE3",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE3",
+  "th": 4,
+  "title": "Error · ErrorBoundE3",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE4.lean",
+  "base": "ErrorBoundE4",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE4",
+  "th": 4,
+  "title": "Error · ErrorBoundE4",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE4Full.lean",
+  "base": "ErrorBoundE4Full",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE4Full",
+  "th": 5,
+  "title": "Error · ErrorBoundE4Full",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE5.lean",
+  "base": "ErrorBoundE5",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE5",
+  "th": 3,
+  "title": "Error · ErrorBoundE5",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE6.lean",
+  "base": "ErrorBoundE6",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage0.ErrorBoundE6",
+  "th": 21,
+  "title": "Error · ErrorBoundE6",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorBoundE78.lean",
+  "base": "ErrorBoundE78",
+  "sub": "Bound",
+  "grp": "E",
+  "ns": "FateV2.Error.Stage2.ErrorBoundE78",
+  "th": 5,
+  "title": "Error · ErrorBoundE78",
+  "why": "误差界 E 系列（族内细分 Bound/E/）"
+ },
+ {
+  "file": "ErrorCriterion.lean",
+  "base": "ErrorCriterion",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 19,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrorCriterionImpliesBound.lean",
+  "base": "ErrorCriterionImpliesBound",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 32,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrorCriterionUnified.lean",
+  "base": "ErrorCriterionUnified",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 38,
+  "title": "# 迁移登记",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "ErrorDimUnified.lean",
+  "base": "ErrorDimUnified",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 8,
+  "title": "# 迁移登记",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "ErrorGraph.lean",
+  "base": "ErrorGraph",
+  "sub": "Dimension",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 18,
+  "title": "# 迁移登记",
+  "why": "误差图/量级维度，对应 v3 Dimension/"
+ },
+ {
+  "file": "ErrorMagnitude.lean",
+  "base": "ErrorMagnitude",
+  "sub": "Dimension",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 29,
+  "title": "# 迁移登记",
+  "why": "误差图/量级维度，对应 v3 Dimension/"
+ },
+ {
+  "file": "ErrorQuadruple.lean",
+  "base": "ErrorQuadruple",
+  "sub": "Composition",
+  "grp": "",
+  "ns": "FateV2.Error.Stage2",
+  "th": 17,
+  "title": "1 执行：",
+  "why": "误差剖面/判据/端到端组合，对应 v3 Composition/"
+ },
+ {
+  "file": "EstimateErrorBound.lean",
+  "base": "EstimateErrorBound",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 10,
+  "title": "# 0  本文件要回答的问题（审计 R249 第 2 件）",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "EtaMaxFromData.lean",
+  "base": "EtaMaxFromData",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 4,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "FinCondIndepSymm.lean",
+  "base": "FinCondIndepSymm",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "Error · FinCondIndepSymm",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "FirstLayerBound.lean",
+  "base": "FirstLayerBound",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 21,
+  "title": "# 0  本文件要解决的问题（审计 R249）",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerCapstone.lean",
+  "base": "FirstLayerCapstone",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 23,
+  "title": "eval` 之外的可复核实例）",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerExpectation.lean",
+  "base": "FirstLayerExpectation",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 9,
+  "title": "Error · FirstLayerExpectation",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerExpected.lean",
+  "base": "FirstLayerExpected",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 10,
+  "title": "# 0  本文件要解决的问题",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerExpectedFinal.lean",
+  "base": "FirstLayerExpectedFinal",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "Error · FirstLayerExpectedFinal",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerExpectedFinalRedundant.lean",
+  "base": "FirstLayerExpectedFinalRedundant",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "Error · FirstLayerExpectedFinalRedundant",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerExpectedGeneral.lean",
+  "base": "FirstLayerExpectedGeneral",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "Error · FirstLayerExpectedGeneral",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FirstLayerUnified.lean",
+  "base": "FirstLayerUnified",
+  "sub": "Bound",
+  "grp": "FirstLayer",
+  "ns": "FateV2.Error",
+  "th": 4,
+  "title": "Error · FirstLayerUnified",
+  "why": "第一层误差界（族内细分 Bound/FirstLayer/）"
+ },
+ {
+  "file": "FitBoundary.lean",
+  "base": "FitBoundary",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 42,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "FitBoundaryLowerBound.lean",
+  "base": "FitBoundaryLowerBound",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 23,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "FitBoundaryLowerBoundConsumer.lean",
+  "base": "FitBoundaryLowerBoundConsumer",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 15,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "FitBoundaryN.lean",
+  "base": "FitBoundaryN",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 8,
+  "title": "Error · FitBoundaryN —— 裁决 K 的离散落点",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "GaussMarkovScalar.lean",
+  "base": "GaussMarkovScalar",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error.GaussMarkovScalar",
+  "th": 9,
+  "title": "# 迁移登记",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "GaussMarkovScalarSymm.lean",
+  "base": "GaussMarkovScalarSymm",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error.GaussMarkovScalarSymm",
+  "th": 5,
+  "title": "print axioms` 只出 `[propext, Classical.choice",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "GaussMarkovVector.lean",
+  "base": "GaussMarkovVector",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error.GaussMarkovVector",
+  "th": 12,
+  "title": "# 迁移登记",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "GridGeometry.lean",
+  "base": "GridGeometry",
+  "sub": "Geometry",
+  "grp": "",
+  "ns": "FateV2.Error.GridGeometry",
+  "th": 6,
+  "title": "# 迁移登记",
+  "why": "网格几何/紧单元，对应 v3 Geometry/"
+ },
+ {
+  "file": "H3LowerBound.lean",
+  "base": "H3LowerBound",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 12,
+  "title": "# 一句话答案",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "H5AdjudicationK.lean",
+  "base": "H5AdjudicationK",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "Error · H5AdjudicationK",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "InfoCompleteness.lean",
+  "base": "InfoCompleteness",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 17,
+  "title": "# 迁移登记",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "Layer1NoisyChain.lean",
+  "base": "Layer1NoisyChain",
+  "sub": "Loop",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 20,
+  "title": "Error · Layer1NoisyChain",
+  "why": "闭环/主循环支撑/噪声链，对应 v3 Loop/"
+ },
+ {
+  "file": "LipschitzFromFinite.lean",
+  "base": "LipschitzFromFinite",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "LipschitzTransfer.lean",
+  "base": "LipschitzTransfer",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error.LipschitzTransfer",
+  "th": 8,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "LoopBound.lean",
+  "base": "LoopBound",
+  "sub": "Loop",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 6,
+  "title": "Error · LoopBound",
+  "why": "闭环/主循环支撑/噪声链，对应 v3 Loop/"
+ },
+ {
+  "file": "LoopBoundReal.lean",
+  "base": "LoopBoundReal",
+  "sub": "Loop",
+  "grp": "",
+  "ns": "FateV2.Error.MainLoop",
+  "th": 20,
+  "title": "Error · LoopBoundReal",
+  "why": "闭环/主循环支撑/噪声链，对应 v3 Loop/"
+ },
+ {
+  "file": "Loss.lean",
+  "base": "Loss",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 4,
+  "title": "Error · Loss —— 三层损失，都按裁决 K 判",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "MainLoopSupportBridge.lean",
+  "base": "MainLoopSupportBridge",
+  "sub": "Loop",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 11,
+  "title": "# 迁移登记",
+  "why": "闭环/主循环支撑/噪声链，对应 v3 Loop/"
+ },
+ {
+  "file": "MonoConvReal.lean",
+  "base": "MonoConvReal",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error.MonoConvReal",
+  "th": 3,
+  "title": "Error · **单调收敛的 `Real` 上界版**（专项 T51，从 `Core/",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "NoiseIdentifiability.lean",
+  "base": "NoiseIdentifiability",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 7,
+  "title": "# 0. 缺口原文",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "ObsErrorRandom.lean",
+  "base": "ObsErrorRandom",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "# 0. 先说清楚「确定性版」到底是哪一条",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "ObsEstSharp.lean",
+  "base": "ObsEstSharp",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 8,
+  "title": "# 0. 先说结论（对 H1 的裁决）",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "ObsEstimationStrongG4Link.lean",
+  "base": "ObsEstimationStrongG4Link",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 3,
+  "title": "# 0. 为什么是「新模块 + 新增定理」而不是改 `ObsEstimationStro",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "ObsEstimationWeakConsumer.lean",
+  "base": "ObsEstimationWeakConsumer",
+  "sub": "Estimation",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "Error · ObsEstimationWeakConsumer",
+  "why": "Gauss-Markov/观测估计，对应 v3 Estimation/"
+ },
+ {
+  "file": "OptimalFit.lean",
+  "base": "OptimalFit",
+  "sub": "Basic",
+  "grp": "",
+  "ns": "FateV2.Error.Core",
+  "th": 10,
+  "title": "# 迁移登记",
+  "why": "判据最简/拟合最优，对应 v3 Basic/OptimalFit"
+ },
+ {
+  "file": "OptimalityGapTheory.lean",
+  "base": "OptimalityGapTheory",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 12,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "OptimalityPattern.lean",
+  "base": "OptimalityPattern",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 19,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "OptimalityThirdInstance.lean",
+  "base": "OptimalityThirdInstance",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 15,
+  "title": "Error · OptimalityThirdInstance",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "PipelineLipschitz.lean",
+  "base": "PipelineLipschitz",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 8,
+  "title": "# 目的",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "R44SigmaAssembly.lean",
+  "base": "R44SigmaAssembly",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error.R44SigmaAssembly",
+  "th": 6,
+  "title": "R-44 · 组合层 2：`SigmaLandscape` × `AssemblyGai",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "Resolution.lean",
+  "base": "Resolution",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "Error · Resolution — 分辨率预算",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ScoreBound.lean",
+  "base": "ScoreBound",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 2,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ScoreK.lean",
+  "base": "ScoreK",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 5,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "ShellEscrow.lean",
+  "base": "ShellEscrow",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error.Stage2.Escrow",
+  "th": 9,
+  "title": "Error · ShellEscrow",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "SigmaDataDependence.lean",
+  "base": "SigmaDataDependence",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 6,
+  "title": "# 迁移登记",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "SigmaEstimation.lean",
+  "base": "SigmaEstimation",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error.SigmaEstimation",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaFeasible.lean",
+  "base": "SigmaFeasible",
+  "sub": "Identifiability",
+  "grp": "",
+  "ns": "FateV2.Error.SigmaFeasible",
+  "th": 8,
+  "title": "# 迁移登记",
+  "why": "可辨识性/维度/反事实必要性，对应 v3 Identifiability/"
+ },
+ {
+  "file": "SigmaFromAIC.lean",
+  "base": "SigmaFromAIC",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 26,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaFromDomain.lean",
+  "base": "SigmaFromDomain",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaFromInfoGain.lean",
+  "base": "SigmaFromInfoGain",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error.SigmaFromInfoGain",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaGammaFromData.lean",
+  "base": "SigmaGammaFromData",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 12,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaLandscape.lean",
+  "base": "SigmaLandscape",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error.SigmaLandscape",
+  "th": 27,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaProvider.lean",
+  "base": "SigmaProvider",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 1,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaToVerdict.lean",
+  "base": "SigmaToVerdict",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error.SigmaToVerdict",
+  "th": 20,
+  "title": "Error · SigmaToVerdict —— 把**样本量 `n`** 接到**裁",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SigmaUnified.lean",
+  "base": "SigmaUnified",
+  "sub": "Sigma",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "σ 的各类来源与收口，对应 v3 Sigma/"
+ },
+ {
+  "file": "SteadyErrEstimate.lean",
+  "base": "SteadyErrEstimate",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error.SteadyErrEstimate",
+  "th": 14,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "SupportBound.lean",
+  "base": "SupportBound",
+  "sub": "Bound",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 13,
+  "title": "# 迁移登记",
+  "why": "上界/评分/Lipschitz/支撑界，对应 v3 Bound/"
+ },
+ {
+  "file": "TightCells.lean",
+  "base": "TightCells",
+  "sub": "Geometry",
+  "grp": "",
+  "ns": "FateV2.Error.TightCells",
+  "th": 14,
+  "title": "# 迁移登记",
+  "why": "网格几何/紧单元，对应 v3 Geometry/"
+ },
+ {
+  "file": "UnattainedInfeasible.lean",
+  "base": "UnattainedInfeasible",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.Error",
+  "th": 1,
+  "title": "# 迁移登记（自 `误差-拟合过拟合界/lib/ProperFit/Boundary/U",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "VerdictFull.lean",
+  "base": "VerdictFull",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 41,
+  "title": "Error · VerdictFull —— 把 `accepts` 补全为**完整裁决",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "VerdictGeneral.lean",
+  "base": "VerdictGeneral",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 38,
+  "title": "Error · VerdictGeneral —— 把裁决 K **推广 / 泛化 / ",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "VerdictTheory.lean",
+  "base": "VerdictTheory",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 33,
+  "title": "Error · VerdictTheory —— 把裁决 K 从「判据定义」推进到「可用",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ },
+ {
+  "file": "VerdictUniversal.lean",
+  "base": "VerdictUniversal",
+  "sub": "Boundary",
+  "grp": "",
+  "ns": "FateV2.ErrorN",
+  "th": 69,
+  "title": "Error · VerdictUniversal —— 把裁决 K 从「误差」推广到任意",
+  "why": "边界点/存在唯一性/裁决层谱/边界下界，对应 v3 Boundary/"
+ }
+]

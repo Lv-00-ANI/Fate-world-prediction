@@ -1,0 +1,54 @@
+#### 表 F：FateV2 独有模块（v3 无同名）→ 在 v3 结构下新建的落点
+
+| # | FateV2 独有模块 | 定理 | 建议新落点（Error 子目录） | 依赖的 Error 模块在 v3 是否有对应 |
+|---|---|---:|---|---|
+| 1 | `Error/AdjudicationKUnified.lean` | 17 | `Error/Boundary/AdjudicationKUnified.lean` | 齐备 |
+| 2 | `Error/AudUnivLayer2.lean` | 11 | `Error/Boundary/AudUnivLayer2.lean` | 齐备 |
+| 3 | `Error/AudUnivLayer2b.lean` | 3 | `Error/Boundary/AudUnivLayer2b.lean` | 齐备 |
+| 4 | `Error/BlockLayerLowerBound.lean` | 6 | `Error/Bound/BlockLayerLowerBound.lean` | 齐备 |
+| 5 | `Error/CfNecessity.lean` | 31 | `Error/Identifiability/CfNecessity.lean` | 齐备 |
+| 6 | `Error/ChainErrorBudgetBound.lean` | 18 | `Error/Bound/Chain/ChainErrorBudgetBound.lean` | 齐备 |
+| 7 | `Error/ChainErrorBudgetPredN.lean` | 8 | `Error/Bound/Chain/ChainErrorBudgetPredN.lean` | 齐备 |
+| 8 | `Error/ChainErrorBudgetPredNGen.lean` | 8 | `Error/Bound/Chain/ChainErrorBudgetPredNGen.lean` | 齐备 |
+| 9 | `Error/ChainErrorBudgetPredNTight.lean` | 3 | `Error/Bound/Chain/ChainErrorBudgetPredNTight.lean` | 齐备 |
+| 10 | `Error/ChainErrorBudgetTightWiring.lean` | 3 | `Error/Bound/Chain/ChainErrorBudgetTightWiring.lean` | 齐备 |
+| 11 | `Error/ContinuousEvalQ.lean` | 7 | `Error/Bound/ContinuousEvalQ.lean` | 齐备 |
+| 12 | `Error/ErrorBoundE1.lean` | 7 | `Error/Bound/E/ErrorBoundE1.lean` | 齐备 |
+| 13 | `Error/ErrorBoundE1Euler.lean` | 6 | `Error/Bound/E/ErrorBoundE1Euler.lean` | 齐备 |
+| 14 | `Error/ErrorBoundE2.lean` | 8 | `Error/Bound/E/ErrorBoundE2.lean` | 齐备 |
+| 15 | `Error/ErrorBoundE2b.lean` | 5 | `Error/Bound/E/ErrorBoundE2b.lean` | 齐备 |
+| 16 | `Error/ErrorBoundE2cFull.lean` | 10 | `Error/Bound/E/ErrorBoundE2cFull.lean` | 齐备 |
+| 17 | `Error/ErrorBoundE2d.lean` | 3 | `Error/Bound/E/ErrorBoundE2d.lean` | 齐备 |
+| 18 | `Error/ErrorBoundE2f.lean` | 3 | `Error/Bound/E/ErrorBoundE2f.lean` | 齐备 |
+| 19 | `Error/ErrorBoundE3.lean` | 4 | `Error/Bound/E/ErrorBoundE3.lean` | 齐备 |
+| 20 | `Error/ErrorBoundE4.lean` | 4 | `Error/Bound/E/ErrorBoundE4.lean` | 齐备 |
+| 21 | `Error/ErrorBoundE4Full.lean` | 5 | `Error/Bound/E/ErrorBoundE4Full.lean` | 齐备 |
+| 22 | `Error/ErrorBoundE5.lean` | 3 | `Error/Bound/E/ErrorBoundE5.lean` | 齐备 |
+| 23 | `Error/ErrorBoundE6.lean` | 21 | `Error/Bound/E/ErrorBoundE6.lean` | 齐备 |
+| 24 | `Error/ErrorBoundE78.lean` | 5 | `Error/Bound/E/ErrorBoundE78.lean` | 齐备 |
+| 25 | `Error/ErrorQuadruple.lean` | 17 | `Error/Bound/ErrorQuadruple.lean` | 齐备 |
+| 26 | `Error/EstimateErrorBound.lean` | 10 | `Error/Estimation/EstimateErrorBound.lean` | 齐备 |
+| 27 | `Error/FinCondIndepSymm.lean` | 6 | `Error/Composition/FinCondIndepSymm.lean` | 齐备 |
+| 28 | `Error/FirstLayerBound.lean` | 21 | `Error/Bound/FirstLayer/FirstLayerBound.lean` | 齐备 |
+| 29 | `Error/FirstLayerCapstone.lean` | 23 | `Error/Bound/FirstLayer/FirstLayerCapstone.lean` | 齐备 |
+| 30 | `Error/FirstLayerExpectation.lean` | 9 | `Error/Bound/FirstLayer/FirstLayerExpectation.lean` | 齐备 |
+| 31 | `Error/FirstLayerExpected.lean` | 10 | `Error/Bound/FirstLayer/FirstLayerExpected.lean` | 齐备 |
+| 32 | `Error/FirstLayerExpectedFinal.lean` | 3 | `Error/Bound/FirstLayer/FirstLayerExpectedFinal.lean` | 齐备 |
+| 33 | `Error/FirstLayerExpectedFinalRedundant.lean` | 3 | `Error/Bound/FirstLayer/FirstLayerExpectedFinalRedundant.lean` | 齐备 |
+| 34 | `Error/FirstLayerExpectedGeneral.lean` | 3 | `Error/Bound/FirstLayer/FirstLayerExpectedGeneral.lean` | 齐备 |
+| 35 | `Error/FirstLayerUnified.lean` | 4 | `Error/Bound/FirstLayer/FirstLayerUnified.lean` | 齐备 |
+| 36 | `Error/GaussMarkovScalarSymm.lean` | 5 | `Error/Estimation/GaussMarkovScalarSymm.lean` | 齐备 |
+| 37 | `Error/H3LowerBound.lean` | 13 | `Error/Bound/H3LowerBound.lean` | 齐备 |
+| 38 | `Error/H5AdjudicationK.lean` | 13 | `Error/Bound/H5AdjudicationK.lean` | 齐备 |
+| 39 | `Error/Layer1NoisyChain.lean` | 20 | `Error/Loop/Layer1NoisyChain.lean` | 齐备 |
+| 40 | `Error/LoopBound.lean` | 6 | `Error/Bound/LoopBound.lean` | 齐备 |
+| 41 | `Error/LoopBoundReal.lean` | 20 | `Error/Bound/LoopBoundReal.lean` | 齐备 |
+| 42 | `Error/NoiseIdentifiability.lean` | 7 | `Error/Identifiability/NoiseIdentifiability.lean` | 齐备 |
+| 43 | `Error/ObsErrorRandom.lean` | 5 | `Error/Estimation/ObsErrorRandom.lean` | 齐备 |
+| 44 | `Error/ObsEstSharp.lean` | 8 | `Error/Estimation/ObsEstSharp.lean` | 齐备 |
+| 45 | `Error/ObsEstimationStrongG4Link.lean` | 3 | `Error/Estimation/ObsEstimationStrongG4Link.lean` | 齐备 |
+| 46 | `Error/ObsEstimationWeakConsumer.lean` | 5 | `Error/Estimation/ObsEstimationWeakConsumer.lean` | 齐备 |
+| 47 | `Error/OptimalityThirdInstance.lean` | 15 | `Error/Bound/OptimalityThirdInstance.lean` | 齐备 |
+| 48 | `Error/PipelineLipschitz.lean` | 8 | `Error/Bound/PipelineLipschitz.lean` | 齐备 |
+| 49 | `Error/R44SigmaAssembly.lean` | 6 | `Error/Sigma/R44SigmaAssembly.lean` | 齐备 |
+| 50 | `Error/ShellEscrow.lean` | 9 | `Error/Composition/ShellEscrow.lean` | 齐备 |
