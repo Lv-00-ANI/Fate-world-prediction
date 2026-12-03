@@ -43,6 +43,7 @@ import FateWorld.FateV2.Core.VerdictAlgebra
 import FateWorld.FateV2.Data.Ingest
 import FateWorld.FateV2.Demo.EdgeCases
 import FateWorld.FateV2.Demo.ExecutableAll
+import FateWorld.FateV2.Demo.ExecutableErrorLoop
 import FateWorld.FateV2.Demo.ExecutableExport
 import FateWorld.FateV2.Demo.ExecutableGraph
 import FateWorld.FateV2.Demo.ExecutableIR
@@ -309,6 +310,7 @@ import FateWorld.FateV2.Loop.EndToEndPipelineTendsto
 import FateWorld.FateV2.Loop.EndToEndQConsumer
 import FateWorld.FateV2.Loop.EndToEndSelectorNotConstant
 import FateWorld.FateV2.Loop.EndToEndSelectorWiring
+import FateWorld.FateV2.Loop.EndToEndSigma
 import FateWorld.FateV2.Loop.EndToEndUnconditional
 import FateWorld.FateV2.Loop.EndToEndUnconditionalConsumer
 import FateWorld.FateV2.Loop.EndToEndUnconditionalEval
