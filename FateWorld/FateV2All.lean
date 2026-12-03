@@ -311,6 +311,7 @@ import FateWorld.FateV2.Loop.EndToEndQConsumer
 import FateWorld.FateV2.Loop.EndToEndSelectorNotConstant
 import FateWorld.FateV2.Loop.EndToEndSelectorWiring
 import FateWorld.FateV2.Loop.EndToEndSigma
+import FateWorld.FateV2.Loop.EndToEndSigmaGeneral
 import FateWorld.FateV2.Loop.EndToEndUnconditional
 import FateWorld.FateV2.Loop.EndToEndUnconditionalConsumer
 import FateWorld.FateV2.Loop.EndToEndUnconditionalEval

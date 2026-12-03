@@ -1,0 +1,498 @@
+﻿⚠ [1727/1733] Replayed FateWorld.FateV2.Loop.ResidualLoop
+warning: FateWorld/FateV2/Loop/ResidualLoop.lean:603:7: Variable name `X` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _X
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8664/8670] Replayed FateWorld.FateV2.Predict.WorldScenario
+warning: FateWorld/FateV2/Predict/WorldScenario.lean:131:33: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8666/8673] Replayed FateWorld.FateV2.Error.ScoreK
+warning: FateWorld/FateV2/Error/ScoreK.lean:85:38: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Error/ScoreK.lean:111:57: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8669/8673] Replayed FateWorld.FateV2.Modeling.CoreBasics
+warning: FateWorld/FateV2/Modeling/CoreBasics.lean:72:25: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8670/8673] Replayed FateWorld.FateV2.Error.FitBoundary
+warning: FateWorld/FateV2/Error/FitBoundary.lean:978:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8675/8678] Replayed FateWorld.FateV2.Classical.Assumptions
+warning: FateWorld/FateV2/Classical/Assumptions.lean:125:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8694/8695] Replayed FateWorld.FateV2.Loop.EndToEndSigma
+warning: FateWorld/FateV2/Loop/EndToEndSigma.lean:247:5: Variable name `h3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Loop/EndToEndSigma.lean:271:5: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FateWorld/FateV2/Loop/EndToEndSigma.lean:294:46: Variable name `hη3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8695/8695] Building FateWorld.FateV2.Loop.EndToEndSigmaGeneral (643s)
+trace: .> LEAN_PATH=D:\mathlib\packages\Cli\.lake\build\lib\lean;D:\mathlib\packages\batteries\.lake\build\lib\lean;D:\mathlib\packages\Qq\.lake\build\lib\lean;D:\mathlib\packages\aesop\.lake\build\lib\lean;D:\mathlib\packages\proofwidgets\.lake\build\lib\lean;D:\mathlib\packages\importGraph\.lake\build\lib\lean;D:\mathlib\packages\LeanSearchClient\.lake\build\lib\lean;D:\mathlib\packages\plausible\.lake\build\lib\lean;D:\mathlib\packages\mathlib\.lake\build\lib\lean;C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean c:\Users\xingg\.elan\toolchains\leanprover--lean4---v4.33.0-rc1\bin\lean.exe C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\FateWorld\FateV2\Loop\EndToEndSigmaGeneral.lean -o C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Loop\EndToEndSigmaGeneral.olean -i C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\lib\lean\FateWorld\FateV2\Loop\EndToEndSigmaGeneral.ilean -c C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Loop\EndToEndSigmaGeneral.c --setup C:\Users\xingg\Desktop\命运计划\Fate-world-prediction\.lake\build\ir\FateWorld\FateV2\Loop\EndToEndSigmaGeneral.setup.json --json
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:76:54: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:78:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:78:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:79:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:79:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:79:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:80:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:81:3: Unknown identifier `e2eResidual`
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:93:52: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:95:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:95:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:96:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:96:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:96:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:97:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:99:42: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:100:25: Unknown identifier `e2eResidual`
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:111:58: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:113:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:113:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:114:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:114:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:114:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:115:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:119:2: Type mismatch
+  EndToEndSigma.profileOfResidual_isFitBoundary ?m.8
+has type
+  IsFitBoundary (EndToEndSigma.profileOfResidual ?m.8) |?m.8| 0
+but is expected to have type
+  IsFitBoundary (EndToEndSigma.profileOfResidual (e2eResidualNorm W xobs θ u ε a xpred))
+    (e2eResidualNorm W xobs θ u ε a xpred) 0
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:122:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:124:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:124:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:125:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:125:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:125:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:126:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:131:2: Type mismatch
+  EndToEndSigma.profileOfResidual_sigma_unique (e2eResidualNorm W xobs θ u ε a xpred) σ' γ' h
+has type
+  σ' = |e2eResidualNorm W xobs θ u ε a xpred|
+but is expected to have type
+  σ' = e2eResidualNorm W xobs θ u ε a xpred
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:143:52: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:144:24: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:144:58: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:146:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:146:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:147:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:147:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:147:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:148:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:149:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:149:29: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:150:58: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:153:52: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:156:47: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:161:35: Function expected at
+  predFrom
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  W
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:159:54: unsolved goals
+WorldModel : Sort u_9
+x✝ : Sort u_1
+predFrom : x✝
+inst✝² : NormedAddCommGroup sorry
+inst✝¹ : NormedAddCommGroup sorry
+inst✝ : NormedSpace ℝ sorry
+W : WorldModel
+xobs : sorry
+θ : sorry
+u : sorry
+ε : sorry
+a : sorry
+xpred : sorry
+φ : sorry → sorry
+η LA Lφ : ℝ
+hA : LipschitzWithConst (fun θ' => ?m.10) LA
+hφ : LipschitzWithConst φ Lφ
+h0 : φ 0 = 0
+hE : ExactOneStep (fun θ' => sorry) φ xobs
+n : ℕ
+⊢ e2eResidualNorm W xobs (nlIter (fun θ' => sorry) φ η xobs n θ) u ε a xpred ≤
+    contractFactor η Lφ LA ^ n * e2eResidualNorm W xobs θ u ε a xpred
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:170:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:171:24: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:171:58: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:173:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:173:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:174:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:174:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:174:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:175:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:176:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:176:29: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:177:58: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:180:52: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:182:4: Function expected at
+  Tendsto
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (fun n : ℕ =>
+    e2eResidualNorm W xobs (ClosedLoopGeneral.nlIter (fun θ' => predFrom W θ' u ε a xpred) φ η xobs n θ) u ε a xpred)
+
+Hint: The identifier `Tendsto` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:185:45: Function expected at
+  predFrom
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  W
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:189:45: Function expected at
+  predFrom
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  W
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:191:56: Function expected at
+  predFrom
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  W
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:192:47: Function expected at
+  predFrom
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  W
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:206:60: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:208:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:208:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:209:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:209:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:209:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:210:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:214:12: Unknown identifier `e2eResidualNorm_nonneg`
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:212:48: unsolved goals
+WorldModel : Sort u_8
+inst✝ : NormedAddCommGroup sorry
+W : WorldModel
+xobs : sorry
+θ : sorry
+u : sorry
+ε : sorry
+a : sorry
+xpred : sorry
+⊢ e2eResidualNorm W xobs θ u ε a xpred / 2 ≤ e2eResidualNorm W xobs θ u ε a xpred ∧
+    e2eResidualNorm W xobs θ u ε a xpred ≤ 2 * e2eResidualNorm W xobs θ u ε a xpred
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:218:51: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:220:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:220:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:221:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:221:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:221:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:222:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:224:2: Type mismatch
+  norm_nonneg ?m.10
+has type
+  0 ≤ ‖?m.10‖
+but is expected to have type
+  0 ≤ e2eResidualNorm W xobs θ u ε a xpred
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:261:48: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:262:24: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:262:58: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:264:12: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:264:36: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:265:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:265:33: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:265:57: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:266:13: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:267:9: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:267:29: Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  W
+has type `WorldModel` which does not have the necessary form.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:268:58: Function expected at
+  predFrom
+lake.exe : error: build failed
+所在位置 行:4 字符: 1
++ & lake build FateWorld.FateV2.Loop.EndToEndSigmaGeneral 2>&1 | Out-Fi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: build failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:271:52: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:274:44: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:284:47: Function expected at
+  predFrom
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  W
+
+Hint: The identifier `predFrom` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: FateWorld/FateV2/Loop/EndToEndSigmaGeneral.lean:294:3: Unknown identifier `e2eResidualNorm_iter_le`
+error: Lean exited with code 1
+Some required targets logged failures:
+- FateWorld.FateV2.Loop.EndToEndSigmaGeneral

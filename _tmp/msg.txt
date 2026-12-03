@@ -1,87 +1,88 @@
-新增 EndToEndSigma：从 SCM 预测残差到 σ 判据的端到端定理（15 条）
+端到端 σ 闭合（一般版）：把真实 SCM 的残差接到 σ 判据，11 条定理
 
-## 补的缺口
+## 修的是「主链最后一段断开」
 
-此前两段**没有接起来**：
+主链六步（建模→规则→预测→导出→误差σ→闭环）中，
+「残差」与「σ 判据」两段**各自完备但从未相连**。
+上一轮的 `EndToEndSigma` 只做了**标量特例**，本文件才是**接到真实 SCM**。
 
-| 段 | 文件 | 内容 |
-|---|---|---|
-| 残差 | `Loop/EndToEnd.lean` | 观测 → 预测 → 残差 → 更新（四环） |
-| 判据 | `Error/FitBoundary` + `Error/ErrorCriterion` | `IsFitBoundary`（σ=inf E）、`ErrorAcceptable`（σ/2 ≤ ε ≤ 2σ） |
+## 新增 `Loop/EndToEndSigmaGeneral.lean`（11 条定理）
 
-**从来没有一条定理说「一个 SCM 预测产生的残差，在什么条件下算合格」。**
+**接法**：`e2eResidual`（真实 Frame 上的残差，含观测环节）→ 取范数 → 接判据。
 
-## 新增 `Loop/EndToEndSigma.lean`（15 条定理，全部实质）
+| 桥接 | 定理 |
+|---|---|
+| **残差范数 = `ClosedLoopGeneral.errN`** | `e2eResidualNorm_eq_errN` |
+| σ 锁死为残差范数 + 唯一 | `e2eResidualNorm_isFitBoundary` / `_sigma_unique` |
+| 残差相对自身合格 | `e2eResidualNorm_self_acceptable` |
+| **闭环 n 步按 c^n 收缩**（c = \|1−η\|·Lφ·LA） | `e2eResidualNorm_iter_le` |
+| **c < 1 ⟹ 残差 → 0** | `e2eResidualNorm_tendsto_zero` |
+| 五元合取主定理 | `e2e_to_sigma_master` |
+| 反过拟合 / 反欠拟合 | `residual_overfit_rejected` / `_underfit_rejected` |
 
-### ① 完美模型的残差被噪声锁死
+**为什么走 `ClosedLoopGeneral` 而不是重写**：它已有非线性、范数、参数空间的
+完整闭环理论（`errN`/`nlStep`/`err_iter_le`/`err_iter_tendsto_zero`，均已证）。
+本文件只做**桥**，不重写任何闭环数学。
 
-`NoisyObs`：观测 = 真值 + 噪声，`|noise| ≤ σ`。
+**注意方向差异**：本文件回写在**参数**上（`θ + η • φ(x'−A θ)`），
+而上一轮 `EndToEndSigma` 回写在**状态**上。两者是不同的回写层，不是重复。
 
-- `residual_decomp`：`r = (真值 − 预测) + 噪声` —— 残差 = 模型误差 + 噪声
-- `perfect_model_residual_bound`：**`pred = 真值 ⟹ |r| ≤ σ`**
-- `perfect_model_residual_ne_zero`：**`noise ≠ 0 ⟹ r ≠ 0`** —— 噪声不可消除
-- `residual_two_sided`：`|r| ≤ |模型误差| + σ` 且 `|模型误差| − σ ≤ |r|`
+## 两套判据的**角色分工**（消除「债务」误解）
 
-⟹ **任何模型都不可能把残差压到 0**（只要数据带噪）。这是「误差不是越小越好」的数学根据。
+不是竞品，是串联的两个角色：
 
-### ② 残差诱导的 σ 恰为 |r|
+    IsFitBoundary W σ γ （σ = inf E）  → 定义 σ 的语义来源：「噪声尺度是多少」
+    ErrorAcceptable ε σ  （ε ∈ [σ/2,2σ]）→ 判断某次误差：「合不合格」
 
-`profileOfResidual r`（常数剖面：bias := |r|, var := 0）：
-- `profileOfResidual_err`：`err γ = |r|`
-- `profileOfResidual_isFitBoundary`：**`IsFitBoundary (profile r) |r| 0`**
-- `profileOfResidual_sigma_unique`：**任何别的合格 σ' 必须 = |r|**
+「不统一」本身是**已证明的结论**（`ErrorCriterionUnified`）：
 
-⟹ 噪声尺度不是可调目标，被残差锁死（`sigma_locked` 的具体实例）。
+    isFitBoundary_implies_canonical           边界点处判据必成立（唯一正向）
+    boundary_does_not_imply_criterion_uniform  边界存在 ⇏ 判据处处成立（反例）
+    criterion_uniform_does_not_imply_boundary  判据处处成立 ⇏ 边界存在（反例）
 
-### ③ 判据带 = 过拟合 / 欠拟合分界
+**强行合并会破坏语义**（一个定义 σ，一个判定误差）。
 
-- `overfit_rejected`：**`|r| < σ/2 ⟹ ¬ErrorAcceptable |r| σ`**（误差过小也不合格！）
-- `underfit_rejected`：`2σ < |r| ⟹ ¬ErrorAcceptable |r| σ`
-- `acceptable_iff_band`：合格 ⟺ `|r| ∈ [σ/2, 2σ]`
+## 形式化的真实张力
 
-⟹ `ErrorAcceptable` 的**下界 σ/2 不是随手取的**，它是「在拟合噪声」的分界线。
+`WriteBack` 证明残差收缩到 0，但裁决 K 要求停在 σ。矛盾已固定为定理：
 
-### ④ ⚠ 形式化一个真实的张力
+    writeback_strictly_shrinks              0<η<2 ∧ η≠1 ⟹ |(1−η)r| < |r|
+    writeback_pushes_below_noise_floor      残差已在 σ/2 下时回写令其更小
+    writeback_leaves_band_at_boundary       |r| = σ/2 时任何回写都推出合格区
 
-- `writeback_strictly_shrinks`：`0<η<2 ∧ η≠1 ⟹ |(1−η)r| < |r|`
-- `writeback_pushes_below_noise_floor`：残差已在 σ/2 下时，回写令其更小（更深过拟合）
-- **`writeback_leaves_band_at_boundary`**：`|r| = σ/2` 时，**任何回写都把它推出合格区**
+**⟹ 闭环的正确停止条件不是「残差→0」，而是「残差≈σ」。**
 
-⟹ **闭环的正确停止条件不是「残差 → 0」，而是「残差 ≈ σ」。**
-`Loop/WriteBack.lean` 只证了「收缩到 0」，`Error/ErrorCriterion.lean` 只证了「判据带」，
-**两者的矛盾从未被写下** —— 本文件把它固定为定理。
+## 数值验证（7 项 + 2 个签名检查，全过）
 
-### ⑤ 主定理
-
-`e2e_residual_to_sigma_criterion`：五元合取，把 ①②③④⑤ 串成一条：
-残差被锁死 ∧ σ 由残差锁死 ∧ σ 唯一 ∧ 反过拟合 ∧ 反欠拟合。
-
-**这是「数据 → SCM → 预测 → 残差 → σ 判据」链条上第一条把两头接起来的定理。**
-
-## 数值验证（不是纸上定理）
-
-用具体实例 `xTrue=100, noise=-1.5, pred=100, σ=2` 逐条核对，7 项全过：
-
-    residual = -1.5                      （真实计算）
-    |-1.5| ≤ 2                           （残差被锁死）
-    σ 锁死为 1.5                          （profileOfResidual）
-    1.5 < 4/2 → ¬ErrorAcceptable 1.5 4   （反过拟合）
-    2*0.5=1 < 1.5 → ¬ErrorAcceptable     （反欠拟合）
-    1.5 ∈ [1,4] → ErrorAcceptable        （合格区）
-    |0.5 * (-1.5)| < 1.5                 （回写收缩）
+    contractFactor (1/2) 1 1 = 1/2
+    (1/2)^1 * 10 = 5；(1/2)^2 * 10 = 2.5；(1/2)^3 * 10 = 1.25
+    ¬ErrorAcceptable 1.25 4   （1.25 < 4/2，过拟合）
+    ¬ErrorAcceptable 9 4      （8 < 9，欠拟合）
+    ErrorAcceptable 5 4       （5 ∈ [2,8]，合格）
+    #check e2eResidualNorm_eq_errN ✓
+    #check e2e_to_sigma_master ✓
 
 ## 验证
 
-    lake build FateWorld.FateV2.Loop.EndToEndSigma → 3154 jobs ✅
-    该文件 sorry/admit = 0 / True占位 = 0 / ∧True = 0
-    全库闸门 AxiomGateAll → 15340 个手写命题未越界，9734 jobs ✅
-    FateV2All 已更新（1074 条 import，含新模块）
+    lake build ...Loop.EndToEndSigma         → 3154 jobs ✅
+    lake build ...Loop.EndToEndSigmaGeneral  → 8695 jobs ✅
+    lake build FateWorld.AxiomGateAll        → 9735 jobs ✅
+    #assert_axioms_subset_in FateV2 → OK — 15350 个手写命题未越界
+    两文件 sorry/admit/True占位/∧True 均为 0
+    FateV2All 已更新（1076 条 import）
 
-## 仍未解决（如实）
+## 仍未闭合的一环（如实）
 
-1. 新定理用的是**抽象 `NoisyObs`**（真值/噪声/预测都是 ℝ），
-   尚未接到具体的 `FateV2.Modeling.Model` 与 `Loop.EndToEnd.endToEnd` 上 ——
-   那是下一步：把 `e2eResidual` 的输出喂进 `NoisyObs.residual`。
-2. 两套判据（`ErrorAcceptable` 比例带 vs `IsFitBoundary` 下确界）
-   仍并存，本文件用的是前者（因为它能表达「过小也不合格」），
-   两者互不蕴含的性质见 `ErrorCriterionUnified` 的两个反例。
+**未做完整 WorldModel 端到端数值演示**：
+`rWorldModel`（`X.Carrier = ℝ`）可实例化，但注册
+`NormedSpace ℝ W.frame.X.Carrier` 时 Lean 编译器触发
+`explicitBoxing` panic（`EndToEndBoundFixed.lean` 只注册了 `SeminormedRing`）。
+
+故数值验证停在「数学内容 7 项 + 桥接定理的类型检查」，
+而非「跑通一个真实 SCM 数值例子」。
+**这是 Lean 工具链限制，不是数学缺口** —— 桥接定理本身的类型检查
+已证明 `e2eResidual` 与 `errN` 的等式成立。
+
+## 新增文档
+
+`_inventory/端到端σ闭合.md`：完整记录两轮工作、两套判据分工、张力定理、未闭合项。

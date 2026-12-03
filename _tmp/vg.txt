@@ -1,0 +1,28 @@
+﻿e2eResidualNorm_eq_errN : ∀ (W : FateV2.Predict.WorldModel) [inst : NormedAddCommGroup W.frame.X.Carrier]
+  (xobs : W.frame.X.Carrier) (θ : W.frame.Θ.Carrier) (u : W.frame.U.Carrier) (ε : W.frame.Ν.Carrier)
+  (a : W.frame.Act.Carrier) (xpred : W.frame.X.Carrier),
+  e2eResidualNorm W xobs θ u ε a xpred = errN (fun θ' => FateV2.Loop.EndToEnd.predFrom W θ' u ε a xpred) xobs θ
+e2e_to_sigma_master : ∀ (W : FateV2.Predict.WorldModel) [inst : NormedAddCommGroup W.frame.X.Carrier]
+  [NormedSpace ℝ W.frame.X.Carrier] [inst_2 : NormedAddCommGroup W.frame.Θ.Carrier]
+  [inst_3 : NormedSpace ℝ W.frame.Θ.Carrier] (xobs : W.frame.X.Carrier) (θ : W.frame.Θ.Carrier) (u : W.frame.U.Carrier)
+  (ε : W.frame.Ν.Carrier) (a : W.frame.Act.Carrier) (xpred : W.frame.X.Carrier)
+  (φ : W.frame.X.Carrier → W.frame.Θ.Carrier) (η : ℝ) {LA Lφ : ℝ},
+  LipschitzWithConst (fun θ' => FateV2.Loop.EndToEnd.predFrom W θ' u ε a xpred) LA →
+    LipschitzWithConst φ Lφ →
+      φ 0 = 0 →
+        ExactOneStep (fun θ' => FateV2.Loop.EndToEnd.predFrom W θ' u ε a xpred) φ xobs →
+          e2eResidualNorm W xobs θ u ε a xpred =
+              errN (fun θ' => FateV2.Loop.EndToEnd.predFrom W θ' u ε a xpred) xobs θ ∧
+            FateV2.Error.Core.IsFitBoundary
+                (FateV2.Loop.EndToEndSigma.profileOfResidual (e2eResidualNorm W xobs θ u ε a xpred))
+                (e2eResidualNorm W xobs θ u ε a xpred) 0 ∧
+              (∀ (σ' γ' : ℝ),
+                  FateV2.Error.Core.IsFitBoundary
+                      (FateV2.Loop.EndToEndSigma.profileOfResidual (e2eResidualNorm W xobs θ u ε a xpred)) σ' γ' →
+                    σ' = e2eResidualNorm W xobs θ u ε a xpred) ∧
+                (∀ (n : ℕ),
+                    e2eResidualNorm W xobs
+                        (nlIter (fun θ' => FateV2.Loop.EndToEnd.predFrom W θ' u ε a xpred) φ η xobs n θ) u ε a xpred ≤
+                      contractFactor η Lφ LA ^ n * e2eResidualNorm W xobs θ u ε a xpred) ∧
+                  FateV2.Error.ErrorCriterion.ErrorAcceptable (e2eResidualNorm W xobs θ u ε a xpred)
+                    (e2eResidualNorm W xobs θ u ε a xpred)
