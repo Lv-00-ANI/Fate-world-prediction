@@ -83,6 +83,8 @@ import FateWorld.FateV2.Error.Constructive
 import FateWorld.FateV2.Error.ContinuousEvalQ
 import FateWorld.FateV2.Error.Decidability
 import FateWorld.FateV2.Error.Decomposition
+import FateWorld.FateV2.Error.Dimension.ErrorGraph
+import FateWorld.FateV2.Error.Dimension.ErrorMagnitude
 import FateWorld.FateV2.Error.Dimensions
 import FateWorld.FateV2.Error.EndToEndError
 import FateWorld.FateV2.Error.ErrBandLink
@@ -141,6 +143,7 @@ import FateWorld.FateV2.Error.Layer1NoisyChain
 import FateWorld.FateV2.Error.LipschitzFromFinite
 import FateWorld.FateV2.Error.LipschitzTransfer
 import FateWorld.FateV2.Error.LipschitzTransferGap
+import FateWorld.FateV2.Error.LipschitzTransferHolder
 import FateWorld.FateV2.Error.LipschitzTransferSup
 import FateWorld.FateV2.Error.LoopBound
 import FateWorld.FateV2.Error.LoopBoundReal
